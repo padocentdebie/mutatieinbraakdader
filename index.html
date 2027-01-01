@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Politieacademie Casus — Woninginbraak & Gouden W's</title>
+  <title>Politieacademie Casus — Woning- &amp; Schuurinbraak</title>
 
   <!-- Pannellum 360° Viewer -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
@@ -23,6 +23,8 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
+      --siren-blue: #00e5ff;
+      --siren-red: #ff1744;
     }
 
     * { box-sizing: border-box; }
@@ -378,6 +380,185 @@
     .ovt-prompt { font-weight: 600; margin-bottom: 8px; color: var(--navy); }
     .ovt-feedback { font-size: 0.85rem; margin-top: 6px; font-weight: 600; }
 
+    /* ================= 3D VOORRUIT PATROUILLE DOOLHOF (CASUS 2) ================= */
+    .cockpit-shell {
+      background: #070c18;
+      border: 3px solid #1e3a8a;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(9, 23, 43, 0.35);
+      color: #fff;
+    }
+    .cockpit-topbar {
+      background: rgba(15, 37, 68, 0.95);
+      border-bottom: 2px solid var(--siren-blue);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .windshield-viewport {
+      position: relative;
+      background: #030712;
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      max-height: 490px;
+      overflow: hidden;
+    }
+    #maze3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* A-pillars & spiegel voor echte voorruit-ervaring */
+    .windshield-pillar-left, .windshield-pillar-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .windshield-pillar-left {
+      left: 0;
+      background: linear-gradient(100deg, #0b1120 40%, transparent 100%);
+    }
+    .windshield-pillar-right {
+      right: 0;
+      background: linear-gradient(-100deg, #0b1120 40%, transparent 100%);
+    }
+    .windshield-mirror {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 22px;
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 2px solid #334155;
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+    .oc-radio-hud {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 92%);
+      background: rgba(9, 18, 38, 0.88);
+      backdrop-filter: blur(5px);
+      border: 2px solid var(--siren-blue);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+      z-index: 4;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    .oc-radio-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--siren-blue);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .oc-radio-def {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .maze-penalty-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(153, 27, 27, 0.74);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      text-align: center;
+      padding: 20px;
+    }
+    .maze-choice-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(780px, 94%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      z-index: 5;
+    }
+    @media (max-width: 640px) {
+      .maze-choice-bar { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .turn-btn {
+      background: rgba(15, 37, 68, 0.93);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .turn-btn:hover:not(:disabled) {
+      background: #1d4ed8;
+      border-color: var(--siren-blue);
+      transform: translateY(-1px);
+    }
+    .turn-arrow-tag {
+      background: var(--gold);
+      color: var(--navy-dark);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cockpit-dashboard {
+      background: linear-gradient(180deg, #0f172a, #020617);
+      border-top: 3px solid #1e293b;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .dash-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dash-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+    }
+    .minimap-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #mazeMiniCanvas {
+      border: 2px solid #1e40af;
+      border-radius: 6px;
+      background: #030712;
+    }
+
     /* Workspace + Livefeed Split */
     .workspace-grid {
       display: grid;
@@ -603,8 +784,8 @@
   <div class="brand">
     <div class="badge-shield">POLITIE CASUS</div>
     <div>
-      <h1>Woninginbraak — Gouden W's &amp; Redenen van Wetenschap</h1>
-      <small>360° Plaats Delict • OVT-Race • Live Klasmutaties</small>
+      <h1>Woning- &amp; Schuurinbraak — Gouden W's &amp; Redenen van Wetenschap</h1>
+      <small>360° Plaats Delict • OVT &amp; 3D-Patrouille Race • Live Klasmutaties</small>
     </div>
   </div>
   <div class="header-actions">
@@ -646,15 +827,15 @@
       </div>
       <div style="display:flex; align-items:center; gap: 10px; flex-wrap:wrap;">
         <div id="race-elapsed-box" class="timer-box hidden">00:00</div>
-        <button id="tab-ovt" class="btn-light" type="button">OVT-Oefening (25 zinnen)</button>
-        <button id="tab-crime-scene" class="btn-primary" type="button">360° Woning &amp; Mutatie</button>
+        <button id="tab-challenge" class="btn-light" type="button">OVT-Oefening (25 zinnen)</button>
+        <button id="tab-crime-scene" class="btn-primary" type="button">360° Plaats Delict &amp; Mutatie</button>
       </div>
     </div>
 
-    <!-- LIVE RACE VOORTGANGSBALK (tijdens inbraak voor zowel inbreker als OVT-studenten) -->
+    <!-- LIVE RACE VOORTGANGSBALK -->
     <div id="race-progress-bar-box" class="race-progress-wrap hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <strong id="race-progress-title" style="color:var(--navy);">Voortgang OVT-race</strong>
+        <strong id="race-progress-title" style="color:var(--navy);">Voortgang van de klas</strong>
         <span id="race-progress-stats" style="font-weight:700; font-size:0.9rem;">0 / 0 studenten klaar</span>
       </div>
       <div class="race-progress-track">
@@ -662,7 +843,7 @@
       </div>
     </div>
 
-    <!-- FASE / SCHERM: INBREKER MISSIE (Alleen zichtbaar voor de gekozen inbreker tijdens de inbraak) -->
+    <!-- FASE / SCHERM: INBREKER MISSIE -->
     <div id="view-burglar" class="hidden">
       <div class="card" style="border-left: 6px solid var(--red); background: #fff5f5;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
@@ -671,7 +852,7 @@
             <p style="margin:0 0 8px;">
               <strong>Doelwit van je inbraak:</strong> <span id="burglar-mission-text">-</span><br />
               <small style="color:var(--muted);">
-                Schiet op! Zodra de <strong>laatste student</strong> in de klas alle 25 OVT-zinnen goed heeft, valt de politie binnen. Ben je dan nog op het Plaats Delict, dan word je <strong>op heterdaad gearresteerd</strong> met je ID-kaart!
+                Schiet op! Zodra de <strong>laatste student</strong> in de klas zijn opdracht afrondt, valt de politie binnen. Ben je dan nog op het Plaats Delict, dan word je <strong>op heterdaad gearresteerd</strong> met je ID-kaart!
               </small>
             </p>
           </div>
@@ -683,8 +864,8 @@
       <div id="burglar-escaped-wait" class="card hidden" style="border-left:6px solid var(--green); background:#f0fdf4; text-align:center; padding:30px 20px;">
         <h2 style="color:var(--green); margin-bottom:6px;">Je bent op tijd ontsnapt van het Plaats Delict!</h2>
         <p style="max-width:650px; margin:0 auto 14px;">
-          Je hebt de buit veiliggesteld en bent via het bospaadje gevlucht voordat de politie arriveerde.
-          Het onderzoek start automatisch zodra de <strong>laatste student</strong> de OVT-opdracht heeft afgerond.
+          Je hebt de buit veiliggesteld en bent gevlucht voordat de politie arriveerde.
+          Het onderzoek start automatisch zodra de <strong>laatste student</strong> de uitdaging heeft afgerond.
         </p>
         <div style="display:inline-flex; gap:16px; flex-wrap:wrap; justify-content:center; background:#fff; padding:14px 22px; border-radius:10px; border:1px solid #86efac;">
           <div>
@@ -700,32 +881,30 @@
 
       <!-- Actieve 360°-inbraak -->
       <div id="burglar-active-pano-grid" class="pano-layout">
-        <div id="burglar-pano-holder">
-          <!-- gedeelde 360 viewer wordt hier geplaatst -->
-        </div>
+        <div id="burglar-pano-holder"></div>
         <div class="card">
           <h3>Inbraak-stappenplan</h3>
           <p style="font-size:0.86rem; color:var(--muted);">
-            Doorloop de stappen via de <strong style="color:var(--red);">rode</strong> markers in de 360°-woning:
+            Doorloop de stappen via de <strong style="color:var(--red);">rode</strong> markers in de 360°-omgeving:
           </p>
           <div id="burglar-steps-list"></div>
           <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
           <div id="burglar-clue-box" style="font-size:0.85rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;">
-            <strong>Notitie:</strong> Forceer eerst de voordeur bij het Exterieur.
+            <strong>Notitie:</strong> Forceer eerst de entree bij het Exterieur.
           </div>
         </div>
       </div>
     </div>
 
-    <!-- SCHERM: 25 ZINNEN OVT-OEFENING -->
+    <!-- SCHERM CASUS 1: 25 ZINNEN OVT-OEFENING -->
     <div id="view-ovt" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
-            <h2 id="ovt-title">OVT-Trainer: 25 zinnen naar de Onvoltooid Verleden Tijd</h2>
+            <h2 id="ovt-title">OVT-Trainer (Casus 1): 25 zinnen naar de Onvoltooid Verleden Tijd</h2>
             <p style="color:var(--muted); margin:0;">
               Zet onderstaande zinnen uit de <strong>voltooid tegenwoordige tijd (VTT)</strong> om in de <strong>onvoltooid verleden tijd (OVT)</strong>.<br />
-              <em>Spelling, koppeltekens en apostrofs worden streng gecontroleerd! Kom je er niet uit? Overleg en help elkaar! Antwoorden worden automatisch gecontroleerd.</em>
+              <em>Spelling, koppeltekens en apostrofs worden streng gecontroleerd! Overleg en help elkaar! Antwoorden worden automatisch nagekeken.</em>
             </p>
             <div id="ovt-practice-notice" class="hidden" style="margin-top:8px; padding:8px 12px; background:#fef3c7; color:#92400e; border-radius:8px; font-size:0.85rem; font-weight:600;">
               Oefenmodus: zodra de docent de inbraakronde start, gaat de officiële race voor alle OVT-studenten opnieuw vanaf 0/25 van start.
@@ -740,21 +919,98 @@
       <div id="ovt-questions-container"></div>
     </div>
 
+    <!-- SCHERM CASUS 2: 3D-VOORRUIT PATROUILLE DOOLHOF (OC MELDINGEN & PACMAN MAZE) -->
+    <div id="view-maze" class="hidden">
+      <div class="cockpit-shell">
+        <div class="cockpit-topbar">
+          <div>
+            <strong style="color:var(--siren-blue); font-size:1rem;">🚓 DIENSTVOORTUIG — 3D PATROUILLE DOOLHOF (CASUS 2)</strong>
+            <div style="font-size:0.8rem; color:#cbd5e1;">Luister naar het Operationeel Centrum (OC) en kies door je voorruit de juiste afslag om bij de fietsenschuur te komen!</div>
+          </div>
+          <div id="maze-practice-notice" class="hidden" style="background:#f59e0b; color:#09172b; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:800;">
+            OEFENMODUS (Start bij ronde op 0/15)
+          </div>
+        </div>
+
+        <div class="windshield-viewport">
+          <canvas id="maze3dCanvas" width="900" height="470"></canvas>
+          <div class="windshield-pillar-left"></div>
+          <div class="windshield-pillar-right"></div>
+          <div class="windshield-mirror"></div>
+
+          <!-- OC Melding HUD -->
+          <div class="oc-radio-hud" id="oc-radio-hud">
+            <div class="oc-radio-label">🎙️ MELDING OPERATIONEEL CENTRUM (OC)</div>
+            <div class="oc-radio-def" id="oc-word-def">Wachten op melding...</div>
+          </div>
+
+          <!-- Straf vertraging (3 sec) bij foute afslag -->
+          <div class="maze-penalty-overlay hidden" id="maze-penalty-overlay">
+            <h2 style="margin:0 0 6px; color:#fff; font-size:1.5rem;">🚨 FOUTE AFSLAG! DIEF / BLOKKADE OP DE WEG!</h2>
+            <p style="margin:0 0 10px; max-width:520px;">
+              Je koos het verkeerde woord (<span id="maze-wrong-word-info"></span>). Keer om naar de kruising...<br />
+              <small>Dit begrip komt later in de rit nog terug!</small>
+            </p>
+            <div id="maze-penalty-countdown" style="font-size:2.4rem; font-weight:900; color:var(--gold);">3</div>
+          </div>
+
+          <!-- Keuzeknoppen linksaf / rechtsaf -->
+          <div class="maze-choice-bar" id="maze-choice-bar">
+            <button type="button" class="turn-btn" id="btn-turn-left">
+              <span class="turn-arrow-tag">⬅️ LINKSAF</span>
+              <span id="lbl-word-left" style="flex:1; text-align:center;">-</span>
+            </button>
+            <button type="button" class="turn-btn" id="btn-turn-right">
+              <span id="lbl-word-right" style="flex:1; text-align:center;">-</span>
+              <span class="turn-arrow-tag">RECHTSAF ➡️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dashboard onder de voorruit -->
+        <div class="cockpit-dashboard">
+          <div class="dash-stats">
+            <div class="dash-pill">
+              <small style="color:#94a3b8; display:block;">Route naar schuur</small>
+              <strong id="maze-progress-text" style="color:var(--siren-blue); font-size:1.1rem;">0 / 15 afslagen</strong>
+            </div>
+            <div class="dash-pill">
+              <small style="color:#94a3b8; display:block;">Patrouillescore</small>
+              <strong id="maze-score-text" style="color:var(--gold); font-size:1.1rem;">0 pt</strong>
+            </div>
+            <div class="dash-pill">
+              <small style="color:#94a3b8; display:block;">Fouten</small>
+              <strong id="maze-mistakes-text" style="color:#f87171; font-size:1.1rem;">0</strong>
+            </div>
+            <div id="maze-arrived-banner" class="hidden" style="background:#16a34a; color:#fff; padding:8px 14px; border-radius:8px; font-weight:800;">
+              ✅ Aangekomen bij schuur! Wachten op overige collega's...
+            </div>
+          </div>
+          <div class="minimap-wrap">
+            <div style="text-align:right; font-size:0.75rem; color:#94a3b8;">
+              <strong style="color:#fff;">Pacman-Radar</strong><br />25×30 Wijkkaart<br />Klik ⬅️ of ➡️
+            </div>
+            <canvas id="mazeMiniCanvas" width="125" height="150"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- SCHERM: 360° PLAATS DELICT & MUTATIE + LIVEFEED -->
     <div id="view-investigation" class="hidden">
       <!-- Uitkomst-banner (Heterdaad met ID-kaart OF Ontsnapt) -->
       <div id="investigation-outcome-banner" class="hidden"></div>
 
-      <!-- Speciaal dossier voor de ex-inbreker: Casus 2 -->
-      <div id="ex-burglar-casus2-card" class="card hidden" style="border-left:6px solid var(--gold); background:#fffbeb;">
+      <!-- Vervangend dossier voor de ex-inbreker -->
+      <div id="ex-burglar-alt-card" class="card hidden" style="border-left:6px solid var(--gold); background:#fffbeb;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
           <div>
-            <span class="status-badge status-waiting">JOUW ONDERZOEKSOPDRACHT: CASUS 2</span>
-            <h2 style="margin:6px 0 2px;">Casus 2 — Diefstal/Inbraak Lindenlaan 18 (Jouw recherche-opdracht)</h2>
+            <span class="status-badge status-waiting">VERVANGENDE ONDERZOEKSOPDRACHT</span>
+            <h2 style="margin:6px 0 2px;">Vervangende Casus — Woninginbraak Lindenlaan 18</h2>
           </div>
         </div>
         <p style="margin-top:0;">
-          Omdat jij in Casus 1 zelf de inbreker was, werk jij nu als rechercheur <strong>Casus 2</strong> zelfstandig uit in je mutatie hieronder. Verwerk alle <strong>Gouden W's</strong> en schrijf de <strong>redenen van wetenschap in de OVT</strong>!
+          Omdat jij in deze ronde zelf de inbreker was, werk jij nu als rechercheur deze <strong>vervangende casus</strong> zelfstandig uit in je mutatie hieronder. Verwerk alle <strong>Gouden W's</strong> en schrijf de <strong>redenen van wetenschap in de OVT</strong>!
         </p>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
           <div class="trace-checklist-item">
@@ -765,37 +1021,35 @@
             <strong>Aangetroffen sporen (Redenen van Wetenschap):</strong><br />
             • Achterdeur: ingeslagen keukenruitje en wriksporen (koevoet) bij het raamkozijnslot.<br />
             • Keukenvloer: bloedspoor op een glasscherf.<br />
-            • Woonkamer/hal: natte schoenafdrukken richting de openstaande kluis in de studeerkamer (2 laptops en € 450,- contant geld weggenomen).<br />
+            • Studeerkamer: natte schoenafdrukken richting de openstaande kluis (2 laptops en € 450,- contant geld weggenomen).<br />
             • Achtertuin: getuige zag een man in zwarte regenjas over de schutting klimmen en wegrennen richting het park.
           </div>
         </div>
       </div>
 
-      <!-- 360° Plaats Delict (verborgen of optioneel voor Casus 1-onderzoekers) -->
-      <div id="casus1-pano-card" class="card">
+      <!-- 360° Plaats Delict -->
+      <div id="casus-pano-card" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
-            <h2 style="margin-bottom:2px;">360° Plaats Delict — Woninginspectie</h2>
-            <small style="color:var(--muted);">Verken het exterieur en interieur in 360°, klik op alle gele sporenmarkers en verwerk je bevindingen in de mutatie hieronder.</small>
+            <h2 id="invest-pano-title" style="margin-bottom:2px;">360° Plaats Delict — Inspectie</h2>
+            <small id="invest-pano-subtitle" style="color:var(--muted);">Verken alle ruimtes in 360°, klik op alle gele sporenmarkers en verwerk je bevindingen in de mutatie hieronder.</small>
           </div>
           <span id="traces-found-counter" class="status-badge status-investigation">0 sporen onderzocht</span>
         </div>
 
         <div class="pano-layout">
-          <div id="invest-pano-holder">
-            <!-- gedeelde 360° wrapper wordt hier geplaatst -->
-          </div>
+          <div id="invest-pano-holder"></div>
           <div>
             <div class="card" style="margin-bottom:14px; background:#f8fafc;">
               <h3 style="font-size:1rem;">Sporeninspectie</h3>
               <div id="selected-trace-panel">
                 <p style="color:var(--muted); font-size:0.9rem;">
-                  Klik op een <strong>gele marker</strong> in de 360°-omgeving om een spoor van dichtbij te bekijken. Klik op een spoorafbeelding om hem op volledige grootte te bekijken.
+                  Klik op een <strong>gele marker</strong> in de 360°-omgeving om een spoor van dichtbij te bekijken. Klik op een spoorafbeelding om hem op authentieke grootte te bekijken.
                 </p>
               </div>
             </div>
             <div class="card" style="margin-bottom:0;">
-              <h3 style="font-size:1rem;">Aangetroffen sporen in deze woning</h3>
+              <h3 style="font-size:1rem;">Aangetroffen sporen op het Plaats Delict</h3>
               <div id="invest-trace-checklist"></div>
             </div>
           </div>
@@ -804,27 +1058,26 @@
 
       <!-- GEÏSOLEERDE INVOERRUIMTE + LIVEFEED PER KLAS -->
       <div class="workspace-grid">
-        <!-- LINKER KOLOM: INVOERRUIMTE (WORDT NOOIT HERLADEN DOOR FIREBASE UPDATES) -->
         <div class="card" id="mutation-form-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <h2 style="margin-bottom:4px;">Mutatie opstellen (<span id="mutation-casus-label">Casus 1</span>)</h2>
           </div>
           <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
-            Beschrijf het betreden van de woning en het onderzoek. Verwerk <strong>alle Gouden W's</strong> en beschrijf de sporen (plus eventuele ID-gegevens bij heterdaad) in de <strong>redenen van wetenschap in de verleden tijd (OVT)</strong>. Je concept wordt lokaal automatisch opgeslagen tijdens het typen.
+            Beschrijf het betreden van het Plaats Delict en jouw waarnemingen. Verwerk <strong>alle Gouden W's</strong> en beschrijf de sporen (plus eventuele aanwijzingen van omkatten of ID-gegevens bij heterdaad) in de <strong>redenen van wetenschap in de verleden tijd (OVT)</strong>.
           </p>
 
           <div class="gw-grid">
             <div>
               <label for="gw-wie">Wie (melder / benadeelde / verdachte)</label>
-              <input type="text" id="gw-wie" placeholder="Bijv. Bewoners / aangehouden verdachte + ID-gegevens" />
+              <input type="text" id="gw-wie" placeholder="Bijv. Benadeelde / aangehouden verdachte + ID-gegevens" />
             </div>
             <div>
               <label for="gw-wat">Wat (strafbaar feit / weggenomen goed)</label>
-              <input type="text" id="gw-wat" placeholder="Bijv. Woninginbraak, (poging) diefstal..." />
+              <input type="text" id="gw-wat" placeholder="Bijv. Inbraak, diefstal e-bike, vermoeden heling/omkatten" />
             </div>
             <div>
               <label for="gw-waar">Waar (locatie / ruimtes)</label>
-              <input type="text" id="gw-waar" placeholder="Bijv. Hoekwoning aan bospaadje, hal, slaapkamer" />
+              <input type="text" id="gw-waar" placeholder="Bijv. Schuur / hoekwoning / hal / slaapkamer" />
             </div>
             <div>
               <label for="gw-wanneer">Wanneer (tijdstip aantreffen / betreden)</label>
@@ -832,16 +1085,16 @@
             </div>
             <div>
               <label for="gw-waarmee">Waarmee (braakmiddel / gereedschap)</label>
-              <input type="text" id="gw-waarmee" placeholder="Bijv. Schroevendraaier / koevoet" />
+              <input type="text" id="gw-waarmee" placeholder="Bijv. Koevoet / schroevendraaier / betonschaar" />
             </div>
             <div>
               <label for="gw-hoe">Hoe / Waarom (wijze van binnendringen &amp; vlucht/aanhouding)</label>
-              <input type="text" id="gw-hoe" placeholder="Bijv. Slot geforceerd, op heterdaad aangehouden / gevlucht" />
+              <input type="text" id="gw-hoe" placeholder="Bijv. Schuurdeur geforceerd, op heterdaad aangehouden / gevlucht" />
             </div>
           </div>
 
           <label for="mutatie-tekst">Mutatietekst &amp; Redenen van Wetenschap (in de verleden tijd!)</label>
-          <textarea id="mutatie-tekst" rows="8" placeholder="Begin bijv. met: Op [datum] om [tijd] uur betrad ik de woning aan... Ik zag bij de voordeur... Op de trap nam ik waar... In de slaapkamer/inloopkast zag ik..."></textarea>
+          <textarea id="mutatie-tekst" rows="8" placeholder="Begin bijv. met: Op [datum] om [tijd] uur betrad ik... Ik zag bij de entree... Ik nam waar..."></textarea>
 
           <div class="helper-pills" id="mutatie-helper-pills">
             <span class="helper-pill" data-check="wie">Wie</span>
@@ -850,7 +1103,7 @@
             <span class="helper-pill" data-check="wanneer">Wanneer</span>
             <span class="helper-pill" data-check="waarmee">Waarmee</span>
             <span class="helper-pill" data-check="hoe">Hoe/Waarom</span>
-            <span class="helper-pill" data-check="sporen">Sporen (braak/zool/DNA/haar/glas)</span>
+            <span class="helper-pill" data-check="sporen">Sporen (braak/zool/DNA/omkat/band)</span>
             <span class="helper-pill" data-check="rw">Redenen v. wetenschap (OVT)</span>
           </div>
           <div id="ovt-warning-hint" style="font-size:0.82rem; color:#b45309; margin-bottom:10px; min-height:18px;"></div>
@@ -861,7 +1114,6 @@
           </div>
         </div>
 
-        <!-- RECHTER KOLOM: LIVEFEED PER KLAS -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h2 style="margin:0;">Livefeed — Klas <span id="livefeed-class-name">-</span></h2>
@@ -880,11 +1132,7 @@
     <!-- GEDEELDE 360° PANORAMA WRAPPER -->
     <div id="shared-pano-container" class="hidden">
       <div id="panorama-wrapper">
-        <div class="scene-switcher">
-          <button class="scene-btn active" data-scene="exterieur" type="button">1. Exterieur (360°)</button>
-          <button class="scene-btn" data-scene="hal" type="button">2. Hal &amp; Trap (360°)</button>
-          <button class="scene-btn" data-scene="slaapkamer" type="button">3. Slaapkamer &amp; Inloopkast (360°)</button>
-        </div>
+        <div class="scene-switcher" id="scene-switcher"></div>
         <div id="panorama"></div>
       </div>
       <div id="pano-file-warning" class="hidden" style="margin-top:8px; padding:10px; background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; font-size:0.84rem; color:#92400e;"></div>
@@ -892,7 +1140,7 @@
   </section>
 </main>
 
-<!-- MODAL: INBREKER SLOTKRAAK / CIJFERSLOT / KAST ZOEKEN -->
+<!-- MODAL: INBREKER SLOTKRAAK / CIJFERSLOT / ZOEKEN -->
 <div id="burglar-action-modal" class="modal-backdrop hidden">
   <div class="modal-content" style="max-width:520px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -945,38 +1193,33 @@
           <select id="teacher-class-select"></select>
         </div>
         <div>
-          <label for="teacher-casus-select">Speelronde / Casus</label>
+          <label for="teacher-casus-select">Kies Casus</label>
           <select id="teacher-casus-select">
-            <option value="1">Casus 1 — Hoekwoning (Voordeur &amp; Bospaadje)</option>
-            <option value="2">Casus 2 — Tweede klassikale ronde (Nieuwe 25 OVT-zinnen)</option>
+            <option value="1">Casus 1 — Hoekwoning &amp; OVT-Race (25 zinnen)</option>
+            <option value="2">Casus 2 — Omkat-Fietsenschuur &amp; 3D-Doolhof (15 OC-woorden)</option>
           </select>
         </div>
       </div>
 
       <div style="margin-bottom:14px;">
         <label for="teacher-mission-select">Opdracht voor de inbreker (te stelen voorwerp)</label>
-        <select id="teacher-mission-select">
-          <option value="Het gouden erfstuk-horloge uit de witte ladekast in de slaapkamer">Het gouden erfstuk-horloge uit de witte ladekast in de slaapkamer</option>
-          <option value="Het sieradenkistje uit de witte ladekast in de slaapkamer">Het sieradenkistje uit de witte ladekast in de slaapkamer</option>
-          <option value="De envelop met contant geld uit de bovenste lade in de slaapkamer">De envelop met contant geld uit de bovenste lade in de slaapkamer</option>
-          <option value="De merkhorloges en ringen uit de slaapkamer">De merkhorloges en ringen uit de slaapkamer</option>
-        </select>
+        <select id="teacher-mission-select"></select>
       </div>
 
       <div style="padding:10px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; font-size:0.85rem; margin-bottom:14px; color:#1e3a8a;">
-        <strong>Spelregel:</strong> Zodra je start gaan alle OVT-studenten opnieuw vanaf <code>0/25</code> aan de slag. De <strong>laatste student</strong> die alle 25 zinnen goed heeft bepaalt wanneer de politie binnenvalt! Zit de inbreker dan nog op het Plaats Delict, dan volgt aanhouding op heterdaad met ID-gegevens.
+        <strong>Spelregel:</strong> Bij start gaan alle andere studenten opnieuw op <code>0</code> aan de slag. De <strong>laatste student</strong> die de opdracht afrondt bepaalt het tijdstip van binnenkomst! Zit de inbreker nog op het Plaats Delict → aanhouding op heterdaad met ID-kaart.
       </div>
 
       <div class="card" style="background:#f8fafc; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-          <h3 style="margin:0;">Ingelogde studenten &amp; OVT-voortgang</h3>
+          <h3 style="margin:0;">Ingelogde studenten &amp; Voortgang</h3>
           <span id="teacher-race-summary" style="font-size:0.85rem; font-weight:700; color:var(--navy);"></span>
         </div>
         <div id="teacher-students-list" style="font-size:0.9rem;">Laden...</div>
       </div>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-        <button id="btn-start-burglary" class="btn-danger" type="button">Start Inbraak + OVT-race</button>
+        <button id="btn-start-burglary" class="btn-danger" type="button">Start Inbraak + Klasrace</button>
         <button id="btn-force-raid" class="btn-gold" type="button">Noodknop: Politie valt nu binnen</button>
         <button id="btn-reset-class" class="btn-light" type="button">Reset klas</button>
       </div>
@@ -1008,7 +1251,7 @@
   };
 
   const app = initializeApp(firebaseConfig);
-  try { getAnalytics(app); } catch (e) { /* genegeerd bij adblocker/lokaal */ }
+  try { getAnalytics(app); } catch (e) {}
   const db = getDatabase(app);
   const ROOT_PATH = "woninginbraak_casus";
 
@@ -1018,7 +1261,20 @@
   ];
   const TEACHER_PIN = "112";
 
-  // Pool van gefingeerde ID-kaarten voor de inbreker (wordt bij heterdaad overhandigd)
+  const CASUS_MISSIONS = {
+    1: [
+      "Het gouden erfstuk-horloge uit de witte ladekast in de slaapkamer",
+      "Het sieradenkistje uit de witte ladekast in de slaapkamer",
+      "De envelop met contant geld uit de bovenste lade in de slaapkamer",
+      "De merkhorloges en ringen uit de slaapkamer"
+    ],
+    2: [
+      "De matzwarte high-end e-MTB (waarde € 5.400,-) uit het middelste fietsenrek",
+      "De luxe elektrische stadsfiets met Bosch-middenmotor (waarde € 4.200,-)",
+      "De exclusieve elektrische fatbike (waarde € 3.900,-) uit de schuur"
+    ]
+  };
+
   const FAKE_ID_POOL = [
     {
       naam: "Vermeulen, Daan",
@@ -1054,465 +1310,166 @@
     }
   ];
 
-  // CASUS 1: 25 originele OVT-zinnen (streng gecontroleerd op spelling, koppeltekens & apostrofs)
-  const OVT_CASUS_1 = [
-    {
-      vtt: "1. De inbreker heeft de voordeur opengebroken.",
-      answers: [
-        "de inbreker brak de voordeur open",
-        "brak de inbreker de voordeur open"
-      ],
-      hint: "openbreken -> brak ... open"
-    },
-    {
-      vtt: "2. De bewoners hebben direct 112 gebeld.",
-      answers: [
-        "de bewoners belden direct 112",
-        "direct belden de bewoners 112",
-        "belden de bewoners direct 112",
-        "belden direct de bewoners 112"
-      ],
-      hint: "bellen -> belden ('t ex-kofschip: l -> -den)"
-    },
-    {
-      vtt: "3. Hebben de agenten de woning veilig betreden?",
-      answers: [
-        "betraden de agenten de woning veilig",
-        "betraden de agenten veilig de woning",
-        "de agenten betraden de woning veilig",
-        "de agenten betraden veilig de woning"
-      ],
-      hint: "betreden -> betraden (sterk werkwoord)"
-    },
-    {
-      vtt: "4. Ik heb modderige zoolafdrukken op de trap gezien.",
-      answers: [
-        "ik zag modderige zoolafdrukken op de trap",
-        "op de trap zag ik modderige zoolafdrukken",
-        "zag ik modderige zoolafdrukken op de trap",
-        "zag ik op de trap modderige zoolafdrukken"
-      ],
-      hint: "zien -> zag"
-    },
-    {
-      vtt: "5. De verdachte is via het bospaadje gevlucht.",
-      answers: [
-        "de verdachte vluchtte via het bospaadje",
-        "via het bospaadje vluchtte de verdachte",
-        "vluchtte de verdachte via het bospaadje"
-      ],
-      hint: "vluchten -> vluchtte (stam vlucht + te)"
-    },
-    {
-      vtt: "6. Heeft de dader een schroevendraaier gebruikt?",
-      answers: [
-        "gebruikte de dader een schroevendraaier",
-        "de dader gebruikte een schroevendraaier"
-      ],
-      hint: "gebruiken -> gebruikte"
-    },
-    {
-      vtt: "7. Wij hebben de braakschade aan het kozijn gefotografeerd.",
-      answers: [
-        "wij fotografeerden de braakschade aan het kozijn",
-        "we fotografeerden de braakschade aan het kozijn",
-        "fotografeerden wij de braakschade aan het kozijn",
-        "fotografeerden we de braakschade aan het kozijn"
-      ],
-      hint: "fotograferen -> fotografeerden"
-    },
-    {
-      vtt: "8. De rechercheur heeft een haar op de leuning aangetroffen.",
-      answers: [
-        "de rechercheur trof een haar op de leuning aan",
-        "de rechercheur trof op de leuning een haar aan",
-        "op de leuning trof de rechercheur een haar aan",
-        "trof de rechercheur een haar op de leuning aan",
-        "trof de rechercheur op de leuning een haar aan"
-      ],
-      hint: "aantreffen -> trof ... aan"
-    },
-    {
-      vtt: "9. Heb je de ladekast in de slaapkamer doorzocht?",
-      answers: [
-        "doorzocht je de ladekast in de slaapkamer",
-        "doorzocht jij de ladekast in de slaapkamer",
-        "je doorzocht de ladekast in de slaapkamer",
-        "jij doorzocht de ladekast in de slaapkamer"
-      ],
-      hint: "doorzoeken (onscheidbaar) -> doorzocht"
-    },
-    {
-      vtt: "10. De dader heeft een gouden horloge meegenomen.",
-      answers: [
-        "de dader nam een gouden horloge mee",
-        "nam de dader een gouden horloge mee"
-      ],
-      hint: "meenemen -> nam ... mee"
-    },
-    {
-      vtt: "11. De collega's hebben de hele hal afgezet.",
-      answers: [
-        "de collega's zetten de hele hal af",
-        "zetten de collega's de hele hal af"
-      ],
-      hint: "afzetten -> zetten ... af (let op apostrof in collega's!)"
-    },
-    {
-      vtt: "12. Wat heeft de getuige precies gehoord?",
-      answers: [
-        "wat hoorde de getuige precies",
-        "de getuige hoorde precies wat"
-      ],
-      hint: "horen -> hoorde"
-    },
-    {
-      vtt: "13. De buurman heeft een donkere auto opgemerkt.",
-      answers: [
-        "de buurman merkte een donkere auto op",
-        "merkte de buurman een donkere auto op"
-      ],
-      hint: "opmerken -> merkte ... op"
-    },
-    {
-      vtt: "14. De forensisch onderzoeker heeft het DNA-spoor veiliggesteld.",
-      answers: [
-        "de forensisch onderzoeker stelde het dna-spoor veilig",
-        "stelde de forensisch onderzoeker het dna-spoor veilig"
-      ],
-      hint: "veiligstellen -> stelde ... veilig (let op het koppelteken in DNA-spoor!)"
-    },
-    {
-      vtt: "15. Zijn de sieraden uit de inloopkast verdwenen?",
-      answers: [
-        "verdwenen de sieraden uit de inloopkast",
-        "de sieraden verdwenen uit de inloopkast"
-      ],
-      hint: "verdwijnen -> verdwenen"
-    },
-    {
-      vtt: "16. De verdachte heeft zijn handschoenen in de bosjes gegooid.",
-      answers: [
-        "de verdachte gooide zijn handschoenen in de bosjes",
-        "in de bosjes gooide de verdachte zijn handschoenen",
-        "gooide de verdachte zijn handschoenen in de bosjes"
-      ],
-      hint: "gooien -> gooide"
-    },
-    {
-      vtt: "17. Ik heb verse krassen rond het slot waargenomen.",
-      answers: [
-        "ik nam verse krassen rond het slot waar",
-        "nam ik verse krassen rond het slot waar"
-      ],
-      hint: "waarnemen -> nam ... waar"
-    },
-    {
-      vtt: "18. Hoe laat heeft de melder de inbraak ontdekt?",
-      answers: [
-        "hoe laat ontdekte de melder de inbraak"
-      ],
-      hint: "ontdekken -> ontdekte"
-    },
-    {
-      vtt: "19. De politiehond heeft het vluchtspoor gevolgd.",
-      answers: [
-        "de politiehond volgde het vluchtspoor",
-        "volgde de politiehond het vluchtspoor"
-      ],
-      hint: "volgen -> volgde"
-    },
-    {
-      vtt: "20. Wij hebben alle gouden W's in de mutatie verwerkt.",
-      answers: [
-        "wij verwerkten alle gouden w's in de mutatie",
-        "we verwerkten alle gouden w's in de mutatie",
-        "in de mutatie verwerkten wij alle gouden w's",
-        "in de mutatie verwerkten we alle gouden w's",
-        "verwerkten wij alle gouden w's in de mutatie",
-        "verwerkten we alle gouden w's in de mutatie"
-      ],
-      hint: "verwerken -> verwerkten (let op apostrof in W's!)"
-    },
-    {
-      vtt: "21. Heeft u verdachte personen in de straat gezien?",
-      answers: [
-        "zag u verdachte personen in de straat",
-        "zag u in de straat verdachte personen",
-        "u zag verdachte personen in de straat",
-        "u zag in de straat verdachte personen"
-      ],
-      hint: "zien -> zag"
-    },
-    {
-      vtt: "22. De inbreker heeft een flesje water op de grond gezet.",
-      answers: [
-        "de inbreker zette een flesje water op de grond",
-        "de inbreker zette op de grond een flesje water",
-        "op de grond zette de inbreker een flesje water",
-        "zette de inbreker een flesje water op de grond",
-        "zette de inbreker op de grond een flesje water"
-      ],
-      hint: "zetten -> zette"
-    },
-    {
-      vtt: "23. De agenten hebben de buurvrouw als getuige verhoord.",
-      answers: [
-        "de agenten verhoorden de buurvrouw als getuige",
-        "als getuige verhoorden de agenten de buurvrouw",
-        "verhoorden de agenten de buurvrouw als getuige"
-      ],
-      hint: "verhoren -> verhoorden"
-    },
-    {
-      vtt: "24. Waarom heeft de dader de kasten leeggehaald?",
-      answers: [
-        "waarom haalde de dader de kasten leeg"
-      ],
-      hint: "leeghalen -> haalde ... leeg"
-    },
-    {
-      vtt: "25. Het team heeft de aangifte direct opgenomen.",
-      answers: [
-        "het team nam de aangifte direct op",
-        "het team nam direct de aangifte op",
-        "direct nam het team de aangifte op",
-        "nam het team de aangifte direct op",
-        "nam het team direct de aangifte op"
-      ],
-      hint: "opnemen -> nam ... op"
-    }
+  // CASUS 1: 25 OVT-zinnen (streng op spelling, apostrofs en koppeltekens)
+  const OVT_EXERCISES = [
+    { vtt: "1. De inbreker heeft de voordeur opengebroken.", answers: ["de inbreker brak de voordeur open", "brak de inbreker de voordeur open"], hint: "openbreken -> brak ... open" },
+    { vtt: "2. De bewoners hebben direct 112 gebeld.", answers: ["de bewoners belden direct 112", "direct belden de bewoners 112", "belden de bewoners direct 112", "belden direct de bewoners 112"], hint: "bellen -> belden" },
+    { vtt: "3. Hebben de agenten de woning veilig betreden?", answers: ["betraden de agenten de woning veilig", "betraden de agenten veilig de woning", "de agenten betraden de woning veilig", "de agenten betraden veilig de woning"], hint: "betreden -> betraden" },
+    { vtt: "4. Ik heb modderige zoolafdrukken op de trap gezien.", answers: ["ik zag modderige zoolafdrukken op de trap", "op de trap zag ik modderige zoolafdrukken", "zag ik modderige zoolafdrukken op de trap", "zag ik op de trap modderige zoolafdrukken"], hint: "zien -> zag" },
+    { vtt: "5. De verdachte is via het bospaadje gevlucht.", answers: ["de verdachte vluchtte via het bospaadje", "via het bospaadje vluchtte de verdachte", "vluchtte de verdachte via het bospaadje"], hint: "vluchten -> vluchtte" },
+    { vtt: "6. Heeft de dader een schroevendraaier gebruikt?", answers: ["gebruikte de dader een schroevendraaier", "de dader gebruikte een schroevendraaier"], hint: "gebruiken -> gebruikte" },
+    { vtt: "7. Wij hebben de braakschade aan het kozijn gefotografeerd.", answers: ["wij fotografeerden de braakschade aan het kozijn", "we fotografeerden de braakschade aan het kozijn", "fotografeerden wij de braakschade aan het kozijn", "fotografeerden we de braakschade aan het kozijn"], hint: "fotograferen -> fotografeerden" },
+    { vtt: "8. De rechercheur heeft een haar op de leuning aangetroffen.", answers: ["de rechercheur trof een haar op de leuning aan", "de rechercheur trof op de leuning een haar aan", "op de leuning trof de rechercheur een haar aan", "trof de rechercheur een haar op de leuning aan", "trof de rechercheur op de leuning een haar aan"], hint: "aantreffen -> trof ... aan" },
+    { vtt: "9. Heb je de ladekast in de slaapkamer doorzocht?", answers: ["doorzocht je de ladekast in de slaapkamer", "doorzocht jij de ladekast in de slaapkamer", "je doorzocht de ladekast in de slaapkamer", "jij doorzocht de ladekast in de slaapkamer"], hint: "doorzoeken -> doorzocht" },
+    { vtt: "10. De dader heeft een gouden horloge meegenomen.", answers: ["de dader nam een gouden horloge mee", "nam de dader een gouden horloge mee"], hint: "meenemen -> nam ... mee" },
+    { vtt: "11. De collega's hebben de hele hal afgezet.", answers: ["de collega's zetten de hele hal af", "zetten de collega's de hele hal af"], hint: "afzetten -> zetten ... af (let op collega's!)" },
+    { vtt: "12. Wat heeft de getuige precies gehoord?", answers: ["wat hoorde de getuige precies", "de getuige hoorde precies wat"], hint: "horen -> hoorde" },
+    { vtt: "13. De buurman heeft een donkere auto opgemerkt.", answers: ["de buurman merkte een donkere auto op", "merkte de buurman een donkere auto op"], hint: "opmerken -> merkte ... op" },
+    { vtt: "14. De forensisch onderzoeker heeft het DNA-spoor veiliggesteld.", answers: ["de forensisch onderzoeker stelde het dna-spoor veilig", "stelde de forensisch onderzoeker het dna-spoor veilig"], hint: "veiligstellen -> stelde ... veilig (let op DNA-spoor!)" },
+    { vtt: "15. Zijn de sieraden uit de inloopkast verdwenen?", answers: ["verdwenen de sieraden uit de inloopkast", "de sieraden verdwenen uit de inloopkast"], hint: "verdwijnen -> verdwenen" },
+    { vtt: "16. De verdachte heeft zijn handschoenen in de bosjes gegooid.", answers: ["de verdachte gooide zijn handschoenen in de bosjes", "in de bosjes gooide de verdachte zijn handschoenen", "gooide de verdachte zijn handschoenen in de bosjes"], hint: "gooien -> gooide" },
+    { vtt: "17. Ik heb verse krassen rond het slot waargenomen.", answers: ["ik nam verse krassen rond het slot waar", "nam ik verse krassen rond het slot waar"], hint: "waarnemen -> nam ... waar" },
+    { vtt: "18. Hoe laat heeft de melder de inbraak ontdekt?", answers: ["hoe laat ontdekte de melder de inbraak"], hint: "ontdekken -> ontdekte" },
+    { vtt: "19. De politiehond heeft het vluchtspoor gevolgd.", answers: ["de politiehond volgde het vluchtspoor", "volgde de politiehond het vluchtspoor"], hint: "volgen -> volgde" },
+    { vtt: "20. Wij hebben alle gouden W's in de mutatie verwerkt.", answers: ["wij verwerkten alle gouden w's in de mutatie", "we verwerkten alle gouden w's in de mutatie", "in de mutatie verwerkten wij alle gouden w's", "in de mutatie verwerkten we alle gouden w's", "verwerkten wij alle gouden w's in de mutatie", "verwerkten we alle gouden w's in de mutatie"], hint: "verwerken -> verwerkten (let op W's!)" },
+    { vtt: "21. Heeft u verdachte personen in de straat gezien?", answers: ["zag u verdachte personen in de straat", "zag u in de straat verdachte personen", "u zag verdachte personen in de straat", "u zag in de straat verdachte personen"], hint: "zien -> zag" },
+    { vtt: "22. De inbreker heeft een flesje water op de grond gezet.", answers: ["de inbreker zette een flesje water op de grond", "de inbreker zette op de grond een flesje water", "op de grond zette de inbreker een flesje water", "zette de inbreker een flesje water op de grond", "zette de inbreker op de grond een flesje water"], hint: "zetten -> zette" },
+    { vtt: "23. De agenten hebben de buurvrouw als getuige verhoord.", answers: ["de agenten verhoorden de buurvrouw als getuige", "als getuige verhoorden de agenten de buurvrouw", "verhoorden de agenten de buurvrouw als getuige"], hint: "verhoren -> verhoorden" },
+    { vtt: "24. Waarom heeft de dader de kasten leeggehaald?", answers: ["waarom haalde de dader de kasten leeg"], hint: "leeghalen -> haalde ... leeg" },
+    { vtt: "25. Het team heeft de aangifte direct opgenomen.", answers: ["het team nam de aangifte direct op", "het team nam direct de aangifte op", "direct nam het team de aangifte op", "nam het team de aangifte direct op", "nam het team direct de aangifte op"], hint: "opnemen -> nam ... op" }
   ];
 
-  // CASUS 2: 25 nieuwe OVT-zinnen voor een tweede klassikale speelronde
-  const OVT_CASUS_2 = [
-    {
-      vtt: "1. De getuige heeft een donkere bestelbus gezien.",
-      answers: [
-        "de getuige zag een donkere bestelbus",
-        "een donkere bestelbus zag de getuige",
-        "zag de getuige een donkere bestelbus"
-      ],
-      hint: "zien -> zag"
-    },
-    {
-      vtt: "2. De dader heeft de achterdeur met een koevoet geforceerd.",
-      answers: [
-        "de dader forceerde de achterdeur met een koevoet",
-        "met een koevoet forceerde de dader de achterdeur",
-        "forceerde de dader de achterdeur met een koevoet"
-      ],
-      hint: "forceren -> forceerde"
-    },
-    {
-      vtt: "3. Hebben de buren een harde klap gehoord?",
-      answers: [
-        "hoorden de buren een harde klap",
-        "de buren hoorden een harde klap"
-      ],
-      hint: "horen -> hoorden"
-    },
-    {
-      vtt: "4. De verdachte is over de schutting geklommen.",
-      answers: [
-        "de verdachte klom over de schutting",
-        "over de schutting klom de verdachte",
-        "klom de verdachte over de schutting"
-      ],
-      hint: "klimmen -> klom"
-    },
-    {
-      vtt: "5. Ik heb glasscherven onder het kozijn gevonden.",
-      answers: [
-        "ik vond glasscherven onder het kozijn",
-        "onder het kozijn vond ik glasscherven",
-        "vond ik glasscherven onder het kozijn"
-      ],
-      hint: "vinden -> vond"
-    },
-    {
-      vtt: "6. De bewoner heeft zijn kluis open aangetroffen.",
-      answers: [
-        "de bewoner trof zijn kluis open aan",
-        "trof de bewoner zijn kluis open aan"
-      ],
-      hint: "aantreffen -> trof ... aan"
-    },
-    {
-      vtt: "7. Heeft de recherche alle vingerafdrukken afgenomen?",
-      answers: [
-        "nam de recherche alle vingerafdrukken af",
-        "de recherche nam alle vingerafdrukken af"
-      ],
-      hint: "afnemen -> nam ... af"
-    },
-    {
-      vtt: "8. Wij hebben de hele omgeving afgezocht.",
-      answers: [
-        "wij zochten de hele omgeving af",
-        "we zochten de hele omgeving af",
-        "zochten wij de hele omgeving af",
-        "zochten we de hele omgeving af"
-      ],
-      hint: "afzoeken -> zochten ... af"
-    },
-    {
-      vtt: "9. De politie heeft de vluchtroute afgesloten.",
-      answers: [
-        "de politie sloot de vluchtroute af",
-        "sloot de politie de vluchtroute af"
-      ],
-      hint: "afsluiten -> sloot ... af"
-    },
-    {
-      vtt: "10. De inbreker heeft een zwarte rugzak achtergelaten.",
-      answers: [
-        "de inbreker liet een zwarte rugzak achter",
-        "liet de inbreker een zwarte rugzak achter"
-      ],
-      hint: "achterlaten -> liet ... achter"
-    },
-    {
-      vtt: "11. Waarom heeft de verdachte het alarm uitgeschakeld?",
-      answers: [
-        "waarom schakelde de verdachte het alarm uit"
-      ],
-      hint: "uitschakelen -> schakelde ... uit"
-    },
-    {
-      vtt: "12. De agent heeft de gegevens op het ID-bewijs gecontroleerd.",
-      answers: [
-        "de agent controleerde de gegevens op het id-bewijs",
-        "controleerde de agent de gegevens op het id-bewijs"
-      ],
-      hint: "controleren -> controleerde (let op koppelteken in ID-bewijs!)"
-    },
-    {
-      vtt: "13. De surveillant heeft een verdachte man op de fiets aangehouden.",
-      answers: [
-        "de surveillant hield een verdachte man op de fiets aan",
-        "hield de surveillant een verdachte man op de fiets aan"
-      ],
-      hint: "aanhouden -> hield ... aan"
-    },
-    {
-      vtt: "14. Heb je de camerabeelden van de buren bekeken?",
-      answers: [
-        "bekeek je de camerabeelden van de buren",
-        "bekeek jij de camerabeelden van de buren",
-        "je bekeek de camerabeelden van de buren",
-        "jij bekeek de camerabeelden van de buren"
-      ],
-      hint: "bekijken -> bekeek"
-    },
-    {
-      vtt: "15. De hondengeleider heeft het spoor in het park gevolgd.",
-      answers: [
-        "de hondengeleider volgde het spoor in het park",
-        "volgde de hondengeleider het spoor in het park"
-      ],
-      hint: "volgen -> volgde"
-    },
-    {
-      vtt: "16. Ik heb de bewoonster direct gerustgesteld.",
-      answers: [
-        "ik stelde de bewoonster direct gerust",
-        "ik stelde direct de bewoonster gerust",
-        "stelde ik de bewoonster direct gerust",
-        "stelde ik direct de bewoonster gerust"
-      ],
-      hint: "geruststellen -> stelde ... gerust"
-    },
-    {
-      vtt: "17. De dief heeft drie laptops en contant geld buitgemaakt.",
-      answers: [
-        "de dief maakte drie laptops en contant geld buit",
-        "maakte de dief drie laptops en contant geld buit"
-      ],
-      hint: "buitmaken -> maakte ... buit"
-    },
-    {
-      vtt: "18. Heeft u de verdachte richting het station zien rennen?",
-      answers: [
-        "zag u de verdachte richting het station rennen",
-        "u zag de verdachte richting het station rennen"
-      ],
-      hint: "zien rennen -> zag ... rennen"
-    },
-    {
-      vtt: "19. De melder heeft de politie binnen drie minuten gebeld.",
-      answers: [
-        "de melder belde de politie binnen drie minuten",
-        "binnen drie minuten belde de melder de politie",
-        "belde de melder de politie binnen drie minuten"
-      ],
-      hint: "bellen -> belde"
-    },
-    {
-      vtt: "20. We hebben de verklaring nauwkeurig vastgelegd.",
-      answers: [
-        "we legden de verklaring nauwkeurig vast",
-        "wij legden de verklaring nauwkeurig vast",
-        "legden we de verklaring nauwkeurig vast",
-        "legden wij de verklaring nauwkeurig vast"
-      ],
-      hint: "vastleggen -> legden ... vast"
-    },
-    {
-      vtt: "21. De verdachte heeft bij de aanhouding gezwegen.",
-      answers: [
-        "de verdachte zweeg bij de aanhouding",
-        "bij de aanhouding zweeg de verdachte",
-        "zweeg de verdachte bij de aanhouding"
-      ],
-      hint: "zwijgen -> zweeg"
-    },
-    {
-      vtt: "22. Hoeveel sieraden zijn er uit de kast gestolen?",
-      answers: [
-        "hoeveel sieraden werden er uit de kast gestolen"
-      ],
-      hint: "zijn gestolen (passief) -> werden gestolen"
-    },
-    {
-      vtt: "23. De technisch rechercheur heeft bloedsporen op het glas bemonsterd.",
-      answers: [
-        "de technisch rechercheur bemonsterde bloedsporen op het glas",
-        "bemonsterde de technisch rechercheur bloedsporen op het glas"
-      ],
-      hint: "bemonsteren -> bemonsterde"
-    },
-    {
-      vtt: "24. De collega's hebben de buit in de bosjes teruggevonden.",
-      answers: [
-        "de collega's vonden de buit in de bosjes terug",
-        "in de bosjes vonden de collega's de buit terug",
-        "vonden de collega's de buit in de bosjes terug"
-      ],
-      hint: "terugvinden -> vonden ... terug (let op apostrof in collega's!)"
-    },
-    {
-      vtt: "25. Het arrestatieteam heeft de woning snel ontruimd.",
-      answers: [
-        "het arrestatieteam ontruimde de woning snel",
-        "het arrestatieteam ontruimde snel de woning",
-        "ontruimde het arrestatieteam de woning snel",
-        "ontruimde het arrestatieteam snel de woning"
-      ],
-      hint: "ontruimen -> ontruimde"
-    }
+  // CASUS 2: 48 Woordenschat-items & exacte Pacman 25x30 maze voor 3D-voorruitspel
+  const PACMAN_VOCABULARY = [
+    { word: "determineren", def: "bepalen, vaststellen op grond van bepaalde kenmerken" },
+    { word: "souterrain", def: "ruimte van een woning die gedeeltelijk beneden straatniveau ligt" },
+    { word: "consistentie", def: "samenhang; duurzaamheid" },
+    { word: "gallicisme", def: "een (te) letterlijke vertaling uit het Frans" },
+    { word: "absolverend", def: "vrijstelling gevend voor een deel van een examen" },
+    { word: "mom", def: "dekmantel, façade" },
+    { word: "olijk", def: "leuk; guitig" },
+    { word: "hardvochtig", def: "wreed en zonder medelijden" },
+    { word: "eega", def: "echtgenote" },
+    { word: "conventie", def: "internationale overeenkomst" },
+    { word: "restrictie", def: "beperking; voorwaarde" },
+    { word: "kim", def: "rand van de horizon" },
+    { word: "partizaan", def: "guerrillastrijder" },
+    { word: "liberaal", def: "ruimdenkend; onbekrompen" },
+    { word: "diversificatie", def: "risico spreiden door voor verscheidenheid te kiezen" },
+    { word: "fecaliën", def: "uitwerpselen" },
+    { word: "contingent", def: "groep militairen of agenten" },
+    { word: "summier", def: "kort en bondig" },
+    { word: "ethiek", def: "de leer van goed en kwaad" },
+    { word: "respijt", def: "uitstel" },
+    { word: "usance", def: "gewoonte; gebruik" },
+    { word: "torso", def: "beeld dat bestaat uit een romp zonder hoofd, benen en armen" },
+    { word: "initiëren", def: "opzetten, opstarten" },
+    { word: "intrigeren", def: "de nieuwsgierigheid stimuleren" },
+    { word: "sage", def: "overgeleverd (volks-)verhaal gebaseerd op een historische gebeurtenis" },
+    { word: "loeven", def: "dichter bij de wind komen (van zeilen)" },
+    { word: "prolongeren", def: "de duur verlengen" },
+    { word: "paria", def: "verschoppeling; uitgestotene" },
+    { word: "prominent", def: "vooraanstaand; belangrijk" },
+    { word: "collaborateur", def: "iemand die in een bezet land met de bezetters samenwerkt" },
+    { word: "delinquent", def: "misdadiger, crimineel" },
+    { word: "ampel", def: "uitvoerig, omstandig" },
+    { word: "paradigma", def: "voorbeeld; rij van mogelijkheden" },
+    { word: "stabiliteit", def: "duurzaamheid; bestendigheid" },
+    { word: "fresco", def: "muurschildering met waterverf op verse kalk" },
+    { word: "pedagogische", def: "opvoedkundige" },
+    { word: "filantroop", def: "weldoener, mensenvriend" },
+    { word: "extravert", def: "naar buiten gekeerd" },
+    { word: "viool", def: "muziekinstrument met snaren en strijkstok" },
+    { word: "respectabel", def: "achtenswaardig, eerbiedwaardig" },
+    { word: "antithese", def: "tegenstelling" },
+    { word: "no-nonsense", def: "hard en zakelijk" },
+    { word: "entourage", def: "omgeving" },
+    { word: "sarcasme", def: "bittere bijtende spot" },
+    { word: "decadentie", def: "geleidelijk verval, overdreven zucht naar genot" },
+    { word: "dependances", def: "bij een hoofdgebouw behorende bijgebouwen" },
+    { word: "banaal", def: "ordinair; grof" },
+    { word: "satirische", def: "op geestige wijze kritiek leverend" }
   ];
+
+  const P_COLS = 25, P_ROWS = 30;
+  const P_TEMPLATE = [
+    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    [1,3,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,2,2,2,3,1],
+    [1,2,1,1,1,2,1,1,1,1,1,2,1,2,1,1,1,1,1,2,1,1,1,2,1],
+    [1,2,1,1,1,2,1,1,1,1,1,2,1,2,1,1,1,1,1,2,1,1,1,2,1],
+    [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1],
+    [1,2,1,1,1,2,1,2,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,2,1],
+    [1,2,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,2,1],
+    [1,1,1,1,1,2,1,1,1,1,0,2,1,2,0,1,1,1,1,2,1,1,1,1,1],
+    [0,0,0,0,1,2,1,0,0,0,0,2,0,2,0,0,0,0,1,2,1,0,0,0,0],
+    [1,1,1,1,1,2,1,0,1,1,1,4,4,4,1,1,1,0,1,2,1,1,1,1,1],
+    [0,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0],
+    [1,1,1,1,1,2,1,0,1,0,0,0,0,0,0,0,1,0,1,2,1,1,1,1,1],
+    [0,0,0,0,1,2,1,0,1,1,1,1,1,1,1,1,1,0,1,2,1,0,0,0,0],
+    [1,1,1,1,1,2,1,0,0,0,0,0,0,0,0,0,0,0,1,2,1,1,1,1,1],
+    [0,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,0],
+    [1,1,1,1,1,2,1,0,1,1,1,1,1,1,1,1,1,0,1,2,1,1,1,1,1],
+    [0,0,0,0,1,2,1,0,0,0,0,0,1,0,0,0,0,0,1,2,1,0,0,0,0],
+    [1,1,1,1,1,2,1,2,1,1,1,2,1,2,1,1,1,2,1,2,1,1,1,1,1],
+    [1,2,2,2,2,2,2,2,2,2,2,2,0,2,2,2,2,2,2,2,2,2,2,2,1],
+    [1,2,1,1,1,2,1,1,1,1,1,2,1,2,1,1,1,1,1,2,1,1,1,2,1],
+    [1,3,2,2,1,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,1,2,2,3,1],
+    [1,1,1,2,1,2,1,2,1,1,1,1,1,1,1,1,1,2,1,2,1,2,1,1,1],
+    [1,2,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,2,1],
+    [1,2,1,1,1,1,1,1,1,1,0,2,1,2,0,1,1,1,1,1,1,1,1,2,1],
+    [1,2,1,1,1,1,1,1,1,1,0,2,1,2,0,1,1,1,1,1,1,1,1,2,1],
+    [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1],
+    [1,2,1,1,1,2,1,1,1,1,1,2,1,2,1,1,1,1,1,2,1,1,1,2,1],
+    [1,2,1,1,1,2,1,1,1,1,1,2,1,2,1,1,1,1,1,2,1,1,1,2,1],
+    [1,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,1],
+    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+  ];
+  const MAZE_GOAL = 15;
+
+  // Panorama-config per casus
+  const CASUS_SCENES = {
+    1: [
+      { key: "exterieur", label: "1. Exterieur (360°)", title: "Exterieur Hoekwoning", file: "exterieur.jpeg", yaw: 25 },
+      { key: "hal", label: "2. Hal & Trap (360°)", title: "Hal & Ronde Trap", file: "hal.jpeg", yaw: 0 },
+      { key: "slaapkamer", label: "3. Slaapkamer & Inloopkast (360°)", title: "Inloopkast & Slaapkamer", file: "slaapkamer.jpeg", yaw: 20 }
+    ],
+    2: [
+      { key: "schuur_exterieur", label: "1. Schuur & Steeg Exterieur (360°)", title: "Achtertuin, Schuur & Steeg", file: "schuur_exterieur.jpeg", yaw: 0 },
+      { key: "schuur_interieur", label: "2. Schuur Interieur & Omkat-werkplaats (360°)", title: "Fietsenschuur & Werkbank", file: "schuur_interieur.jpeg", yaw: 0 }
+    ]
+  };
+
+  const SCENE_VAOV_CACHE = {
+    exterieur: 155,
+    hal: 155,
+    slaapkamer: 155,
+    schuur_exterieur: 155,
+    schuur_interieur: 155
+  };
+
+  function preloadSceneAspectRatios() {
+    Object.values(CASUS_SCENES).flat().forEach(sc => {
+      const img = new Image();
+      img.onload = () => {
+        if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+          SCENE_VAOV_CACHE[sc.key] = Math.min(180, Math.max(90, +(360 * (img.naturalHeight / img.naturalWidth)).toFixed(1)));
+        }
+      };
+      img.src = sc.file;
+    });
+  }
+  preloadSceneAspectRatios();
 
   // App state
-  let currentUser = null; // { id, name, klas }
+  let currentUser = null;
   let selectedLoginClass = "Alpha";
   let currentSession = null;
   let currentTraces = null;
   let classStudents = {};
-  let activeTab = "ovt";
+  let activeTab = "challenge";
   let panoViewer = null;
   let currentScene = "exterieur";
-  let currentPanoMode = null; // 'burglar' | 'investigation'
+  let currentPanoMode = null;
   let foundTraceIds = new Set();
   let raceTimerInterval = null;
   let unsubscribers = [];
@@ -1522,28 +1479,6 @@
   let lastOutcomeModalKey = null;
   let ovtSyncTimeout = null;
   let raceCompletionChecking = false;
-
-  // Authentieke beeldverhouding (vaov) cache voor de 360° panorama's
-  const SCENE_FILES = {
-    exterieur: "exterieur.jpeg",
-    hal: "hal.jpeg",
-    slaapkamer: "slaapkamer.jpeg"
-  };
-  const SCENE_VAOV_CACHE = { exterieur: 155, hal: 155, slaapkamer: 155 };
-
-  function preloadSceneAspectRatios() {
-    Object.entries(SCENE_FILES).forEach(([key, src]) => {
-      const img = new Image();
-      img.onload = () => {
-        if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-          const calcVaov = Math.min(180, Math.max(90, +(360 * (img.naturalHeight / img.naturalWidth)).toFixed(1)));
-          SCENE_VAOV_CACHE[key] = calcVaov;
-        }
-      };
-      img.src = src;
-    });
-  }
-  preloadSceneAspectRatios();
 
   // DOM refs
   const screenLogin = document.getElementById("screen-login");
@@ -1566,7 +1501,7 @@
     natoGrid.appendChild(btn);
   });
 
-  // Init Teacher Class Select
+  // Init Teacher Class & Mission Select
   const teacherClassSelect = document.getElementById("teacher-class-select");
   NATO_CLASSES.forEach(cls => {
     const opt = document.createElement("option");
@@ -1574,6 +1509,16 @@
     opt.textContent = cls;
     teacherClassSelect.appendChild(opt);
   });
+
+  function updateTeacherMissionOptions() {
+    const cNum = Number(document.getElementById("teacher-casus-select").value) || 1;
+    const sel = document.getElementById("teacher-mission-select");
+    sel.innerHTML = (CASUS_MISSIONS[cNum] || CASUS_MISSIONS[1]).map(m =>
+      `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`
+    ).join("");
+  }
+  document.getElementById("teacher-casus-select").onchange = updateTeacherMissionOptions;
+  updateTeacherMissionOptions();
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -1602,16 +1547,14 @@
     if (roomKey === "exterieur") return "Exterieur (bij de voordeur / voortuin)";
     if (roomKey === "hal") return "Hal & Ronde Trap";
     if (roomKey === "slaapkamer") return "Slaapkamer & Inloopkast";
-    if (roomKey === "gevlucht") return "Buiten / Bospaadje (ontsnapt)";
-    return "Woning / Plaats Delict";
+    if (roomKey === "schuur_exterieur") return "Achtertuin / Schuurdeur (Exterieur)";
+    if (roomKey === "schuur_interieur") return "In de Fietsenschuur / Omkat-werkplaats";
+    if (roomKey === "gevlucht") return "Vluchtroute buiten (ontsnapt)";
+    return "Plaats Delict";
   }
 
   function getCurrentCasusNumber() {
     return Number(currentSession?.casus || 1);
-  }
-
-  function getCurrentOvtExercises() {
-    return getCurrentCasusNumber() === 2 ? OVT_CASUS_2 : OVT_CASUS_1;
   }
 
   // Restore sessionStorage login if present
@@ -1669,6 +1612,7 @@
   btnLogout.onclick = () => {
     unsubscribers.forEach(u => u());
     unsubscribers = [];
+    stopMazeLoop();
     sessionStorage.removeItem("casus_user");
     currentUser = null;
     lastHandledRoundId = null;
@@ -1686,12 +1630,13 @@
     screenApp.classList.remove("hidden");
     headerUserPill.textContent = `${currentUser.name} • Klas ${currentUser.klas}`;
     headerUserPill.classList.remove("hidden");
+    btnLogout.classList.add("hidden"); // placeholder reset
     btnLogout.classList.remove("hidden");
 
     document.getElementById("bar-class-title").textContent = `Klas ${currentUser.klas}`;
     document.getElementById("livefeed-class-name").textContent = currentUser.klas;
 
-    buildOvtExercises(true);
+    buildOvtExercises();
     restoreOvtDraftFromLocal();
     initMutationFormIsolation();
     subscribeToClassData();
@@ -1703,31 +1648,34 @@
 
     const cls = currentUser.klas;
 
-    // 1. Students
     unsubscribers.push(onValue(ref(db, `${ROOT_PATH}/classes/${cls}/students`), snap => {
       classStudents = snap.val() || {};
       updateRaceProgressUI();
       evaluateRaceCompletion();
     }));
 
-    // 2. Session
     unsubscribers.push(onValue(ref(db, `${ROOT_PATH}/classes/${cls}/session`), snap => {
       const prevRoundId = lastHandledRoundId;
       currentSession = snap.val() || { phase: "waiting", casus: 1 };
 
-      // Detecteer nieuwe ronde / reset -> wis OVT-antwoorden voor een eerlijke start
+      // Zorg dat currentScene altijd bij actieve casus hoort
+      const validScenes = (CASUS_SCENES[getCurrentCasusNumber()] || CASUS_SCENES[1]).map(s => s.key);
+      if (!validScenes.includes(currentScene)) {
+        currentScene = validScenes[0];
+      }
+
       const incomingRoundId = currentSession.roundId || null;
       if (incomingRoundId !== prevRoundId) {
         lastHandledRoundId = incomingRoundId;
         foundTraceIds.clear();
         lastOutcomeModalKey = null;
-        if (incomingRoundId !== null) {
-          clearOvtLocalDraft();
-          buildOvtExercises(true);
+
+        if (getCurrentCasusNumber() === 1) {
+          if (incomingRoundId) clearOvtLocalDraft();
+          buildOvtExercises();
           restoreOvtDraftFromLocal();
         } else {
-          buildOvtExercises(true);
-          restoreOvtDraftFromLocal();
+          initMaze3DGame(true);
         }
       }
 
@@ -1735,7 +1683,6 @@
       updateRaceProgressUI();
     }));
 
-    // 3. Traces
     unsubscribers.push(onValue(ref(db, `${ROOT_PATH}/classes/${cls}/traces`), snap => {
       currentTraces = snap.val() || null;
       if (currentSession && currentSession.phase === "investigation") {
@@ -1746,13 +1693,12 @@
       }
     }));
 
-    // 4. Livefeed mutations (ISOLATED: raakt NOOIT het invoerformulier aan!)
     unsubscribers.push(onValue(ref(db, `${ROOT_PATH}/classes/${cls}/mutations`), snap => {
       renderLivefeed(snap.val() || {});
     }));
   }
 
-  function getEligibleOvtStudents(studentsObj, sessionObj) {
+  function getEligibleRaceStudents(studentsObj, sessionObj) {
     const burglarId = sessionObj?.burglarId;
     return Object.entries(studentsObj || {}).filter(([id, st]) => id !== burglarId && !st.excluded);
   }
@@ -1767,15 +1713,16 @@
     }
     box.classList.remove("hidden");
 
-    const eligible = getEligibleOvtStudents(classStudents, currentSession);
+    const eligible = getEligibleRaceStudents(classStudents, currentSession);
     const total = eligible.length;
     const done = eligible.filter(([, st]) => st.ovtCompleted === true).length;
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     const isBurglar = currentSession?.burglarId === currentUser?.id;
+    const casusNr = getCurrentCasusNumber();
 
     document.getElementById("race-progress-title").textContent = isBurglar
-      ? "Politie-opkomst (OVT-voortgang van jouw klasgenoten) — Schiet op!"
-      : "Klassikale voorbereiding (zodra iedereen 25/25 heeft, valt de politie binnen!)";
+      ? `Politie-opkomst (${casusNr === 2 ? "3D-patrouille" : "OVT-voortgang"} van je klasgenoten) — Schiet op!`
+      : `Klassikale voorbereiding (zodra iedereen ${casusNr === 2 ? "15/15 afslagen" : "25/25 zinnen"} heeft, valt de politie binnen!)`;
 
     document.getElementById("race-progress-stats").textContent = `${done} / ${total} studenten klaar (${pct}%)`;
     const fill = document.getElementById("race-progress-fill");
@@ -1783,12 +1730,11 @@
     fill.classList.toggle("urgent", pct >= 70);
   }
 
-  // Zodra ALLE actieve niet-inbrekers 25/25 hebben gehaald, start het onderzoek atomisch!
   async function evaluateRaceCompletion() {
     if (!currentUser || !currentSession || currentSession.phase !== "burglary") return;
     if (raceCompletionChecking) return;
 
-    const eligible = getEligibleOvtStudents(classStudents, currentSession);
+    const eligible = getEligibleRaceStudents(classStudents, currentSession);
     if (eligible.length === 0) return;
 
     const allDone = eligible.every(([, st]) => st.ovtCompleted === true);
@@ -1796,7 +1742,7 @@
 
     raceCompletionChecking = true;
     try {
-      await triggerPoliceRaid(currentUser.klas, "ovt_all_done");
+      await triggerPoliceRaid(currentUser.klas, "class_all_done");
     } finally {
       raceCompletionChecking = false;
     }
@@ -1805,7 +1751,7 @@
   async function triggerPoliceRaid(klas, triggerSource) {
     const sessionRef = ref(db, `${ROOT_PATH}/classes/${klas}/session`);
     const tx = await runTransaction(sessionRef, cur => {
-      if (!cur || cur.phase !== "burglary") return; // al afgehandeld
+      if (!cur || cur.phase !== "burglary") return;
       const escaped = cur.burglarEscaped === true;
       return {
         ...cur,
@@ -1814,7 +1760,7 @@
         endedAt: Date.now(),
         endedBy: triggerSource,
         outcome: escaped ? "escaped" : "arrested",
-        arrestedInRoom: escaped ? null : (cur.burglarRoom || "exterieur")
+        arrestedInRoom: escaped ? null : (cur.burglarRoom || (Number(cur.casus || 1) === 2 ? "schuur_exterieur" : "exterieur"))
       };
     });
 
@@ -1822,15 +1768,15 @@
       const s = tx.snapshot.val();
       const prog = s.burglarProgress || {};
       await set(ref(db, `${ROOT_PATH}/classes/${klas}/traces`), {
-        entryMethod: prog.entryMethod || "schroevendraaier",
+        casus: Number(s.casus || 1),
+        entryMethod: prog.entryMethod || (Number(s.casus) === 2 ? "koevoet" : "schroevendraaier"),
         entry: !!prog.entry,
         stairs: !!prog.stairs,
         searchedCloset: !!prog.searchedCloset,
         steal: !!prog.steal,
         escaped: !!s.burglarEscaped,
         arrestedInRoom: s.arrestedInRoom || null,
-        stolenItem: s.targetItem || "Het gouden erfstuk-horloge uit de witte ladekast",
-        escapeRoute: s.burglarEscaped ? "bospaadje" : null,
+        stolenItem: s.targetItem || "",
         committedAt: Date.now()
       });
     }
@@ -1862,43 +1808,49 @@
     const casusNum = getCurrentCasusNumber();
     const isBurglar = currentSession?.burglarId === currentUser.id;
     const timerBox = document.getElementById("race-elapsed-box");
-    const practiceNotice = document.getElementById("ovt-practice-notice");
+    const tabChallengeBtn = document.getElementById("tab-challenge");
 
-    casusBadge.textContent = `Casus ${casusNum}`;
-    document.getElementById("ovt-title").textContent = `OVT-Trainer (Casus ${casusNum}): 25 zinnen naar de Onvoltooid Verleden Tijd`;
+    casusBadge.textContent = casusNum === 2 ? "Casus 2 (Omkat-Schuur)" : "Casus 1 (Hoekwoning)";
+    tabChallengeBtn.textContent = casusNum === 2
+      ? "3D-Patrouille Doolhof (15 OC-woorden)"
+      : "OVT-Oefening (25 zinnen)";
+
+    document.getElementById("ovt-practice-notice").classList.toggle("hidden", phase !== "waiting");
+    document.getElementById("maze-practice-notice").classList.toggle("hidden", phase !== "waiting");
 
     if (phase === "waiting") {
       badge.textContent = "Voorbereiding — Oefenmodus";
       badge.className = "status-badge status-waiting";
-      subtext.textContent = "Wacht tot de docent de inbraakronde start. Je kunt vast oefenen met de 25 OVT-zinnen.";
+      subtext.textContent = casusNum === 2
+        ? "Wacht tot de docent Casus 2 start. Je kunt alvast oefenen in het 3D-doolhof!"
+        : "Wacht tot de docent de inbraakronde start. Je kunt vast oefenen met de 25 OVT-zinnen.";
       timerBox.classList.add("hidden");
-      practiceNotice.classList.remove("hidden");
       clearInterval(raceTimerInterval);
-      showTab("ovt");
+      showTab("challenge");
     } else if (phase === "burglary") {
-      practiceNotice.classList.add("hidden");
       badge.textContent = isBurglar
         ? (currentSession.burglarEscaped ? "ONTSNAPT — Wachten op politie" : "INBRAAK ACTIEF (Jij bent de inbreker!)")
-        : "Race bezig — Maak de 25 OVT-zinnen";
+        : (casusNum === 2 ? "3D-Patrouille bezig — Rij via OC naar schuur" : "Race bezig — Maak de 25 OVT-zinnen");
       badge.className = "status-badge status-burglary";
       subtext.textContent = isBurglar
         ? `Doelwit: ${currentSession.targetItem}`
-        : `Een medestudent breekt nu virtueel in! Zodra de laatste student 25/25 haalt, valt het team binnen.`;
+        : (casusNum === 2
+          ? "Een medestudent breekt nu in bij de fietsenschuur! Maak 15 goede OC-afslagen om binnen te vallen."
+          : "Een medestudent breekt nu virtueel in! Zodra de laatste student 25/25 haalt, valt het team binnen.");
 
       startLiveRaceTimers();
 
       if (isBurglar) {
-        document.getElementById("burglar-mission-text").textContent = currentSession.targetItem || "Steel het voorwerp uit de slaapkamer";
+        document.getElementById("burglar-mission-text").textContent = currentSession.targetItem || "-";
         document.getElementById("burglar-id-card-holder").innerHTML = renderIdCardHtml(
           currentSession.burglarIdentity,
           "JOUW DEKMANTEL ID-KAART (BIJ HETERDAAD OVERHANDIGD)"
         );
         showView("burglar");
       } else {
-        showTab("ovt");
+        showTab("challenge");
       }
     } else if (phase === "investigation") {
-      practiceNotice.classList.add("hidden");
       badge.textContent = currentSession.outcome === "arrested"
         ? "Plaats Delict — OP HETERDAAD!"
         : "Plaats Delict — Verdachte gevlucht";
@@ -1919,12 +1871,9 @@
     timerBox.classList.toggle("danger", currentSession?.burglarId === currentUser?.id && !currentSession?.burglarEscaped);
 
     const startedAt = currentSession.startedAt || Date.now();
-
     const tick = () => {
       const now = Date.now();
-      const elapsed = now - startedAt;
-      timerBox.textContent = `⏱ ${formatDuration(elapsed)}`;
-
+      timerBox.textContent = `⏱ ${formatDuration(now - startedAt)}`;
       if (currentSession?.burglarEscaped && currentSession?.burglarEscapedAt) {
         const escapeDurEl = document.getElementById("burglar-escape-duration");
         const waitTimerEl = document.getElementById("burglar-wait-timer");
@@ -1938,10 +1887,11 @@
 
   function renderInvestigationOutcomeAndRole() {
     const outcome = currentSession?.outcome || "escaped";
-    const isExBurglarInCasus1 = (getCurrentCasusNumber() === 1 && currentSession?.burglarId === currentUser?.id);
+    const casusNum = getCurrentCasusNumber();
+    const isExBurglar = (currentSession?.burglarId === currentUser?.id);
     const bannerEl = document.getElementById("investigation-outcome-banner");
-    const exBurglarCard = document.getElementById("ex-burglar-casus2-card");
-    const casus1PanoCard = document.getElementById("casus1-pano-card");
+    const altCard = document.getElementById("ex-burglar-alt-card");
+    const panoCard = document.getElementById("casus-pano-card");
 
     const durationStr = (currentSession?.startedAt && currentSession?.endedAt)
       ? formatDuration(currentSession.endedAt - currentSession.startedAt)
@@ -1954,7 +1904,7 @@
       bannerHtml = `
         <h2 style="color:var(--red); margin:0 0 6px;">🚨 OP HETERDAAD GEARRESTEERD!</h2>
         <p style="margin:0 0 12px;">
-          Alle OVT-studenten waren klaar in <strong>${durationStr}</strong>, terwijl de verdachte nog aanwezig was in: <strong>${escapeHtml(roomText)}</strong>.
+          Alle studenten waren klaar in <strong>${durationStr}</strong>, terwijl de verdachte nog aanwezig was in: <strong>${escapeHtml(roomText)}</strong>.
           De verdachte is aangehouden en gefouilleerd. Gebruik onderstaande <strong>ID-gegevens</strong> in je mutatie!
         </p>
         ${renderIdCardHtml(currentSession.burglarIdentity, "ID-KAART AANGEHOUDEN VERDACHTE")}
@@ -1967,15 +1917,14 @@
       bannerHtml = `
         <h2 style="color:#b45309; margin:0 0 6px;">🏃 VERDACHTE GEVLUCHT VÓÓR AANKOMST POLITIE</h2>
         <p style="margin:0;">
-          De verdachte heeft de woning binnen <strong>${escapeDur}</strong> verlaten en is gevlucht (totale OVT-voorbereidingstijd klas: ${durationStr}).
-          De identiteit van de verdachte is <strong>onbekend (N.N.)</strong>. Onderzoek alle achtergelaten sporen op het Plaats Delict!
+          De verdachte heeft het Plaats Delict binnen <strong>${escapeDur}</strong> verlaten en is gevlucht (totale voorbereidingstijd klas: ${durationStr}).
+          De identiteit van de verdachte is <strong>onbekend (N.N.)</strong>. Onderzoek alle achtergelaten sporen!
         </p>
       `;
     }
     bannerEl.innerHTML = bannerHtml;
     bannerEl.classList.remove("hidden");
 
-    // Toon eenmalig per ronde een duidelijke alarm-popup
     const modalKey = `${currentSession.roundId || "r"}_${outcome}`;
     if (lastOutcomeModalKey !== modalKey) {
       lastOutcomeModalKey = modalKey;
@@ -1983,15 +1932,17 @@
       document.getElementById("outcome-modal").classList.remove("hidden");
     }
 
-    // Als ex-inbreker in Casus 1 -> schrijf je eigen recherche-mutatie over Casus 2!
-    if (isExBurglarInCasus1) {
-      exBurglarCard.classList.remove("hidden");
-      casus1PanoCard.classList.add("hidden");
-      document.getElementById("mutation-casus-label").textContent = "Casus 2 (Vervangende opdracht)";
+    if (isExBurglar) {
+      altCard.classList.remove("hidden");
+      panoCard.classList.add("hidden");
+      document.getElementById("mutation-casus-label").textContent = "Vervangende Casus (Ex-inbreker)";
     } else {
-      exBurglarCard.classList.add("hidden");
-      casus1PanoCard.classList.remove("hidden");
-      document.getElementById("mutation-casus-label").textContent = `Casus ${getCurrentCasusNumber()}`;
+      altCard.classList.add("hidden");
+      panoCard.classList.remove("hidden");
+      document.getElementById("invest-pano-title").textContent = casusNum === 2
+        ? "360° Plaats Delict — Fietsenschuur & Omkat-werkplaats"
+        : "360° Plaats Delict — Woninginspectie";
+      document.getElementById("mutation-casus-label").textContent = `Casus ${casusNum}`;
     }
 
     loadMutationDraftForActiveCasus();
@@ -2001,12 +1952,14 @@
     document.getElementById("outcome-modal").classList.add("hidden");
   };
 
-  document.getElementById("tab-ovt").onclick = () => showTab("ovt");
+  document.getElementById("tab-challenge").onclick = () => showTab("challenge");
   document.getElementById("tab-crime-scene").onclick = () => {
     if (currentSession?.phase === "burglary" && currentSession?.burglarId === currentUser.id) {
       showView("burglar");
     } else if (currentSession?.phase === "burglary") {
-      showToast("Nog even geduld: maak eerst alle 25 OVT-zinnen af. Zodra iedereen klaar is start het onderzoek!");
+      showToast(getCurrentCasusNumber() === 2
+        ? "Rond eerst alle 15 OC-afslagen in het 3D-doolhof af!"
+        : "Maak eerst alle 25 OVT-zinnen af. Zodra iedereen klaar is start het onderzoek!");
     } else {
       showTab("investigation");
     }
@@ -2014,16 +1967,21 @@
 
   function showTab(tab) {
     activeTab = tab;
-    if (tab === "ovt") showView("ovt");
-    else showView("investigation");
+    if (tab === "challenge") {
+      showView(getCurrentCasusNumber() === 2 ? "maze" : "ovt");
+    } else {
+      showView("investigation");
+    }
   }
 
   function showView(viewName) {
     document.getElementById("view-burglar").classList.add("hidden");
     document.getElementById("view-ovt").classList.add("hidden");
+    document.getElementById("view-maze").classList.add("hidden");
     document.getElementById("view-investigation").classList.add("hidden");
 
     const sharedPano = document.getElementById("shared-pano-container");
+    stopMazeLoop();
 
     if (viewName === "burglar") {
       document.getElementById("view-burglar").classList.remove("hidden");
@@ -2042,10 +2000,15 @@
     } else if (viewName === "ovt") {
       document.getElementById("view-ovt").classList.remove("hidden");
       sharedPano.classList.add("hidden");
+    } else if (viewName === "maze") {
+      document.getElementById("view-maze").classList.remove("hidden");
+      sharedPano.classList.add("hidden");
+      initMaze3DGame(false);
+      startMazeLoop();
     } else if (viewName === "investigation") {
       document.getElementById("view-investigation").classList.remove("hidden");
-      const isExBurglarInCasus1 = (getCurrentCasusNumber() === 1 && currentSession?.burglarId === currentUser?.id);
-      if (!isExBurglarInCasus1) {
+      const isExBurglar = (currentSession?.burglarId === currentUser?.id);
+      if (!isExBurglar) {
         document.getElementById("invest-pano-holder").appendChild(sharedPano);
         sharedPano.classList.remove("hidden");
         renderInvestigationTraceChecklist();
@@ -2056,21 +2019,24 @@
     }
   }
 
-  /* ======================== 360° PANNELLUM & INBREKER-UITDAGING ======================== */
-  document.querySelectorAll(".scene-btn").forEach(btn => {
-    btn.onclick = () => {
-      const target = btn.getAttribute("data-scene");
-      switchScene(target);
-    };
-  });
+  /* ======================== 360° PANNELLUM & INBRAAK CASUS 1 + 2 ======================== */
+  function renderSceneSwitcherButtons() {
+    const casusNum = getCurrentCasusNumber();
+    const scenes = CASUS_SCENES[casusNum] || CASUS_SCENES[1];
+    const switcher = document.getElementById("scene-switcher");
+    switcher.innerHTML = scenes.map(sc => `
+      <button class="scene-btn ${sc.key === currentScene ? "active" : ""}" data-scene="${sc.key}" type="button">${escapeHtml(sc.label)}</button>
+    `).join("");
+
+    switcher.querySelectorAll(".scene-btn").forEach(btn => {
+      btn.onclick = () => switchScene(btn.getAttribute("data-scene"));
+    });
+  }
 
   function switchScene(sceneName) {
     currentScene = sceneName;
-    document.querySelectorAll(".scene-btn").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-scene") === sceneName);
-    });
+    renderSceneSwitcherButtons();
 
-    // Update huidige ruimte van inbreker in Firebase (voor exacte heterdaad-locatie!)
     if (currentUser && currentSession?.phase === "burglary" && currentSession?.burglarId === currentUser.id && !currentSession.burglarEscaped) {
       update(ref(db, `${ROOT_PATH}/classes/${currentUser.klas}/session`), {
         burglarRoom: sceneName
@@ -2104,36 +2070,38 @@
       halChecked: false,
       stairs: false,
       checkedClosets: [],
+      searchedCloset: false,
       foundCode: false,
       steal: false,
       escaped: false
     };
   }
 
-  // Modal voor inbreker-minipuzzels (Slotpinnen / Zoeken in kast / Cijferslot)
   const bamModal = document.getElementById("burglar-action-modal");
   document.getElementById("bam-close").onclick = () => bamModal.classList.add("hidden");
 
   function openEntryLockModal() {
+    const casusNum = getCurrentCasusNumber();
     const prog = getBurglarProgress();
+    const nextInsideScene = casusNum === 2 ? "schuur_interieur" : "hal";
+
     if (prog.entry) {
-      showToast("De voordeur is al opengebroken! Ga naar de Hal.");
-      switchScene("hal");
+      showToast("De entree is al opengebroken!");
+      switchScene(nextInsideScene);
       return;
     }
-    document.getElementById("bam-title").textContent = "Stap 1: Voordeur forceren";
-    const body = document.getElementById("bam-body");
 
-    // 4 cilinderpinnen op willekeurige posities (doel is stand 2)
+    document.getElementById("bam-title").textContent = casusNum === 2 ? "Stap 1: Schuurdeur forceren" : "Stap 1: Voordeur forceren";
+    const body = document.getElementById("bam-body");
     const pins = [0, 1, 3, 0].map(offset => (Math.floor(Math.random() * 3) + offset) % 4);
     if (pins.every(p => p === 2)) pins[0] = 0;
-    let selectedTool = "schroevendraaier";
+    let selectedTool = casusNum === 2 ? "koevoet" : "schroevendraaier";
 
     const render = () => {
       const allAligned = pins.every(p => p === 2);
       body.innerHTML = `
         <p style="margin-top:0; font-size:0.92rem;">
-          Kies je braakgereedschap en klik elke slotpin in de groene lijn (middenstand) om de voordeur te openen:
+          Kies je braakgereedschap en klik elke slotpin in de groene lijn (middenstand) om de deur te openen:
         </p>
         <div style="display:flex; gap:8px; margin-bottom:12px;">
           <button type="button" id="tool-sd" class="${selectedTool === "schroevendraaier" ? "btn-primary" : "btn-light"}" style="flex:1;">Schroevendraaier</button>
@@ -2152,7 +2120,7 @@
           `).join("")}
         </div>
         <button type="button" id="btn-confirm-entry" class="btn-danger" style="width:100%;" ${allAligned ? "" : "disabled"}>
-          ${allAligned ? "Deur openen & naar binnen sluipen!" : "Lijn eerst alle 4 pinnen uit"}
+          ${allAligned ? "Deur openen & naar binnen!" : "Lijn eerst alle 4 pinnen uit"}
         </button>
       `;
 
@@ -2166,10 +2134,14 @@
         };
       });
       body.querySelector("#btn-confirm-entry").onclick = async () => {
-        await saveBurglarProgress({ entry: true, entryMethod: selectedTool }, { burglarRoom: "hal" });
+        await saveBurglarProgress({
+          entry: true,
+          entryMethod: selectedTool,
+          stairs: casusNum === 2 // schuur heeft geen trap
+        }, { burglarRoom: nextInsideScene });
         bamModal.classList.add("hidden");
-        showToast(`Voordeur geforceerd met ${selectedTool}! Zoek in de Hal.`);
-        switchScene("hal");
+        showToast(`Entree geforceerd met ${selectedTool}!`);
+        switchScene(nextInsideScene);
       };
     };
 
@@ -2178,13 +2150,18 @@
   }
 
   function openClosetSearchModal(spotId, spotTitle) {
+    const casusNum = getCurrentCasusNumber();
     const prog = getBurglarProgress();
-    if (!prog.stairs) {
-      showToast("Je moet eerst via de Hal de trap oplopen!");
+    if (casusNum === 1 && !prog.stairs) {
+      showToast("Loop eerst via de Hal de trap oplopen!");
+      return;
+    }
+    if (casusNum === 2 && !prog.entry) {
+      showToast("Forceer eerst de schuurdeur!");
       return;
     }
 
-    const codeSpot = currentSession?.secretCodeSpot || "kast_midden";
+    const codeSpot = currentSession?.secretCodeSpot || (casusNum === 2 ? "werkbank_kist" : "kast_midden");
     const secretCode = currentSession?.secretCode || "4827";
     const checked = Array.isArray(prog.checkedClosets) ? [...prog.checkedClosets] : [];
     const alreadyChecked = checked.includes(spotId);
@@ -2195,13 +2172,12 @@
     if (alreadyChecked) {
       const isCodeSpot = (spotId === codeSpot);
       body.innerHTML = isCodeSpot
-        ? `<p>Hier vond je het notitiebriefje met de code voor de witte ladekast: <strong style="font-size:1.3rem; color:var(--blue);">${secretCode}</strong>.</p><p>Ga nu naar de <strong>witte ladekast</strong> achterin de slaapkamer!</p>`
-        : `<p>Je hebt hier al gezocht — alleen overhoop gehaalde kleding, geen code te vinden.</p>`;
+        ? `<p>Hier vond je het briefje met de 4-cijferige code: <strong style="font-size:1.3rem; color:var(--blue);">${secretCode}</strong>.</p><p>Ga nu naar ${casusNum === 2 ? "het <strong>cijferslot van de dure elektrische fiets</strong>" : "de <strong>witte ladekast</strong>"}!</p>`
+        : `<p>Je hebt hier al gezocht — geen code te vinden.</p>`;
       bamModal.classList.remove("hidden");
       return;
     }
 
-    // Realistische korte zoekactie (4 sec) zodat inbraak geen simpele speedrun van 5 sec is
     let pct = 0;
     body.innerHTML = `
       <p>Je doorzoekt haastig <strong>${escapeHtml(spotTitle)}</strong>...</p>
@@ -2226,16 +2202,16 @@
         if (foundHere) {
           body.innerHTML = `
             <div style="padding:12px; background:#dcfce7; border:1px solid #86efac; border-radius:8px; margin-bottom:10px;">
-              <strong>Gevonden!</strong> Tussen de kleding ligt een briefje met de cijfercode voor de witte ladekast:
+              <strong>Gevonden!</strong> Er ligt een notitiebriefje met de cijfercode voor het slot:
               <div style="font-size:1.7rem; font-weight:800; color:var(--navy); letter-spacing:4px; margin-top:6px;">${secretCode}</div>
             </div>
-            <p style="margin:0;">Ga nu naar de <strong>witte ladekast</strong> achterin de slaapkamer en voer deze code in!</p>
+            <p style="margin:0;">Ga nu naar ${casusNum === 2 ? "de <strong>elektrische fietsen</strong> en kraak het ketting-/cijferslot!" : "de <strong>witte ladekast</strong> en voer deze code in!"}</p>
           `;
-          document.getElementById("burglar-clue-box").innerHTML = `<strong>Gevonden kluiscode:</strong> <span style="font-size:1.1rem; color:var(--blue); font-weight:800;">${secretCode}</span> — Kraak nu de witte ladekast!`;
+          document.getElementById("burglar-clue-box").innerHTML = `<strong>Gevonden code:</strong> <span style="font-size:1.1rem; color:var(--blue); font-weight:800;">${secretCode}</span>`;
         } else {
           body.innerHTML = `
             <div style="padding:12px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px;">
-              <strong>Niets hier!</strong> Je gooit kleding op de grond, maar er ligt geen code in ${escapeHtml(spotTitle)}. Kijk op een andere plek in de inloopkast!
+              <strong>Niets hier!</strong> Geen sleutelcode in ${escapeHtml(spotTitle)}. Kijk op een andere plek!
             </div>
           `;
         }
@@ -2246,28 +2222,35 @@
   }
 
   function openSafeKeypadModal() {
+    const casusNum = getCurrentCasusNumber();
     const prog = getBurglarProgress();
-    if (!prog.stairs) {
+    if (casusNum === 1 && !prog.stairs) {
       showToast("Loop eerst de trap op in de Hal!");
       return;
     }
+    if (casusNum === 2 && !prog.entry) {
+      showToast("Forceer eerst de schuurdeur!");
+      return;
+    }
     if (prog.steal) {
-      showToast("Je hebt de buit al! Vlucht nu snel via Exterieur -> bospaadje.");
-      switchScene("exterieur");
+      showToast("Je hebt de buit al! Vlucht nu snel terug naar buiten.");
+      switchScene(casusNum === 2 ? "schuur_exterieur" : "exterieur");
       return;
     }
 
     const secretCode = String(currentSession?.secretCode || "4827");
     let entered = "";
 
-    document.getElementById("bam-title").textContent = "Cijferslot — Witte Ladekast";
+    document.getElementById("bam-title").textContent = casusNum === 2
+      ? "Cijferslot — Elektrische Fiets Ontgrendelen"
+      : "Cijferslot — Witte Ladekast";
     const body = document.getElementById("bam-body");
 
     const renderKeypad = (errMsg = "") => {
       body.innerHTML = `
         <p style="margin-top:0; font-size:0.9rem;">
-          Voer de 4-cijferige code in (verstopt in de inloopkast) om de lade te openen:
-          ${prog.foundCode ? `<br><small style="color:var(--green);">Hint: je hebt de code <strong>${secretCode}</strong> al gevonden!</small>` : `<br><small style="color:var(--muted);">Heb je de code nog niet? Doorzoek eerst de rode markers in de inloopkast.</small>`}
+          Voer de 4-cijferige code in (verstopt in ${casusNum === 2 ? "de schuur/werkplaats" : "de inloopkast"}) om de buit mee te nemen:
+          ${prog.foundCode ? `<br><small style="color:var(--green);">Hint: je hebt de code <strong>${secretCode}</strong> al gevonden!</small>` : `<br><small style="color:var(--muted);">Heb je de code nog niet? Doorzoek eerst de rode zoekplekken.</small>`}
         </p>
         <div class="keypad-display">${entered.padEnd(4, "_").split("").join(" ")}</div>
         ${errMsg ? `<div style="color:var(--red); font-weight:700; text-align:center; margin-bottom:8px;">${escapeHtml(errMsg)}</div>` : ""}
@@ -2288,11 +2271,13 @@
             if (entered === secretCode) {
               await saveBurglarProgress({ steal: true, foundCode: true });
               bamModal.classList.add("hidden");
-              showToast("Buit weggenomen! Vlucht nu razendsnel via Exterieur -> bospaadje!");
-              switchScene("exterieur");
+              showToast(casusNum === 2
+                ? "Dure e-bike losgemaakt! Vlucht nu snel via de tuinpoort/steeg!"
+                : "Buit weggenomen! Vlucht nu razendsnel via Exterieur -> bospaadje!");
+              switchScene(casusNum === 2 ? "schuur_exterieur" : "exterieur");
             } else {
               entered = "";
-              renderKeypad("Foute code! Probeer opnieuw of zoek in de inloopkast.");
+              renderKeypad("Foute code! Zoek eerst het briefje met de code.");
             }
           } else if (entered.length < 4) {
             entered += k;
@@ -2310,6 +2295,7 @@
     const prog = getBurglarProgress();
     const checked = Array.isArray(prog.checkedClosets) ? prog.checkedClosets : [];
 
+    // CASUS 1 INBRAAK-HOTSPOTS
     if (scene === "exterieur") {
       return [
         {
@@ -2324,7 +2310,7 @@
           text: "5. Vluchten via het bospaadje",
           clickHandlerFunc: async () => {
             if (!prog.steal) {
-              showToast("Steel eerst de buit uit de witte ladekast in de slaapkamer voordat je vlucht!");
+              showToast("Steel eerst de buit uit de witte ladekast voordat je vlucht!");
               return;
             }
             await saveBurglarProgress({ escaped: true }, {
@@ -2332,7 +2318,7 @@
               burglarEscapedAt: Date.now(),
               burglarRoom: "gevlucht"
             });
-            showToast("Ontsnapt! Wacht nu tot alle studenten de OVT-opdracht hebben afgerond.");
+            showToast("Ontsnapt! Wacht nu tot alle studenten klaar zijn.");
           }
         }
       ];
@@ -2353,7 +2339,7 @@
             document.getElementById("burglar-clue-box").innerHTML = "<strong>Aanwijzing in hal:</strong> Je stoot bij de kapstok je flesje water om. Boven in de <strong>inloopkast</strong> ligt de code voor de ladekast verstopt!";
             showToast("Hal gecheckt! Loop nu de ronde trap op naar boven.");
             renderBurglarSteps();
-            loadPanorama("hal", "hal");
+            loadPanorama("burglar", "hal");
           }
         },
         {
@@ -2402,19 +2388,100 @@
       ];
     }
 
+    // CASUS 2 INBRAAK-HOTSPOTS (FIETSENSCHUUR)
+    if (scene === "schuur_exterieur") {
+      return [
+        {
+          pitch: -4, yaw: 0,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (prog.entry ? " done-hotspot" : ""),
+          text: "1. Schuurdeur forceren",
+          clickHandlerFunc: () => openEntryLockModal()
+        },
+        {
+          pitch: -10, yaw: 105,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (currentSession?.burglarEscaped ? " done-hotspot" : ""),
+          text: "5. Vluchten via tuinpoort & steeg",
+          clickHandlerFunc: async () => {
+            if (!prog.steal) {
+              showToast("Steel eerst één van de dure elektrische fietsen in de schuur!");
+              return;
+            }
+            await saveBurglarProgress({ escaped: true }, {
+              burglarEscaped: true,
+              burglarEscapedAt: Date.now(),
+              burglarRoom: "gevlucht"
+            });
+            showToast("Ontsnapt met de gestolen e-bike! Wacht tot de rest klaar is.");
+          }
+        }
+      ];
+    }
+
+    if (scene === "schuur_interieur") {
+      return [
+        {
+          pitch: -5, yaw: -110,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (prog.halChecked ? " done-hotspot" : ""),
+          text: "2. Bekijk werkbank (omkat-gereedschap & spoor)",
+          clickHandlerFunc: async () => {
+            if (!prog.entry) { showToast("Forceer eerst de schuurdeur!"); return; }
+            await saveBurglarProgress({ halChecked: true });
+            document.getElementById("burglar-clue-box").innerHTML = "<strong>Opvallend in de schuur:</strong> Op de werkbank liggen slagletters en een slijptol om framenummers weg te slijpen! Zoek tussen de kasten/rekken naar de cijfercode van het fietsslot.";
+            showToast("Werkbank bekeken! Zoek nu naar de cijfercode.");
+            renderBurglarSteps();
+            loadPanorama("burglar", "schuur_interieur");
+          }
+        },
+        {
+          pitch: -4, yaw: -50,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (checked.includes("werkbank_kist") ? " done-hotspot" : ""),
+          text: "3a. Doorzoek gereedschapskist bij werkbank",
+          clickHandlerFunc: () => openClosetSearchModal("werkbank_kist", "Gereedschapskist bij werkbank")
+        },
+        {
+          pitch: 2, yaw: 140,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (checked.includes("accu_rek") ? " done-hotspot" : ""),
+          text: "3b. Doorzoek acculader-rek",
+          clickHandlerFunc: () => openClosetSearchModal("accu_rek", "Acculader-rek")
+        },
+        {
+          pitch: -18, yaw: 65,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (checked.includes("fietstassen") ? " done-hotspot" : ""),
+          text: "3c. Doorzoek fietstassen / bak",
+          clickHandlerFunc: () => openClosetSearchModal("fietstassen", "Fietstassen / krat")
+        },
+        {
+          pitch: -12, yaw: 15,
+          cssClass: "pnlm-hotspot-base burglar-hotspot" + (prog.steal ? " done-hotspot" : ""),
+          text: "4. Kraak slot & neem één dure e-bike mee",
+          clickHandlerFunc: () => openSafeKeypadModal()
+        }
+      ];
+    }
+
     return [];
   }
 
   function renderBurglarSteps() {
+    const casusNum = getCurrentCasusNumber();
     const prog = getBurglarProgress();
-    const steps = [
-      { done: prog.entry, label: "1. Forceer voordeur (Exterieur — pinnen uitlijnen)" },
-      { done: prog.halChecked, label: "2a. Verken hal bij kapstok (Hal)" },
-      { done: prog.stairs, label: "2b. Loop de ronde trap op (Hal)" },
-      { done: prog.foundCode, label: "3. Vind de 4-cijferige code in de inloopkast (Slaapkamer)" },
-      { done: prog.steal, label: "4. Kraak cijferslot witte ladekast & pak buit" },
-      { done: currentSession?.burglarEscaped, label: "5. Vlucht weg via het bospaadje (Exterieur)" }
-    ];
+    const steps = casusNum === 2
+      ? [
+          { done: prog.entry, label: "1. Forceer de schuurdeur (Exterieur — pinnen uitlijnen)" },
+          { done: prog.halChecked, label: "2. Bekijk de omkat-werkbank in de schuur (Interieur)" },
+          { done: prog.foundCode, label: "3. Vind de 4-cijferige code tussen kisten/rekken" },
+          { done: prog.steal, label: "4. Kraak fietsslot & steel één dure e-bike" },
+          { done: currentSession?.burglarEscaped, label: "5. Vlucht met de fiets via poort/steeg (Exterieur)" }
+        ]
+      : [
+          { done: prog.entry, label: "1. Forceer voordeur (Exterieur — pinnen uitlijnen)" },
+          { done: prog.halChecked, label: "2a. Verken hal bij kapstok (Hal)" },
+          { done: prog.stairs, label: "2b. Loop de ronde trap op (Hal)" },
+          { done: prog.foundCode, label: "3. Vind de 4-cijferige code in de inloopkast (Slaapkamer)" },
+          { done: prog.steal, label: "4. Kraak cijferslot witte ladekast & pak buit" },
+          { done: currentSession?.burglarEscaped, label: "5. Vlucht weg via het bospaadje (Exterieur)" }
+        ];
+
     const el = document.getElementById("burglar-steps-list");
     el.innerHTML = steps.map(s => `
       <div class="trace-checklist-item ${s.done ? "found" : ""}">
@@ -2423,28 +2490,100 @@
     `).join("");
   }
 
-  // Dynamische sporen op basis van hoever de inbreker echt is gekomen!
   function getActiveCrimeSceneTraces() {
+    const casusNum = getCurrentCasusNumber();
     const t = currentTraces || {};
     const prog = currentSession?.burglarProgress || {};
 
     const entryDone = (t.entry !== undefined) ? t.entry : !!prog.entry;
-    const entryMethod = t.entryMethod || prog.entryMethod || "schroevendraaier";
+    const entryMethod = t.entryMethod || prog.entryMethod || (casusNum === 2 ? "koevoet" : "schroevendraaier");
     const stairsDone = (t.stairs !== undefined) ? t.stairs : !!prog.stairs;
     const closetDone = (t.searchedCloset !== undefined) ? t.searchedCloset : !!prog.searchedCloset;
     const stealDone = (t.steal !== undefined) ? t.steal : !!prog.steal;
     const escapedDone = (t.escaped !== undefined) ? t.escaped : !!currentSession?.burglarEscaped;
-    const stolenItem = t.stolenItem || currentSession?.targetItem || "Het gouden erfstuk-horloge uit de witte ladekast";
+    const stolenItem = t.stolenItem || currentSession?.targetItem || "";
 
     const list = [];
 
+    if (casusNum === 2) {
+      if (!entryDone) {
+        list.push({
+          id: "c2_poging",
+          scene: "schuur_exterieur",
+          pitch: -4, yaw: 0,
+          title: "Poging tot braak schuurdeur (Exterieur)",
+          img: "c2_spoor_braak.jpeg",
+          summary: `Verdachte werd op heterdaad betrapt bij de schuurdeur voordat hij naar binnen kon. Aangetroffen gereedschap: ${entryMethod}.`
+        });
+        return list;
+      }
+
+      list.push({
+        id: "c2_braak",
+        scene: "schuur_exterieur",
+        pitch: -4, yaw: 0,
+        title: "Braakschade houten schuurdeur (Exterieur)",
+        img: "c2_spoor_braak.jpeg",
+        summary: `Verse wriksporen en houtsplinters rond het cilinderslot van de schuurdeur, passend bij gebruik van een ${entryMethod}.`
+      });
+
+      list.push({
+        id: "c2_zool_olie",
+        scene: "schuur_interieur",
+        pitch: -28, yaw: 5,
+        title: "Schoenafdruk in kettingsmeer & slijpsel (Schuur)",
+        img: "c2_spoor_zool_olie.jpeg",
+        summary: "Op de betonnen schuurvloer staat een duidelijke zoolafdruk in zwart kettingsmeer en fijn metaalslijpsel."
+      });
+
+      list.push({
+        id: "c2_omkatten",
+        scene: "schuur_interieur",
+        pitch: -5, yaw: -110,
+        title: "Werkbank: Aanwijzingen van OMKATTEN & heling!",
+        img: "c2_spoor_omkatten.jpeg",
+        summary: "Opvallende vondst: in deze schuur staan 7 dure elektrische fietsen, op de werkbank ligt een e-bikeframe met weggeslepen framenummer, slagletters, een slijptol en losse merkstickers. Sterke indicatie voor omkatten en doorverkoop van gestolen fietsen!"
+      });
+
+      list.push({
+        id: "c2_lege_plek",
+        scene: "schuur_interieur",
+        pitch: -12, yaw: 15,
+        title: stealDone ? "Doorgeslepen slot / Gestolen elektrische fiets" : "Dure e-bikes & slot (poging diefstal)",
+        img: "c2_spoor_lege_plek.jpeg",
+        summary: stealDone
+          ? `Tussen de rij dure elektrische fietsen is één duidelijke lege plek met een doorgeslepen/geopend kettingslot. Weggenomen: ${stolenItem}.`
+          : `Verdachte werd gestoord voordat hij de fiets (${stolenItem}) kon meenemen.`
+      });
+
+      if (escapedDone) {
+        list.push({
+          id: "c2_vlucht",
+          scene: "schuur_exterieur",
+          pitch: -14, yaw: 112,
+          title: "Bandenspoor gestolen e-bike richting steeg",
+          img: "c2_spoor_vlucht.jpeg",
+          summary: "Vers e-bike bandenspoor in het vochtige zand langs de schutting door de tuinpoort richting de steeg."
+        });
+        list.push({
+          id: "c2_handschoen",
+          scene: "schuur_exterieur",
+          pitch: -20, yaw: 92,
+          title: "Achtergelaten werkhandschoen bij schutting (DNA)",
+          img: "c2_spoor_dna_handschoen.jpeg",
+          summary: "Bij de houten poort/schutting op de vluchtroute ligt een gescheurde zwarte nitril werkhandschoen (geschikt voor DNA-onderzoek)."
+        });
+      }
+
+      return list;
+    }
+
+    // CASUS 1 SPOREN
     if (!entryDone) {
-      // Verdachte werd al bij de voordeur gepakt vóór binnenkomst
       list.push({
         id: "poging_braak_buiten",
         scene: "exterieur",
-        pitch: -4,
-        yaw: 22,
+        pitch: -4, yaw: 22,
         title: "Poging tot braak voordeur (Exterieur)",
         img: "spoor_braak.jpeg",
         summary: `Verdachte werd op heterdaad betrapt bij de voordeur voordat hij de woning kon betreden. Bij de deur lag braakgereedschap (${entryMethod}).`
@@ -2452,76 +2591,64 @@
       return list;
     }
 
-    // 1. Braakschade bij voordeur (Hal)
     list.push({
       id: "braakschade_hal",
       scene: "hal",
-      pitch: -3,
-      yaw: 105,
+      pitch: -3, yaw: 105,
       title: "Braakschade voordeurkozijn (Hal)",
       img: "spoor_braak.jpeg",
       summary: `Verse wrik- en indruksporen rond de sluitkom van de voordeur, passend bij het gebruik van een ${entryMethod}. Houtsplinters op de deurmat.`
     });
 
-    // 2. Kapstok / waterflesje (altijd aanwezig zodra verdachte in hal is geweest)
     list.push({
       id: "dna_speeksel",
       scene: "hal",
-      pitch: -22,
-      yaw: 96,
+      pitch: -22, yaw: 96,
       title: "Speekselspoor: Waterflesje bij kapstok (Hal)",
       img: "spoor_dna_speeksel.jpeg",
       summary: "Bij de kapstok links naast de voordeur ligt een halfleeg plastic waterflesje met vochtige speekselsporen op de drinkrand (bemonsterd voor DNA-onderzoek)."
     });
 
-    // 3. Trap-spoor alleen als verdachte de trap op is gegaan
     if (stairsDone) {
       list.push({
         id: "zoolafdruk_trap",
         scene: "hal",
-        pitch: -24,
-        yaw: -108,
+        pitch: -24, yaw: -108,
         title: "Modderige zoolafdruk op de trap (Hal)",
         img: "spoor_zoolafdruk.jpeg",
         summary: "Duidelijke modderige schoenafdruk op de onderste treden van de donkergrijze ronde tapijttrap."
       });
     }
 
-    // 4. Inloopkast haar-spoor alleen als verdachte boven in de inloopkast heeft gezocht
     if (closetDone || stealDone) {
       list.push({
         id: "haar_spoor",
         scene: "slaapkamer",
-        pitch: -2,
-        yaw: -56,
+        pitch: -2, yaw: -56,
         title: "Hoofdhaar aangetroffen in inloopkast",
         img: "spoor_haar.jpeg",
         summary: "Tussen de overhoop gehaalde kleding op een witte kastplank in de inloopkast is een losse hoofdhaar (met haarwortel, geschikt voor DNA-profiel) aangetroffen."
       });
     }
 
-    // 5. Slaapkamer / Ladekast
     if (stairsDone) {
       list.push({
         id: "buit_slaapkamer",
         scene: "slaapkamer",
-        pitch: -6,
-        yaw: 56,
+        pitch: -6, yaw: 56,
         title: stealDone ? "Opengebroken witte ladekast & weggenomen buit" : "Aangetroffen witte ladekast (poging diefstal)",
         img: "spoor_slaapkamer.jpeg",
         summary: stealDone
           ? `De witte ladekast in de slaapkamer is geopend en doorzocht. Weggenomen: ${stolenItem}.`
-          : `De verdachte werd gestoord voordat de buit uit de witte ladekast (${stolenItem}) kon worden meegenomen; de lade is nog intact/gedeeltelijk doorzocht.`
+          : `De verdachte werd gestoord voordat de buit uit de witte ladekast (${stolenItem}) kon worden meegenomen.`
       });
     }
 
-    // 6. Vluchtspoor bospaadje ALLEEN als verdachte daadwerkelijk is ontsnapt!
     if (escapedDone) {
       list.push({
         id: "vluchtspoor_buiten",
         scene: "exterieur",
-        pitch: -12,
-        yaw: 120,
+        pitch: -12, yaw: 120,
         title: "Vluchtspoor richting bospaadje (Exterieur)",
         img: "spoor_vluchtpad.jpeg",
         summary: "Vertrapte grasrand en verse modderige voetafdrukken die vanaf de hoekwoning richting het aangrenzende bospaadje het bos in lopen."
@@ -2533,6 +2660,10 @@
 
   function loadPanorama(mode, initialScene) {
     currentPanoMode = mode;
+    const casusNum = getCurrentCasusNumber();
+    const scenesCfg = CASUS_SCENES[casusNum] || CASUS_SCENES[1];
+    renderSceneSwitcherButtons();
+
     const warn = document.getElementById("pano-file-warning");
     if (location.protocol === "file:") {
       warn.textContent = "Let op: Je opent deze pagina via file://. Gebruik een lokale webserver (bijv. Live Server of python -m http.server) als de 360°-foto's niet laden.";
@@ -2547,7 +2678,6 @@
     }
 
     const traces = getActiveCrimeSceneTraces();
-
     const buildHotspots = (sceneName) => {
       if (mode === "burglar") return getBurglarHotspots(sceneName);
       return traces
@@ -2561,49 +2691,36 @@
         }));
     };
 
+    const pannellumScenes = {};
+    scenesCfg.forEach(sc => {
+      pannellumScenes[sc.key] = {
+        title: sc.title,
+        type: "equirectangular",
+        panorama: sc.file,
+        haov: 360,
+        vaov: SCENE_VAOV_CACHE[sc.key] || 155,
+        yaw: sc.yaw,
+        hotSpots: buildHotspots(sc.key)
+      };
+    });
+
+    const startSc = pannellumScenes[initialScene] ? initialScene : scenesCfg[0].key;
+    currentScene = startSc;
+    renderSceneSwitcherButtons();
+
     try {
       panoViewer = pannellum.viewer("panorama", {
         default: {
-          firstScene: initialScene || "exterieur",
+          firstScene: startSc,
           sceneFadeDuration: 450,
           autoLoad: true
         },
-        scenes: {
-          exterieur: {
-            title: "Exterieur Hoekwoning",
-            type: "equirectangular",
-            panorama: SCENE_FILES.exterieur,
-            haov: 360,
-            vaov: SCENE_VAOV_CACHE.exterieur,
-            yaw: 25,
-            hotSpots: buildHotspots("exterieur")
-          },
-          hal: {
-            title: "Hal & Ronde Trap",
-            type: "equirectangular",
-            panorama: SCENE_FILES.hal,
-            haov: 360,
-            vaov: SCENE_VAOV_CACHE.hal,
-            yaw: 0,
-            hotSpots: buildHotspots("hal")
-          },
-          slaapkamer: {
-            title: "Inloopkast & Slaapkamer",
-            type: "equirectangular",
-            panorama: SCENE_FILES.slaapkamer,
-            haov: 360,
-            vaov: SCENE_VAOV_CACHE.slaapkamer,
-            yaw: 20,
-            hotSpots: buildHotspots("slaapkamer")
-          }
-        }
+        scenes: pannellumScenes
       });
 
       panoViewer.on("scenechange", sc => {
         currentScene = sc;
-        document.querySelectorAll(".scene-btn").forEach(b => {
-          b.classList.toggle("active", b.getAttribute("data-scene") === sc);
-        });
+        renderSceneSwitcherButtons();
         if (currentUser && currentSession?.phase === "burglary" && currentSession?.burglarId === currentUser.id && !currentSession.burglarEscaped) {
           update(ref(db, `${ROOT_PATH}/classes/${currentUser.klas}/session`), {
             burglarRoom: sc
@@ -2612,7 +2729,7 @@
       });
 
       panoViewer.on("error", err => {
-        warn.textContent = `Kan 360°-afbeelding niet laden (${err}). Controleer of exterieur.jpeg, hal.jpeg en slaapkamer.jpeg in dezelfde map staan en via een webserver worden geopend.`;
+        warn.textContent = `Kan 360°-afbeelding niet laden (${err}). Controleer of alle .jpeg-bestanden in dezelfde map staan en via een webserver worden geopend.`;
         warn.classList.remove("hidden");
       });
     } catch (e) {
@@ -2680,7 +2797,7 @@
     document.getElementById("traces-found-counter").textContent = `${foundTraceIds.size} / ${traces.length} sporen onderzocht`;
   }
 
-  /* ======================== 25 ZINNEN OVT-TRAINER (STRENG & AUTOMATISCH) ======================== */
+  /* ======================== CASUS 1: 25 ZINNEN OVT-TRAINER ======================== */
   function normalizeDutch(str) {
     return (str || "")
       .toLowerCase()
@@ -2693,14 +2810,13 @@
   function getOvtStorageKey() {
     if (!currentUser) return null;
     const rid = currentSession?.roundId || "practice";
-    return `ovt_${currentUser.klas}_${currentUser.id}_c${getCurrentCasusNumber()}_${rid}`;
+    return `ovt_${currentUser.klas}_${currentUser.id}_${rid}`;
   }
 
   function saveOvtLocalDraft() {
     const key = getOvtStorageKey();
     if (!key) return;
-    const exercises = getCurrentOvtExercises();
-    const arr = exercises.map((_, i) => document.getElementById(`ovt-input-${i}`)?.value || "");
+    const arr = OVT_EXERCISES.map((_, i) => document.getElementById(`ovt-input-${i}`)?.value || "");
     localStorage.setItem(key, JSON.stringify(arr));
   }
 
@@ -2714,8 +2830,7 @@
     if (!key) return;
     try {
       const arr = JSON.parse(localStorage.getItem(key) || "[]");
-      const exercises = getCurrentOvtExercises();
-      exercises.forEach((_, i) => {
+      OVT_EXERCISES.forEach((_, i) => {
         const inp = document.getElementById(`ovt-input-${i}`);
         if (inp && arr[i]) {
           inp.value = arr[i];
@@ -2726,15 +2841,9 @@
     } catch (e) {}
   }
 
-  function buildOvtExercises(forceRebuild = false) {
+  function buildOvtExercises() {
     const container = document.getElementById("ovt-questions-container");
-    const casusNum = getCurrentCasusNumber();
-    if (!forceRebuild && container.dataset.builtCasus === String(casusNum)) return;
-    container.dataset.builtCasus = String(casusNum);
-
-    const exercises = getCurrentOvtExercises();
-
-    container.innerHTML = exercises.map((item, idx) => `
+    container.innerHTML = OVT_EXERCISES.map((item, idx) => `
       <div class="ovt-item" id="ovt-box-${idx}">
         <div class="ovt-prompt">${escapeHtml(item.vtt)}</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2745,11 +2854,10 @@
       </div>
     `).join("");
 
-    exercises.forEach((_, idx) => {
+    OVT_EXERCISES.forEach((_, idx) => {
       const inp = document.getElementById(`ovt-input-${idx}`);
       inp.addEventListener("input", () => {
         saveOvtLocalDraft();
-        // Bij typen: direct groen tonen als het goed is; foutmelding pas bij blur/Enter
         checkSingleOvt(idx, false);
         scheduleOvtSync();
       });
@@ -2762,7 +2870,7 @@
           e.preventDefault();
           const ok = checkSingleOvt(idx, true);
           scheduleOvtSync();
-          if (ok && idx + 1 < exercises.length) {
+          if (ok && idx + 1 < OVT_EXERCISES.length) {
             document.getElementById(`ovt-input-${idx + 1}`).focus();
           }
         }
@@ -2780,15 +2888,13 @@
   }
 
   function checkSingleOvt(idx, showErrorsOnFail = true) {
-    const exercises = getCurrentOvtExercises();
-    const item = exercises[idx];
+    const item = OVT_EXERCISES[idx];
     const inp = document.getElementById(`ovt-input-${idx}`);
     const box = document.getElementById(`ovt-box-${idx}`);
     const fb = document.getElementById(`ovt-fb-${idx}`);
     if (!item || !inp) return false;
 
     const val = normalizeDutch(inp.value);
-
     if (!val) {
       box.className = "ovt-item";
       fb.textContent = "";
@@ -2804,10 +2910,9 @@
     } else if (showErrorsOnFail) {
       box.className = "ovt-item incorrect";
       fb.style.color = "var(--red)";
-      fb.textContent = `✘ Nog niet juist (let op exacte spelling/vervoeging — vraag eventueel een medestudent!). Tip: ${item.hint}`;
+      fb.textContent = `✘ Nog niet juist (let op exacte spelling/vervoeging — overleg gerust!). Tip: ${item.hint}`;
       return false;
     } else {
-      // Midden in het typen en nog niet goed: haal oude groen/rood status weg
       box.className = "ovt-item";
       fb.textContent = "";
       return false;
@@ -2815,8 +2920,7 @@
   }
 
   document.getElementById("btn-check-all-ovt").onclick = () => {
-    const exercises = getCurrentOvtExercises();
-    for (let i = 0; i < exercises.length; i++) {
+    for (let i = 0; i < OVT_EXERCISES.length; i++) {
       checkSingleOvt(i, true);
     }
     updateOvtScoreToDb();
@@ -2828,13 +2932,13 @@
   }
 
   async function updateOvtScoreToDb() {
-    const exercises = getCurrentOvtExercises();
+    if (getCurrentCasusNumber() !== 1) return;
     let score = 0;
-    for (let i = 0; i < exercises.length; i++) {
+    for (let i = 0; i < OVT_EXERCISES.length; i++) {
       const inp = document.getElementById(`ovt-input-${i}`);
       if (!inp) continue;
       const val = normalizeDutch(inp.value);
-      if (exercises[i].answers.some(ans => normalizeDutch(ans) === val)) {
+      if (OVT_EXERCISES[i].answers.some(ans => normalizeDutch(ans) === val)) {
         score++;
       }
     }
@@ -2851,18 +2955,591 @@
     }
   }
 
+  /* ======================== CASUS 2: 3D-VOORRUIT PATROUILLE DOOLHOF ======================== */
+  const DIRS = [
+    { dx: 0, dy: -1, angle: -Math.PI / 2 }, // 0: Noord
+    { dx: 1, dy: 0,  angle: 0 },            // 1: Oost
+    { dx: 0, dy: 1,  angle: Math.PI / 2 },  // 2: Zuid
+    { dx: -1, dy: 0, angle: Math.PI }       // 3: West
+  ];
+
+  // Bepaal verbonden speelbare tegels vanuit (12, 18) zodat afgesloten randen nooit bezocht worden
+  const REACHABLE_MAZE_TILES = new Set();
+  const VALID_LR_JUNCTIONS = []; // { x, y, dir }
+
+  (function precomputeMazeGraph() {
+    const startKey = "12,18";
+    const queue = [[12, 18]];
+    REACHABLE_MAZE_TILES.add(startKey);
+
+    const isWalkableRaw = (x, y) => {
+      if (y < 0 || y >= P_ROWS) return false;
+      if (y === 14 && (x < 0 || x >= P_COLS)) return true;
+      if (x < 0 || x >= P_COLS) return false;
+      const v = P_TEMPLATE[y][x];
+      return v === 0 || v === 2 || v === 3;
+    };
+
+    const wrapX = (x, y) => (y === 14 ? (x + P_COLS) % P_COLS : x);
+
+    while (queue.length > 0) {
+      const [cx, cy] = queue.shift();
+      for (const d of DIRS) {
+        const nx = wrapX(cx + d.dx, cy + d.dy);
+        const ny = cy + d.dy;
+        if (ny < 0 || ny >= P_ROWS || nx < 0 || nx >= P_COLS) continue;
+        if (!isWalkableRaw(nx, ny)) continue;
+        const k = `${nx},${ny}`;
+        if (!REACHABLE_MAZE_TILES.has(k)) {
+          REACHABLE_MAZE_TILES.add(k);
+          queue.push([nx, ny]);
+        }
+      }
+    }
+
+    // Vind elke staat (x, y, dir) waar ZOWEL Linksaf als Rechtsaf begaanbaar is
+    for (const k of REACHABLE_MAZE_TILES) {
+      const [x, y] = k.split(",").map(Number);
+      for (let dir = 0; dir < 4; dir++) {
+        const lDir = (dir + 3) % 4;
+        const rDir = (dir + 1) % 4;
+        const lx = wrapX(x + DIRS[lDir].dx, y + DIRS[lDir].dy);
+        const ly = y + DIRS[lDir].dy;
+        const rx = wrapX(x + DIRS[rDir].dx, y + DIRS[rDir].dy);
+        const ry = y + DIRS[rDir].dy;
+        if (REACHABLE_MAZE_TILES.has(`${lx},${ly}`) && REACHABLE_MAZE_TILES.has(`${rx},${ry}`)) {
+          VALID_LR_JUNCTIONS.push({ x, y, dir });
+        }
+      }
+    }
+  })();
+
+  function isMazeStreet(x, y) {
+    const wy = y;
+    const wx = (wy === 14) ? ((x % P_COLS) + P_COLS) % P_COLS : x;
+    return REACHABLE_MAZE_TILES.has(`${wx},${wy}`);
+  }
+
+  function findNextJunctionPath(startX, startY, startDir) {
+    const wrapX = (x, y) => (y === 14 ? (x + P_COLS) % P_COLS : x);
+    const hasLR = (x, y, dir) => {
+      const l = (dir + 3) % 4;
+      const r = (dir + 1) % 4;
+      return isMazeStreet(wrapX(x + DIRS[l].dx, y + DIRS[l].dy), y + DIRS[l].dy) &&
+             isMazeStreet(wrapX(x + DIRS[r].dx, y + DIRS[r].dy), y + DIRS[r].dy);
+    };
+
+    const q = [{ x: startX, y: startY, dir: startDir, steps: [{ x: startX, y: startY, dir: startDir }] }];
+    const visited = new Set([`${startX},${startY},${startDir}`]);
+
+    while (q.length > 0) {
+      const cur = q.shift();
+      // Minimaal 2 extra stappen gereden zodat de 3D-rit leuk voelt
+      if (cur.steps.length >= 3 && hasLR(cur.x, cur.y, cur.dir)) {
+        return cur.steps;
+      }
+      if (cur.steps.length > 16) continue;
+
+      // Voorkeur: rechtdoor, dan links/rechts (geen directe U-bocht)
+      const candidates = [cur.dir, (cur.dir + 3) % 4, (cur.dir + 1) % 4];
+      for (const nd of candidates) {
+        const nx = wrapX(cur.x + DIRS[nd].dx, cur.y + DIRS[nd].dy);
+        const ny = cur.y + DIRS[nd].dy;
+        if (!isMazeStreet(nx, ny)) continue;
+        const vk = `${nx},${ny},${nd}`;
+        if (!visited.has(vk)) {
+          visited.add(vk);
+          q.push({
+            x: nx, y: ny, dir: nd,
+            steps: [...cur.steps, { x: nx, y: ny, dir: nd }]
+          });
+        }
+      }
+    }
+    return [{ x: startX, y: startY, dir: startDir }];
+  }
+
+  let mazeState = null;
+  let mazeAnimId = null;
+  let mazePenaltyTimer = null;
+
+  function initMaze3DGame(forceReset = false) {
+    if (mazeState && !forceReset && mazeState.roundId === (currentSession?.roundId || "practice")) {
+      return;
+    }
+
+    // Kies willekeurig startkruispunt waar Links & Rechts open zijn (bijv. 11,18 Noord)
+    const startJunction = VALID_LR_JUNCTIONS.find(j => j.x === 11 && j.y === 18 && j.dir === 0) || VALID_LR_JUNCTIONS[0];
+    const dots = new Set();
+    for (let r = 0; r < P_ROWS; r++) {
+      for (let c = 0; c < P_COLS; c++) {
+        if (P_TEMPLATE[r][c] === 2 || P_TEMPLATE[r][c] === 3) dots.add(`${c},${r}`);
+      }
+    }
+
+    const thieves = [
+      { x: 5, y: 4, dir: 1, color: "#e53935" },
+      { x: 19, y: 4, dir: 3, color: "#ff9800" },
+      { x: 7, y: 14, dir: 0, color: "#00e5ff" },
+      { x: 17, y: 22, dir: 2, color: "#e91e63" }
+    ];
+
+    mazeState = {
+      roundId: currentSession?.roundId || "practice",
+      gx: startJunction.x,
+      gy: startJunction.y,
+      dir: startJunction.dir,
+      camX: startJunction.x + 0.5,
+      camY: startJunction.y + 0.5,
+      camAngle: DIRS[startJunction.dir].angle,
+      dots,
+      thieves,
+      wordQueue: [...PACMAN_VOCABULARY].sort(() => Math.random() - 0.5),
+      currentPrompt: null,
+      correctCount: 0,
+      mistakes: 0,
+      score: 0,
+      driving: false,
+      driveQueue: [],
+      penaltyActive: false,
+      showWrongThiefSprite: false,
+      arrived: false,
+      flashTick: 0
+    };
+
+    clearInterval(mazePenaltyTimer);
+    document.getElementById("maze-penalty-overlay").classList.add("hidden");
+    document.getElementById("maze-arrived-banner").classList.add("hidden");
+    prepareNextMazePrompt();
+    updateMazeHud();
+  }
+
+  function prepareNextMazePrompt() {
+    if (!mazeState || mazeState.arrived) return;
+    if (mazeState.wordQueue.length === 0) {
+      mazeState.wordQueue = [...PACMAN_VOCABULARY].sort(() => Math.random() - 0.5);
+    }
+    const target = mazeState.wordQueue[0];
+    const distractors = PACMAN_VOCABULARY.filter(v => v.word !== target.word);
+    const distractor = distractors[Math.floor(Math.random() * distractors.length)];
+    const correctSide = Math.random() < 0.5 ? "left" : "right";
+
+    mazeState.currentPrompt = {
+      target,
+      correctSide,
+      leftWord: correctSide === "left" ? target.word : distractor.word,
+      rightWord: correctSide === "right" ? target.word : distractor.word
+    };
+
+    document.getElementById("oc-word-def").textContent = `"${target.def}"`;
+    document.getElementById("lbl-word-left").textContent = mazeState.currentPrompt.leftWord;
+    document.getElementById("lbl-word-right").textContent = mazeState.currentPrompt.rightWord;
+    setMazeChoiceButtonsDisabled(false);
+  }
+
+  function setMazeChoiceButtonsDisabled(disabled) {
+    document.getElementById("btn-turn-left").disabled = disabled;
+    document.getElementById("btn-turn-right").disabled = disabled;
+  }
+
+  function updateMazeHud() {
+    if (!mazeState) return;
+    document.getElementById("maze-progress-text").textContent = `${mazeState.correctCount} / ${MAZE_GOAL} afslagen`;
+    document.getElementById("maze-score-text").textContent = `${mazeState.score} pt`;
+    document.getElementById("maze-mistakes-text").textContent = String(mazeState.mistakes);
+    document.getElementById("maze-arrived-banner").classList.toggle("hidden", !mazeState.arrived);
+  }
+
+  async function syncMazeProgressToDb() {
+    if (!currentUser || !mazeState || getCurrentCasusNumber() !== 2) return;
+    const isBurglar = currentSession?.burglarId === currentUser.id;
+    const isOfficialRace = currentSession?.phase === "burglary" && !isBurglar;
+    await update(ref(db, `${ROOT_PATH}/classes/${currentUser.klas}/students/${currentUser.id}`), {
+      ovtScore: mazeState.correctCount,
+      ovtCompleted: isOfficialRace ? (mazeState.correctCount >= MAZE_GOAL) : false,
+      lastSeenAt: Date.now()
+    });
+  }
+
+  function handleMazeChoice(side) {
+    if (!mazeState || mazeState.driving || mazeState.penaltyActive || mazeState.arrived || !mazeState.currentPrompt) return;
+
+    const prompt = mazeState.currentPrompt;
+    const chosenWord = side === "left" ? prompt.leftWord : prompt.rightWord;
+    const isCorrect = (side === prompt.correctSide);
+
+    setMazeChoiceButtonsDisabled(true);
+
+    if (isCorrect) {
+      mazeState.wordQueue.shift();
+      mazeState.correctCount++;
+      mazeState.score += 100;
+
+      const newDir = side === "left" ? (mazeState.dir + 3) % 4 : (mazeState.dir + 1) % 4;
+      const nx = (mazeState.gy === 14) ? (mazeState.gx + DIRS[newDir].dx + P_COLS) % P_COLS : mazeState.gx + DIRS[newDir].dx;
+      const ny = mazeState.gy + DIRS[newDir].dy;
+
+      const path = findNextJunctionPath(nx, ny, newDir);
+      mazeState.driveQueue = path;
+      mazeState.driving = true;
+      updateMazeHud();
+      syncMazeProgressToDb();
+    } else {
+      // Foute afslag: 3 seconden tijdstraf, niet meteen hetzelfde woord, maar foutieve woord komt later terug!
+      mazeState.mistakes++;
+      mazeState.score = Math.max(0, mazeState.score - 25);
+      mazeState.penaltyActive = true;
+      mazeState.showWrongThiefSprite = true;
+
+      // Zet gemiste woord 2 tot 4 posities later terug in de wachtrij (nooit als directe volgende)
+      const missed = mazeState.wordQueue.shift();
+      if (missed) {
+        const insertIdx = Math.min(mazeState.wordQueue.length, 2 + Math.floor(Math.random() * 3));
+        mazeState.wordQueue.splice(insertIdx, 0, missed);
+      }
+
+      updateMazeHud();
+
+      // Draai kort richting de foute straat zodat je de blokkade/dief ziet staan
+      const wrongDir = side === "left" ? (mazeState.dir + 3) % 4 : (mazeState.dir + 1) % 4;
+      mazeState.camAngle = DIRS[wrongDir].angle;
+
+      const overlay = document.getElementById("maze-penalty-overlay");
+      const countEl = document.getElementById("maze-penalty-countdown");
+      document.getElementById("maze-wrong-word-info").textContent = `"${chosenWord}" ≠ ${prompt.target.word}`;
+      overlay.classList.remove("hidden");
+
+      let sec = 3;
+      countEl.textContent = String(sec);
+      clearInterval(mazePenaltyTimer);
+      mazePenaltyTimer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          countEl.textContent = String(sec);
+        } else {
+          clearInterval(mazePenaltyTimer);
+          overlay.classList.add("hidden");
+          mazeState.penaltyActive = false;
+          mazeState.showWrongThiefSprite = false;
+          mazeState.camAngle = DIRS[mazeState.dir].angle;
+          prepareNextMazePrompt();
+        }
+      }, 1000);
+    }
+  }
+
+  document.getElementById("btn-turn-left").onclick = () => handleMazeChoice("left");
+  document.getElementById("btn-turn-right").onclick = () => handleMazeChoice("right");
+
+  function normalizeAngleDiff(target, current) {
+    let diff = target - current;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    return diff;
+  }
+
+  function stepMazeSimulation() {
+    if (!mazeState) return;
+    mazeState.flashTick++;
+
+    // Laat diefjes op de achtergrond over de wijkkaart patrouilleren
+    if (mazeState.flashTick % 26 === 0) {
+      mazeState.thieves.forEach(t => {
+        const opts = [0, 1, 2, 3].filter(d => {
+          if (d === (t.dir + 2) % 4) return false;
+          const nx = (t.y === 14) ? (t.x + DIRS[d].dx + P_COLS) % P_COLS : t.x + DIRS[d].dx;
+          return isMazeStreet(nx, t.y + DIRS[d].dy);
+        });
+        if (opts.length > 0) {
+          t.dir = opts[Math.floor(Math.random() * opts.length)];
+        } else {
+          t.dir = (t.dir + 2) % 4;
+        }
+        t.x = (t.y === 14) ? (t.x + DIRS[t.dir].dx + P_COLS) % P_COLS : t.x + DIRS[t.dir].dx;
+        t.y = t.y + DIRS[t.dir].dy;
+      });
+    }
+
+    if (mazeState.driving && mazeState.driveQueue.length > 0) {
+      const targetStep = mazeState.driveQueue[0];
+      const tx = targetStep.x + 0.5;
+      const ty = targetStep.y + 0.5;
+      const targetAngle = DIRS[targetStep.dir].angle;
+
+      // Smooth draaien
+      const aDiff = normalizeAngleDiff(targetAngle, mazeState.camAngle);
+      mazeState.camAngle += aDiff * 0.28;
+
+      // Smooth vooruit rijden (met tunnel-check)
+      let dx = tx - mazeState.camX;
+      const dy = ty - mazeState.camY;
+      if (Math.abs(dx) > 4) {
+        mazeState.camX = tx;
+        mazeState.camY = ty;
+        dx = 0;
+      }
+      const dist = Math.hypot(dx, dy);
+      if (dist < 0.14) {
+        mazeState.camX = tx;
+        mazeState.camY = ty;
+        mazeState.camAngle = targetAngle;
+        mazeState.gx = targetStep.x;
+        mazeState.gy = targetStep.y;
+        mazeState.dir = targetStep.dir;
+
+        const dotKey = `${mazeState.gx},${mazeState.gy}`;
+        if (mazeState.dots.has(dotKey)) {
+          mazeState.dots.delete(dotKey);
+          mazeState.score += 10;
+          updateMazeHud();
+        }
+
+        mazeState.driveQueue.shift();
+        if (mazeState.driveQueue.length === 0) {
+          mazeState.driving = false;
+          if (mazeState.correctCount >= MAZE_GOAL) {
+            mazeState.arrived = true;
+            document.getElementById("oc-word-def").textContent = "Aangekomen bij de fietsenschuur! Wacht op het sein om binnen te vallen.";
+            updateMazeHud();
+            syncMazeProgressToDb();
+          } else {
+            prepareNextMazePrompt();
+          }
+        }
+      } else {
+        const spd = 0.16;
+        mazeState.camX += (dx / dist) * spd;
+        mazeState.camY += (dy / dist) * spd;
+      }
+    }
+  }
+
+  function renderMaze3D() {
+    const cv = document.getElementById("maze3dCanvas");
+    if (!cv || !mazeState) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+
+    // 1. Nachtelijke lucht & donker asfalt
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H / 2);
+    skyGrad.addColorStop(0, "#030712");
+    skyGrad.addColorStop(1, "#0f1e3d");
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H / 2);
+
+    const floorGrad = ctx.createLinearGradient(0, H / 2, 0, H);
+    floorGrad.addColorStop(0, "#0b1120");
+    floorGrad.addColorStop(1, "#1e293b");
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, H / 2, W, H / 2);
+
+    // Subtiele zwaailichtgloed bovenin tijdens rijden
+    if (mazeState.driving) {
+      const bluePulse = Math.floor(mazeState.flashTick / 8) % 2 === 0;
+      ctx.fillStyle = bluePulse ? "rgba(0, 229, 255, 0.08)" : "rgba(255, 23, 68, 0.08)";
+      ctx.fillRect(0, 0, W, H / 2);
+    }
+
+    // 2. 3D Raycasting op P_TEMPLATE
+    const FOV = Math.PI / 2.6;
+    const numRays = 180;
+    const stripW = W / numRays;
+    const zBuffer = new Array(numRays).fill(999);
+
+    for (let i = 0; i < numRays; i++) {
+      const rayAngle = (mazeState.camAngle - FOV / 2) + (i / numRays) * FOV;
+      const cos = Math.cos(rayAngle);
+      const sin = Math.sin(rayAngle);
+
+      let dist = 0.05;
+      let hit = false;
+      let hitTile = 1;
+      let hitX = 0, hitY = 0;
+
+      while (!hit && dist < 18) {
+        dist += 0.04;
+        const rx = mazeState.camX + cos * dist;
+        const ry = mazeState.camY + sin * dist;
+        const mx = Math.floor(rx);
+        const my = Math.floor(ry);
+        if (my < 0 || my >= P_ROWS || mx < 0 || mx >= P_COLS) {
+          hit = true;
+          hitTile = 1;
+          break;
+        }
+        const cell = P_TEMPLATE[my][mx];
+        if (cell === 1 || cell === 4) {
+          hit = true;
+          hitTile = cell;
+          hitX = rx - mx;
+          hitY = ry - my;
+        }
+      }
+
+      const perpDist = Math.max(0.15, dist * Math.cos(rayAngle - mazeState.camAngle));
+      zBuffer[i] = perpDist;
+
+      const wallH = Math.min(H * 1.4, H / perpDist);
+      const top = (H - wallH) / 2;
+
+      const edgeShade = (hitX < 0.06 || hitX > 0.94 || hitY < 0.06 || hitY > 0.94) ? 1.2 : 0.9;
+      const fog = Math.max(0.15, 1 - perpDist / 14);
+
+      if (hitTile === 4) {
+        ctx.fillStyle = `rgba(249, 115, 22, ${fog})`;
+      } else {
+        const r = Math.round(18 * fog * edgeShade);
+        const g = Math.round(58 * fog * edgeShade);
+        const b = Math.round(145 * fog * edgeShade);
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+      }
+      ctx.fillRect(i * stripW, top, stripW + 1, wallH);
+
+      // Neon daklijn op muren (Pacman-straat stijl)
+      ctx.fillStyle = hitTile === 4 ? `rgba(251,191,36,${fog})` : `rgba(0, 229, 255, ${0.55 * fog})`;
+      ctx.fillRect(i * stripW, top, stripW + 1, Math.max(2, wallH * 0.035));
+      ctx.fillRect(i * stripW, top + wallH - Math.max(2, wallH * 0.03), stripW + 1, Math.max(2, wallH * 0.03));
+    }
+
+    // 3. 3D Sprites (Pacman dots + eventuele dief bij foute afslag)
+    const sprites = [];
+    for (const dk of mazeState.dots) {
+      const [dx, dy] = dk.split(",").map(Number);
+      const sx = dx + 0.5, sy = dy + 0.5;
+      const d2 = Math.hypot(sx - mazeState.camX, sy - mazeState.camY);
+      if (d2 < 8.5) sprites.push({ x: sx, y: sy, dist: d2, type: P_TEMPLATE[dy][dx] === 3 ? "turbo" : "dot" });
+    }
+    mazeState.thieves.forEach(t => {
+      const sx = t.x + 0.5, sy = t.y + 0.5;
+      const d2 = Math.hypot(sx - mazeState.camX, sy - mazeState.camY);
+      if (d2 < 10) sprites.push({ x: sx, y: sy, dist: d2, type: "thief", color: t.color });
+    });
+    if (mazeState.showWrongThiefSprite) {
+      sprites.push({
+        x: mazeState.camX + Math.cos(mazeState.camAngle) * 1.6,
+        y: mazeState.camY + Math.sin(mazeState.camAngle) * 1.6,
+        dist: 1.6,
+        type: "thief",
+        color: "#ff1744"
+      });
+    }
+
+    sprites.sort((a, b) => b.dist - a.dist);
+    for (const sp of sprites) {
+      const ang = normalizeAngleDiff(Math.atan2(sp.y - mazeState.camY, sp.x - mazeState.camX), mazeState.camAngle);
+      if (Math.abs(ang) > FOV * 0.6) continue;
+      const screenX = (0.5 + ang / FOV) * W;
+      const rayIdx = Math.max(0, Math.min(numRays - 1, Math.floor((screenX / W) * numRays)));
+      if (sp.dist > zBuffer[rayIdx] + 0.25) continue;
+
+      if (sp.type === "dot" || sp.type === "turbo") {
+        const rad = Math.min(18, (sp.type === "turbo" ? 18 : 8) / sp.dist);
+        const sy = H / 2 + (H * 0.26) / sp.dist;
+        ctx.fillStyle = sp.type === "turbo" ? "#00e5ff" : "#fde68a";
+        ctx.beginPath();
+        ctx.arc(screenX, sy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sp.type === "thief") {
+        const sh = Math.min(H * 0.7, (H * 0.55) / sp.dist);
+        const sw = sh * 0.72;
+        const sy = H / 2 - sh * 0.42;
+        ctx.fillStyle = sp.color || "#e53935";
+        ctx.beginPath();
+        ctx.arc(screenX, sy + sh * 0.35, sw * 0.45, Math.PI, 0, false);
+        ctx.lineTo(screenX + sw * 0.45, sy + sh * 0.9);
+        ctx.lineTo(screenX - sw * 0.45, sy + sh * 0.9);
+        ctx.closePath();
+        ctx.fill();
+        // Boevenmasker
+        ctx.fillStyle = "#090d16";
+        ctx.fillRect(screenX - sw * 0.36, sy + sh * 0.25, sw * 0.72, sh * 0.16);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(screenX - sw * 0.2, sy + sh * 0.29, sw * 0.12, sh * 0.08);
+        ctx.fillRect(screenX + sw * 0.08, sy + sh * 0.29, sw * 0.12, sh * 0.08);
+      }
+    }
+
+    // 4. Motorkap van politieauto onderaan de voorruit
+    ctx.fillStyle = "#0b132b";
+    ctx.beginPath();
+    ctx.moveTo(W * 0.15, H);
+    ctx.lineTo(W * 0.25, H - 34);
+    ctx.lineTo(W * 0.75, H - 34);
+    ctx.lineTo(W * 0.85, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.27, H - 30);
+    ctx.lineTo(W * 0.73, H - 30);
+    ctx.stroke();
+
+    // 5. Mini-map radar (Pacman 25x30)
+    const mCv = document.getElementById("mazeMiniCanvas");
+    if (mCv) {
+      const mCtx = mCv.getContext("2d");
+      const ts = 5;
+      mCtx.clearRect(0, 0, mCv.width, mCv.height);
+      for (let r = 0; r < P_ROWS; r++) {
+        for (let c = 0; c < P_COLS; c++) {
+          const tile = P_TEMPLATE[r][c];
+          if (tile === 1) {
+            mCtx.fillStyle = "#1e3a8a";
+            mCtx.fillRect(c * ts, r * ts, ts, ts);
+          } else if (mazeState.dots.has(`${c},${r}`)) {
+            mCtx.fillStyle = "#fef08a";
+            mCtx.fillRect(c * ts + 2, r * ts + 2, 1.5, 1.5);
+          }
+        }
+      }
+      mazeState.thieves.forEach(t => {
+        mCtx.fillStyle = t.color;
+        mCtx.fillRect(t.x * ts + 1, t.y * ts + 1, 3, 3);
+      });
+      // Politiewagen stip + kijkrichting
+      mCtx.fillStyle = "#00e5ff";
+      mCtx.beginPath();
+      mCtx.arc(mazeState.camX * ts, mazeState.camY * ts, 3.2, 0, Math.PI * 2);
+      mCtx.fill();
+    }
+  }
+
+  function startMazeLoop() {
+    if (mazeAnimId) return;
+    const loop = () => {
+      if (document.getElementById("view-maze").classList.contains("hidden")) {
+        mazeAnimId = null;
+        return;
+      }
+      stepMazeSimulation();
+      renderMaze3D();
+      mazeAnimId = requestAnimationFrame(loop);
+    };
+    mazeAnimId = requestAnimationFrame(loop);
+  }
+
+  function stopMazeLoop() {
+    if (mazeAnimId) {
+      cancelAnimationFrame(mazeAnimId);
+      mazeAnimId = null;
+    }
+    clearInterval(mazePenaltyTimer);
+  }
+
   /* ======================== GEÏSOLEERDE MUTATIE-INVOER & LIVEFEED ======================== */
   let mutationInitialized = false;
 
-  function getActiveMutationCasusNumber() {
-    if (getCurrentCasusNumber() === 1 && currentSession?.burglarId === currentUser?.id) return 2;
-    return getCurrentCasusNumber();
+  function getActiveMutationLabel() {
+    if (currentSession?.burglarId === currentUser?.id) return "Vervangende Casus";
+    return `Casus ${getCurrentCasusNumber()}`;
   }
 
   function loadMutationDraftForActiveCasus() {
     if (!currentUser) return;
     const fields = ["gw-wie", "gw-wat", "gw-waar", "gw-wanneer", "gw-waarmee", "gw-hoe", "mutatie-tekst"];
-    const draftKey = `draft_c${getActiveMutationCasusNumber()}_${currentUser.klas}_${currentUser.id}`;
+    const tag = currentSession?.burglarId === currentUser?.id ? "alt" : `c${getCurrentCasusNumber()}`;
+    const draftKey = `draft_${tag}_${currentUser.klas}_${currentUser.id}`;
     try {
       const saved = JSON.parse(localStorage.getItem(draftKey) || "{}");
       fields.forEach(id => {
@@ -2881,7 +3558,8 @@
 
     const saveDraft = () => {
       if (!currentUser) return;
-      const key = `draft_c${getActiveMutationCasusNumber()}_${currentUser.klas}_${currentUser.id}`;
+      const tag = currentSession?.burglarId === currentUser?.id ? "alt" : `c${getCurrentCasusNumber()}`;
+      const key = `draft_${tag}_${currentUser.klas}_${currentUser.id}`;
       const data = {};
       fields.forEach(id => { data[id] = document.getElementById(id).value; });
       localStorage.setItem(key, JSON.stringify(data));
@@ -2921,7 +3599,7 @@
           studentId: currentUser.id,
           studentName: currentUser.name,
           klas: currentUser.klas,
-          casus: getActiveMutationCasusNumber(),
+          casusLabel: getActiveMutationLabel(),
           goudenWs,
           mutatieTekst,
           createdAt: Date.now()
@@ -2944,7 +3622,7 @@
       wanneer: document.getElementById("gw-wanneer").value.trim().length > 1,
       waarmee: document.getElementById("gw-waarmee").value.trim().length > 1,
       hoe: document.getElementById("gw-hoe").value.trim().length > 1,
-      sporen: /(braak|wrik|zool|schoen|afdruk|dna|speeksel|flesje|haar|vlucht|bospaadje|glas|bloed)/.test(tekst),
+      sporen: /(braak|wrik|zool|schoen|afdruk|dna|speeksel|flesje|haar|vlucht|bospaadje|omkat|framenummer|slagletter|band|handschoen|fiets|glas|bloed)/.test(tekst),
       rw: /(zag|zagen|nam waar|namen waar|trof aan|troffen aan|hoorde|rook|voelde|betrad|constateerde|vond|vonden)/.test(tekst)
     };
 
@@ -2976,11 +3654,12 @@
     listEl.innerHTML = items.map(m => {
       const timeStr = m.createdAt ? new Date(m.createdAt).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
       const gw = m.goudenWs || {};
-      const casusNr = m.casus || 1;
+      const label = m.casusLabel || `Casus ${m.casus || 1}`;
+      const isAlt = label.includes("Casus 2") || label.includes("Vervangende");
       return `
-        <div class="mutation-entry ${casusNr === 2 ? "casus2-entry" : ""}">
+        <div class="mutation-entry ${isAlt ? "casus2-entry" : ""}">
           <div class="mutation-meta">
-            <span>👤 ${escapeHtml(m.studentName)} (Klas ${escapeHtml(m.klas)}) • <span class="status-badge ${casusNr === 2 ? "status-waiting" : "status-investigation"}">Casus ${casusNr}</span></span>
+            <span>👤 ${escapeHtml(m.studentName)} (Klas ${escapeHtml(m.klas)}) • <span class="status-badge ${isAlt ? "status-waiting" : "status-investigation"}">${escapeHtml(label)}</span></span>
             <span>🕒 ${timeStr}</span>
           </div>
           <div class="gw-tags">
@@ -3051,7 +3730,7 @@
       }
       box.innerHTML = muts.map(m => `
         <div style="padding:8px; border-bottom:1px solid #cbd5e1;">
-          <strong>${escapeHtml(m.studentName)}</strong> (Casus ${m.casus || 1}): ${escapeHtml(m.mutatieTekst)}
+          <strong>${escapeHtml(m.studentName)}</strong> (${escapeHtml(m.casusLabel || "Casus 1")}): ${escapeHtml(m.mutatieTekst)}
         </div>
       `).join("");
     }));
@@ -3074,10 +3753,12 @@
     }
 
     const activeBurglar = teacherClassSession?.burglarId;
+    const casusNr = Number(teacherClassSession?.casus || 1);
+    const goalMax = casusNr === 2 ? MAZE_GOAL : 25;
     const eligible = entries.filter(([id, st]) => id !== activeBurglar && !st.excluded);
     const done = eligible.filter(([, st]) => st.ovtCompleted).length;
     summary.textContent = teacherClassSession?.phase === "burglary"
-      ? `Race bezig: ${done}/${eligible.length} klaar`
+      ? `Race bezig (Casus ${casusNr}): ${done}/${eligible.length} klaar`
       : `${entries.length} studenten aangemeld`;
 
     list.innerHTML = entries.map(([id, st]) => {
@@ -3087,10 +3768,10 @@
           <label style="display:flex; align-items:center; margin:0; cursor:pointer; flex:1;">
             <input type="radio" name="teacher-burglar-pick" value="${escapeHtml(id)}" ${id === selectedBurglarId ? "checked" : ""} style="width:auto; margin-right:8px;" />
             <strong>${escapeHtml(st.name)}</strong>
-            ${isCurrentBurglar ? `<span class="status-badge status-burglary" style="margin-left:8px;">Inbreker (${escapeHtml(teacherClassSession?.burglarRoom || "exterieur")})</span>` : ""}
+            ${isCurrentBurglar ? `<span class="status-badge status-burglary" style="margin-left:8px;">Inbreker (${escapeHtml(teacherClassSession?.burglarRoom || "-")})</span>` : ""}
           </label>
           <span style="font-weight:700; color:${st.ovtCompleted ? "var(--green)" : "var(--text)"};">
-            ${isCurrentBurglar ? (teacherClassSession?.burglarEscaped ? "Ontsnapt" : "Bezig") : `OVT: ${st.ovtScore || 0}/25 ${st.ovtCompleted ? "✅" : ""}`}
+            ${isCurrentBurglar ? (teacherClassSession?.burglarEscaped ? "Ontsnapt" : "Bezig") : `${casusNr === 2 ? "3D" : "OVT"}: ${st.ovtScore || 0}/${goalMax} ${st.ovtCompleted ? "✅" : ""}`}
           </span>
           <button type="button" class="btn-light btn-sm" data-remove-student="${escapeHtml(id)}">Verwijder</button>
         </div>
@@ -3105,9 +3786,8 @@
       btn.onclick = async () => {
         const sid = btn.getAttribute("data-remove-student");
         const sname = teacherClassStudents[sid]?.name || sid;
-        if (!confirm(`Wil je student "${sname}" uit de klaslijst en OVT-telling verwijderen?`)) return;
+        if (!confirm(`Wil je student "${sname}" uit de klaslijst en race-telling verwijderen?`)) return;
         await remove(ref(db, `${ROOT_PATH}/classes/${cls}/students/${sid}`));
-        // Controleer direct of overige studenten hiermee allemaal klaar zijn
         const rest = Object.entries(teacherClassStudents).filter(([id, st]) => id !== sid && id !== teacherClassSession?.burglarId && !st.excluded);
         if (teacherClassSession?.phase === "burglary" && rest.length > 0 && rest.every(([, st]) => st.ovtCompleted === true)) {
           await triggerPoliceRaid(cls, "teacher_cleanup");
@@ -3128,7 +3808,7 @@
     const studentsMap = studentsSnap.val() || {};
     const nonBurglars = Object.keys(studentsMap).filter(id => id !== selectedBurglarId);
     if (nonBurglars.length === 0) {
-      if (!confirm("Er zit maar 1 student in deze klas (de inbreker). Zonder OVT-studenten stopt de race niet automatisch (gebruik dan de Noodknop). Toch starten?")) {
+      if (!confirm("Er zit maar 1 student in deze klas (de inbreker). Zonder medestudenten stopt de race niet automatisch (gebruik dan de Noodknop). Toch starten?")) {
         return;
       }
     }
@@ -3136,12 +3816,13 @@
     const casus = Number(document.getElementById("teacher-casus-select").value) || 1;
     const targetItem = document.getElementById("teacher-mission-select").value;
     const fakeId = FAKE_ID_POOL[Math.floor(Math.random() * FAKE_ID_POOL.length)];
-    const codeSpots = ["kast_links", "kast_midden", "kleding_vloer"];
+    const codeSpots = casus === 2
+      ? ["werkbank_kist", "accu_rek", "fietstassen"]
+      : ["kast_links", "kast_midden", "kleding_vloer"];
     const secretCodeSpot = codeSpots[Math.floor(Math.random() * codeSpots.length)];
     const secretCode = String(Math.floor(1000 + Math.random() * 9000));
     const roundId = "rnd_" + Date.now();
 
-    // Reset alle student-scores naar 0/25 zodat iedereen eerlijk tegelijk start
     const studentResetUpdates = {};
     Object.keys(studentsMap).forEach(sid => {
       studentResetUpdates[`${sid}/ovtScore`] = 0;
@@ -3165,10 +3846,10 @@
       startedAt: Date.now(),
       burglarEscaped: false,
       burglarEscapedAt: null,
-      burglarRoom: "exterieur",
+      burglarRoom: casus === 2 ? "schuur_exterieur" : "exterieur",
       burglarProgress: {
         entry: false,
-        entryMethod: "schroevendraaier",
+        entryMethod: casus === 2 ? "koevoet" : "schroevendraaier",
         halChecked: false,
         stairs: false,
         checkedClosets: [],
@@ -3188,7 +3869,6 @@
   document.getElementById("btn-force-raid").onclick = async () => {
     const cls = teacherClassSelect.value;
     if (!teacherClassSession || teacherClassSession.phase !== "burglary") {
-      // Als hij nog op waiting stond, open gewoon direct
       await update(ref(db, `${ROOT_PATH}/classes/${cls}/session`), {
         phase: "investigation",
         burglaryCompleted: true,
@@ -3204,7 +3884,7 @@
 
   document.getElementById("btn-reset-class").onclick = async () => {
     const cls = teacherClassSelect.value;
-    if (!confirm(`Wil je de sessie, sporen, mutaties en OVT-scores van klas ${cls} resetten?`)) return;
+    if (!confirm(`Wil je de sessie, sporen, mutaties en voortgang van klas ${cls} resetten?`)) return;
 
     const studentsSnap = await get(ref(db, `${ROOT_PATH}/classes/${cls}/students`));
     const studentsMap = studentsSnap.val() || {};
