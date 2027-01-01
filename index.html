@@ -474,7 +474,29 @@
 <script>
 (() => {
   const NATO = ["Alpha","Bravo","Charlie","Delta","Echo","Foxtrot","Golf","Hotel","Juliett","Kilo","Lima","Mike"];
+  const MISSIONS = {
+    1: [
+      "Het gouden erfstuk-horloge uit de witte ladekast in de slaapkamer",
+      "Het sieradenkistje uit de witte ladekast in de slaapkamer",
+      "De envelop met contant geld uit de bovenste lade in de slaapkamer",
+      "De merkhorloges en ringen uit de slaapkamer"
+    ],
+    2: [
+      "De matzwarte high-end e-MTB (waarde € 5.400,-) uit het middelste fietsenrek",
+      "De luxe elektrische stadsfiets met Bosch-middenmotor (waarde € 4.200,-)",
+      "De exclusieve elektrische fatbike (waarde € 3.900,-) uit de schuur"
+    ]
+  };
   window.selectedLoginClass = window.selectedLoginClass || "Alpha";
+
+  const showFallbackToast = (msg) => {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._to);
+    t._to = setTimeout(() => { t.style.display = "none"; }, 3800);
+  };
 
   const grid = document.getElementById("nato-grid");
   if (grid && grid.children.length === 0) {
@@ -502,6 +524,18 @@
     });
   }
 
+  const casusSel = document.getElementById("teacher-casus-select");
+  const missionSel = document.getElementById("teacher-mission-select");
+  const syncMissions = () => {
+    if (!casusSel || !missionSel) return;
+    const list = MISSIONS[Number(casusSel.value) || 1] || MISSIONS[1];
+    missionSel.innerHTML = list.map(m => `<option value="${m.replace(/"/g, "&quot;")}">${m}</option>`).join("");
+  };
+  if (casusSel && missionSel) {
+    syncMissions();
+    casusSel.addEventListener("change", syncMissions);
+  }
+
   const teacherModal = document.getElementById("teacher-modal");
   const openBtn = document.getElementById("btn-open-teacher");
   const closeBtn = document.getElementById("btn-close-teacher");
@@ -517,17 +551,27 @@
 
   const unlockBtn = document.getElementById("btn-unlock-teacher");
   const pinInput = document.getElementById("teacher-pin");
-  if (unlockBtn && pinInput && !window.__firebaseTeacherHandled) {
+  if (unlockBtn && pinInput) {
     unlockBtn.addEventListener("click", () => {
+      if (window.__firebaseTeacherHandled) return;
       if (pinInput.value === "112") {
         window.__teacherUnlockedFallback = true;
         document.getElementById("teacher-auth-box")?.classList.add("hidden");
         document.getElementById("teacher-controls")?.classList.remove("hidden");
         document.dispatchEvent(new CustomEvent("teacher:unlocked"));
       } else {
-        const t = document.getElementById("toast");
-        if (t) { t.textContent = "Onjuiste docentcode."; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 3000); }
+        showFallbackToast("Onjuiste docentcode.");
       }
+    });
+  }
+
+  const loginBtn = document.getElementById("btn-login");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", () => {
+      if (window.__firebaseLoginReady) return;
+      const name = (document.getElementById("input-firstname")?.value || "").trim();
+      if (!name) { showFallbackToast("Vul eerst je voornaam in."); return; }
+      showFallbackToast("Firebase-verbinding is nog niet actief of wordt geblokkeerd. Controleer Console (F12).");
     });
   }
 
@@ -558,26 +602,11 @@ try { getAnalytics(app); } catch (e) {}
 const db = getDatabase(app);
 
 const ROOT_PATH = "woninginbraak_casus";
-const NATO_CLASSES = ["Alpha","Bravo","Charlie","Delta","Echo","Foxtrot","Golf","Hotel","Juliett","Kilo","Lima","Mike"];
 const TEACHER_PIN = "112";
 
 const CASUS_DETAILS = {
   1: { title:"Casus 1 - Hoekwoning bij bospaadje", adres:"Bosrandweg 14, 3831 KP Leusden", melder:"Fam. De Groot (bewoners)", locatieType:"Hoekwoning grenzend aan bospaadje" },
   2: { title:"Casus 2 - Fietsenschuur & Omkat-werkplaats", adres:"Beukenhof 28, 7322 HV Apeldoorn", melder:"Dhr. R. Koster (eigenaar schuur)", locatieType:"Schuur in achtertuin aan achterom-steeg" }
-};
-
-const CASUS_MISSIONS = {
-  1: [
-    "Het gouden erfstuk-horloge uit de witte ladekast in de slaapkamer",
-    "Het sieradenkistje uit de witte ladekast in de slaapkamer",
-    "De envelop met contant geld uit de bovenste lade in de slaapkamer",
-    "De merkhorloges en ringen uit de slaapkamer"
-  ],
-  2: [
-    "De matzwarte high-end e-MTB (waarde € 5.400,-) uit het middelste fietsenrek",
-    "De luxe elektrische stadsfiets met Bosch-middenmotor (waarde € 4.200,-)",
-    "De exclusieve elektrische fatbike (waarde € 3.900,-) uit de schuur"
-  ]
 };
 
 const FAKE_ID_POOL = [
@@ -797,19 +826,12 @@ const headerUserPill = document.getElementById("header-user-pill"), btnLogout = 
 document.addEventListener("nato:select", e => { selectedLoginClass = e.detail; });
 
 const teacherClassSelect = document.getElementById("teacher-class-select");
-function updateTeacherMissionOptions() {
-  const cNum = Number(document.getElementById("teacher-casus-select").value) || 1;
-  document.getElementById("teacher-mission-select").innerHTML =
-    (CASUS_MISSIONS[cNum] || CASUS_MISSIONS[1]).map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-}
-document.getElementById("teacher-casus-select").onchange = updateTeacherMissionOptions;
-updateTeacherMissionOptions();
 
 function showToast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg; t.style.display = "block";
   clearTimeout(t._to);
-  t._to = setTimeout(() => { t.style.display = "none"; }, 3800);
+  t._to = setTimeout(() => { t.style.display = "none"; }, 4200);
 }
 function escapeHtml(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -831,14 +853,6 @@ function getRoomDutchLabel(roomKey) {
 function getCurrentCasusNumber() { return Number(currentSession?.casus || 1); }
 function getCurrentCasusDetails() { return CASUS_DETAILS[getCurrentCasusNumber()] || CASUS_DETAILS[1]; }
 
-const savedSessionUser = sessionStorage.getItem("casus_user");
-if (savedSessionUser) {
-  try {
-    currentUser = JSON.parse(savedSessionUser);
-    resumeOrCreateStudentRecord(currentUser).then(() => enterClassApp());
-  } catch (e) {}
-}
-
 async function resumeOrCreateStudentRecord(user) {
   const r = ref(db, `${ROOT_PATH}/classes/${user.klas}/students/${user.id}`);
   const s = await get(r);
@@ -851,14 +865,37 @@ document.getElementById("btn-login").onclick = async () => {
   if (!name) { showToast("Vul eerst je voornaam in."); return; }
   const normalizedId = "st_" + name.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (normalizedId === "st_") { showToast("Gebruik gewone letters in je voornaam."); return; }
-  currentUser = { id:normalizedId, name, klas:selectedLoginClass };
-  sessionStorage.setItem("casus_user", JSON.stringify(currentUser));
-  await resumeOrCreateStudentRecord(currentUser);
-  enterClassApp();
+  const user = { id:normalizedId, name, klas:selectedLoginClass };
+  const btn = document.getElementById("btn-login");
+  btn.disabled = true;
+  try {
+    await resumeOrCreateStudentRecord(user);
+    currentUser = user;
+    sessionStorage.setItem("casus_user", JSON.stringify(currentUser));
+    enterClassApp();
+  } catch (e) {
+    showToast("Inloggen mislukt (Firebase): " + (e?.message || e));
+  } finally {
+    btn.disabled = false;
+  }
 };
 document.getElementById("input-firstname").addEventListener("keydown", e => {
   if (e.key === "Enter") document.getElementById("btn-login").click();
 });
+window.__firebaseLoginReady = true;
+
+const savedSessionUser = sessionStorage.getItem("casus_user");
+if (savedSessionUser) {
+  try {
+    const parsed = JSON.parse(savedSessionUser);
+    if (parsed?.id && parsed?.name && parsed?.klas) {
+      resumeOrCreateStudentRecord(parsed).then(() => {
+        currentUser = parsed;
+        enterClassApp();
+      }).catch(() => {});
+    }
+  } catch (e) {}
+}
 
 btnLogout.onclick = () => {
   unsubscribers.forEach(u => u()); unsubscribers = [];
@@ -1560,7 +1597,7 @@ async function updateOvtScoreToDb() {
   }
 }
 
-/* ======================== CASUS 2: VRIJ NAVIGEREN OP RADAR + WEGBLOKKADE-OPGAVEN ======================== */
+/* ======================== CASUS 2: 3D-DOOLHOF ======================== */
 const DIRS = [{ dx:0, dy:-1, angle:-Math.PI/2 }, { dx:1, dy:0, angle:0 }, { dx:0, dy:1, angle:Math.PI/2 }, { dx:-1, dy:0, angle:Math.PI }];
 const MAZE_START = { x:1, y:28, dir:0 }, MAZE_DEST = { x:23, y:1 };
 const REACHABLE_MAZE_TILES = new Set(), JUNCTION_SET = new Set(), CORRIDOR_TILES = [];
@@ -2131,7 +2168,6 @@ function renderLivefeed(mutationsObj) {
 
 /* ======================== DOCENTPANEEL ======================== */
 window.__firebaseTeacherHandled = true;
-const teacherModal = document.getElementById("teacher-modal");
 let selectedBurglarId = null, teacherClassStudents = {}, teacherClassSession = null;
 
 function unlockTeacherPanel() {
