@@ -224,6 +224,21 @@
       border-color: #fecaca;
     }
 
+    /* Address info strip */
+    .address-strip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
     /* Progress bar for race */
     .race-progress-wrap {
       background: #fff;
@@ -403,8 +418,8 @@
       position: relative;
       background: #030712;
       width: 100%;
-      aspect-ratio: 16 / 8.5;
-      max-height: 490px;
+      aspect-ratio: 16 / 8.8;
+      max-height: 510px;
       overflow: hidden;
     }
     #maze3dCanvas {
@@ -412,36 +427,35 @@
       height: 100%;
       display: block;
     }
-    /* A-pillars & spiegel voor echte voorruit-ervaring */
     .windshield-pillar-left, .windshield-pillar-right {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 34px;
+      width: 36px;
       pointer-events: none;
       z-index: 2;
     }
     .windshield-pillar-left {
       left: 0;
-      background: linear-gradient(100deg, #0b1120 40%, transparent 100%);
+      background: linear-gradient(100deg, #070d1a 45%, transparent 100%);
     }
     .windshield-pillar-right {
       right: 0;
-      background: linear-gradient(-100deg, #0b1120 40%, transparent 100%);
+      background: linear-gradient(-100deg, #070d1a 45%, transparent 100%);
     }
     .windshield-mirror {
       position: absolute;
       top: 6px;
       left: 50%;
       transform: translateX(-50%);
-      width: 150px;
+      width: 156px;
       height: 22px;
       background: linear-gradient(180deg, #1e293b, #0f172a);
       border: 2px solid #334155;
       border-radius: 6px;
       pointer-events: none;
       z-index: 3;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.65);
     }
     .oc-radio-hud {
       position: absolute;
@@ -474,7 +488,7 @@
     .maze-penalty-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(153, 27, 27, 0.74);
+      background: rgba(153, 27, 27, 0.76);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -509,7 +523,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
     }
     .turn-btn:hover:not(:disabled) {
       background: #1d4ed8;
@@ -850,6 +864,7 @@
           <div style="flex:1; min-width:260px;">
             <h2 style="color: var(--red); margin-bottom:4px;">Jij bent de INBREKER! (Geheime opdracht)</h2>
             <p style="margin:0 0 8px;">
+              <strong>Adres:</strong> <span id="burglar-address-text">-</span><br />
               <strong>Doelwit van je inbraak:</strong> <span id="burglar-mission-text">-</span><br />
               <small style="color:var(--muted);">
                 Schiet op! Zodra de <strong>laatste student</strong> in de klas zijn opdracht afrondt, valt de politie binnen. Ben je dan nog op het Plaats Delict, dan word je <strong>op heterdaad gearresteerd</strong> met je ID-kaart!
@@ -919,32 +934,33 @@
       <div id="ovt-questions-container"></div>
     </div>
 
-    <!-- SCHERM CASUS 2: 3D-VOORRUIT PATROUILLE DOOLHOF (OC MELDINGEN & PACMAN MAZE) -->
+    <!-- SCHERM CASUS 2: 3D-VOORRUIT PATROUILLE DOOLHOF -->
     <div id="view-maze" class="hidden">
       <div class="cockpit-shell">
         <div class="cockpit-topbar">
           <div>
             <strong style="color:var(--siren-blue); font-size:1rem;">🚓 DIENSTVOORTUIG — 3D PATROUILLE DOOLHOF (CASUS 2)</strong>
-            <div style="font-size:0.8rem; color:#cbd5e1;">Luister naar het Operationeel Centrum (OC) en kies door je voorruit de juiste afslag om bij de fietsenschuur te komen!</div>
+            <div style="font-size:0.8rem; color:#cbd5e1;">Luister naar het Operationeel Centrum (OC) en kies door je voorruit de juiste afslag om naar Beukenhof 28 te rijden!</div>
           </div>
-          <div id="maze-practice-notice" class="hidden" style="background:#f59e0b; color:#09172b; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:800;">
-            OEFENMODUS (Start bij ronde op 0/15)
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button id="btn-maze-sound" type="button" class="btn-outline btn-sm">🔊 Geluid: AAN</button>
+            <div id="maze-practice-notice" class="hidden" style="background:#f59e0b; color:#09172b; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:800;">
+              OEFENMODUS (Start bij ronde op 0/15)
+            </div>
           </div>
         </div>
 
         <div class="windshield-viewport">
-          <canvas id="maze3dCanvas" width="900" height="470"></canvas>
+          <canvas id="maze3dCanvas" width="960" height="500"></canvas>
           <div class="windshield-pillar-left"></div>
           <div class="windshield-pillar-right"></div>
           <div class="windshield-mirror"></div>
 
-          <!-- OC Melding HUD -->
           <div class="oc-radio-hud" id="oc-radio-hud">
             <div class="oc-radio-label">🎙️ MELDING OPERATIONEEL CENTRUM (OC)</div>
             <div class="oc-radio-def" id="oc-word-def">Wachten op melding...</div>
           </div>
 
-          <!-- Straf vertraging (3 sec) bij foute afslag -->
           <div class="maze-penalty-overlay hidden" id="maze-penalty-overlay">
             <h2 style="margin:0 0 6px; color:#fff; font-size:1.5rem;">🚨 FOUTE AFSLAG! DIEF / BLOKKADE OP DE WEG!</h2>
             <p style="margin:0 0 10px; max-width:520px;">
@@ -954,7 +970,6 @@
             <div id="maze-penalty-countdown" style="font-size:2.4rem; font-weight:900; color:var(--gold);">3</div>
           </div>
 
-          <!-- Keuzeknoppen linksaf / rechtsaf -->
           <div class="maze-choice-bar" id="maze-choice-bar">
             <button type="button" class="turn-btn" id="btn-turn-left">
               <span class="turn-arrow-tag">⬅️ LINKSAF</span>
@@ -967,7 +982,6 @@
           </div>
         </div>
 
-        <!-- Dashboard onder de voorruit -->
         <div class="cockpit-dashboard">
           <div class="dash-stats">
             <div class="dash-pill">
@@ -983,7 +997,7 @@
               <strong id="maze-mistakes-text" style="color:#f87171; font-size:1.1rem;">0</strong>
             </div>
             <div id="maze-arrived-banner" class="hidden" style="background:#16a34a; color:#fff; padding:8px 14px; border-radius:8px; font-weight:800;">
-              ✅ Aangekomen bij schuur! Wachten op overige collega's...
+              ✅ Aangekomen bij Beukenhof 28! Wachten op overige collega's...
             </div>
           </div>
           <div class="minimap-wrap">
@@ -998,7 +1012,6 @@
 
     <!-- SCHERM: 360° PLAATS DELICT & MUTATIE + LIVEFEED -->
     <div id="view-investigation" class="hidden">
-      <!-- Uitkomst-banner (Heterdaad met ID-kaart OF Ontsnapt) -->
       <div id="investigation-outcome-banner" class="hidden"></div>
 
       <!-- Vervangend dossier voor de ex-inbreker -->
@@ -1009,13 +1022,17 @@
             <h2 style="margin:6px 0 2px;">Vervangende Casus — Woninginbraak Lindenlaan 18</h2>
           </div>
         </div>
+        <div class="address-strip">
+          <span><strong>📍 Adres Plaats Delict:</strong> Lindenlaan 18, 6711 MN Ede</span>
+          <span><strong>👤 Melder / Benadeelde:</strong> Mevr. K. Hendriks</span>
+        </div>
         <p style="margin-top:0;">
           Omdat jij in deze ronde zelf de inbreker was, werk jij nu als rechercheur deze <strong>vervangende casus</strong> zelfstandig uit in je mutatie hieronder. Verwerk alle <strong>Gouden W's</strong> en schrijf de <strong>redenen van wetenschap in de OVT</strong>!
         </p>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
           <div class="trace-checklist-item">
             <strong>Melding &amp; Locatie:</strong><br />
-            Op de Lindenlaan 18 is tussen 14:15 en 15:30 uur ingebroken in een vrijstaande woning. De bewoonster (Mevrouw K. Hendriks) trof bij thuiskomst een ravage aan en belde direct 112.
+            Op de Lindenlaan 18 in Ede is tussen 14:15 en 15:30 uur ingebroken in een vrijstaande woning. De bewoonster (Mevrouw K. Hendriks) trof bij thuiskomst een ravage aan en belde direct 112.
           </div>
           <div class="trace-checklist-item">
             <strong>Aangetroffen sporen (Redenen van Wetenschap):</strong><br />
@@ -1029,13 +1046,15 @@
 
       <!-- 360° Plaats Delict -->
       <div id="casus-pano-card" class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
           <div>
             <h2 id="invest-pano-title" style="margin-bottom:2px;">360° Plaats Delict — Inspectie</h2>
             <small id="invest-pano-subtitle" style="color:var(--muted);">Verken alle ruimtes in 360°, klik op alle gele sporenmarkers en verwerk je bevindingen in de mutatie hieronder.</small>
           </div>
           <span id="traces-found-counter" class="status-badge status-investigation">0 sporen onderzocht</span>
         </div>
+
+        <div id="invest-address-strip" class="address-strip"></div>
 
         <div class="pano-layout">
           <div id="invest-pano-holder"></div>
@@ -1056,45 +1075,45 @@
         </div>
       </div>
 
-      <!-- GEÏSOLEERDE INVOERRUIMTE + LIVEFEED PER KLAS -->
+      <!-- GEÏSOLEERDE INVOERRUIMTE (ZONDER PLACEHOLDERS) + LIVEFEED PER KLAS -->
       <div class="workspace-grid">
         <div class="card" id="mutation-form-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <h2 style="margin-bottom:4px;">Mutatie opstellen (<span id="mutation-casus-label">Casus 1</span>)</h2>
           </div>
           <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
-            Beschrijf het betreden van het Plaats Delict en jouw waarnemingen. Verwerk <strong>alle Gouden W's</strong> en beschrijf de sporen (plus eventuele aanwijzingen van omkatten of ID-gegevens bij heterdaad) in de <strong>redenen van wetenschap in de verleden tijd (OVT)</strong>.
+            Verwerk alle <strong>Gouden W's</strong> en beschrijf jouw waarnemingen in de <strong>redenen van wetenschap in de verleden tijd (OVT)</strong>. Je concept wordt lokaal automatisch opgeslagen tijdens het typen.
           </p>
 
           <div class="gw-grid">
             <div>
               <label for="gw-wie">Wie</label>
-              <input type="text" id="gw-wie" placeholder="typ hier" />
+              <input type="text" id="gw-wie" />
             </div>
             <div>
               <label for="gw-wat">Wat</label>
-              <input type="text" id="gw-wat" placeholder="typ hier" />
+              <input type="text" id="gw-wat" />
             </div>
             <div>
               <label for="gw-waar">Waar</label>
-              <input type="text" id="gw-waar" placeholder="typ hier" />
+              <input type="text" id="gw-waar" />
             </div>
             <div>
               <label for="gw-wanneer">Wanneer</label>
-              <input type="text" id="gw-wanneer" placeholder="typ hier" />
+              <input type="text" id="gw-wanneer" />
             </div>
             <div>
               <label for="gw-waarmee">Waarmee</label>
-              <input type="text" id="gw-waarmee" placeholder="typ hier" />
+              <input type="text" id="gw-waarmee" />
             </div>
             <div>
-              <label for="gw-hoe">Welke wijze</label>
-              <input type="text" id="gw-hoe" placeholder="typ hier" />
+              <label for="gw-hoe">Hoe / Waarom</label>
+              <input type="text" id="gw-hoe" />
             </div>
           </div>
 
-          <label for="mutatie-tekst">Mutatietekst &amp; Redenen van Wetenschap (in de verleden tijd!) Deze tekst komt de livefeed.</label>
-          <textarea id="mutatie-tekst" rows="8" placeholder="Gebruik ASTMA:  Op [datum] om [tijd] uur betrad ik, Voorletter Achternaam, bevoegdheid, hoedanigheid, taak, melding. Situatie, Toedracht, Maatregen, Afhandeling"></textarea>
+          <label for="mutatie-tekst">Mutatietekst &amp; Redenen van Wetenschap (OVT)</label>
+          <textarea id="mutatie-tekst" rows="8"></textarea>
 
           <div class="helper-pills" id="mutatie-helper-pills">
             <span class="helper-pill" data-check="wie">Wie</span>
@@ -1103,7 +1122,7 @@
             <span class="helper-pill" data-check="wanneer">Wanneer</span>
             <span class="helper-pill" data-check="waarmee">Waarmee</span>
             <span class="helper-pill" data-check="hoe">Hoe/Waarom</span>
-            <span class="helper-pill" data-check="sporen">Sporen (braak/zool/DNA/omkat/band)</span>
+            <span class="helper-pill" data-check="sporen">Sporen</span>
             <span class="helper-pill" data-check="rw">Redenen v. wetenschap (OVT)</span>
           </div>
           <div id="ovt-warning-hint" style="font-size:0.82rem; color:#b45309; margin-bottom:10px; min-height:18px;"></div>
@@ -1195,8 +1214,8 @@
         <div>
           <label for="teacher-casus-select">Kies Casus</label>
           <select id="teacher-casus-select">
-            <option value="1">Casus 1 — Hoekwoning &amp; OVT-Race (25 zinnen)</option>
-            <option value="2">Casus 2 — Omkat-Fietsenschuur &amp; 3D-Doolhof (15 OC-woorden)</option>
+            <option value="1">Casus 1 — Bosrandweg 14, Leusden (OVT 25 zinnen)</option>
+            <option value="2">Casus 2 — Beukenhof 28, Apeldoorn (3D-Doolhof 15 OC-woorden)</option>
           </select>
         </div>
       </div>
@@ -1261,6 +1280,21 @@
   ];
   const TEACHER_PIN = "112";
 
+  const CASUS_DETAILS = {
+    1: {
+      title: "Casus 1 — Hoekwoning bij bospaadje",
+      adres: "Bosrandweg 14, 3831 KP Leusden",
+      melder: "Fam. De Groot (bewoners)",
+      locatieType: "Hoekwoning grenzend aan bospaadje"
+    },
+    2: {
+      title: "Casus 2 — Fietsenschuur & Omkat-werkplaats",
+      adres: "Beukenhof 28, 7322 HV Apeldoorn",
+      melder: "Dhr. R. Koster (eigenaar schuur)",
+      locatieType: "Schuur in achtertuin aan achterom-steeg"
+    }
+  };
+
   const CASUS_MISSIONS = {
     1: [
       "Het gouden erfstuk-horloge uit de witte ladekast in de slaapkamer",
@@ -1310,7 +1344,7 @@
     }
   ];
 
-  // CASUS 1: 25 OVT-zinnen (streng op spelling, apostrofs en koppeltekens)
+  // CASUS 1: 25 OVT-zinnen
   const OVT_EXERCISES = [
     { vtt: "1. De inbreker heeft de voordeur opengebroken.", answers: ["de inbreker brak de voordeur open", "brak de inbreker de voordeur open"], hint: "openbreken -> brak ... open" },
     { vtt: "2. De bewoners hebben direct 112 gebeld.", answers: ["de bewoners belden direct 112", "direct belden de bewoners 112", "belden de bewoners direct 112", "belden direct de bewoners 112"], hint: "bellen -> belden" },
@@ -1339,7 +1373,7 @@
     { vtt: "25. Het team heeft de aangifte direct opgenomen.", answers: ["het team nam de aangifte direct op", "het team nam direct de aangifte op", "direct nam het team de aangifte op", "nam het team de aangifte direct op", "nam het team direct de aangifte op"], hint: "opnemen -> nam ... op" }
   ];
 
-  // CASUS 2: 48 Woordenschat-items & exacte Pacman 25x30 maze voor 3D-voorruitspel
+  // CASUS 2: 48 Woordenschat-items & Pacman 25x30 maze
   const PACMAN_VOCABULARY = [
     { word: "determineren", def: "bepalen, vaststellen op grond van bepaalde kenmerken" },
     { word: "souterrain", def: "ruimte van een woning die gedeeltelijk beneden straatniveau ligt" },
@@ -1434,7 +1468,7 @@
       { key: "slaapkamer", label: "3. Slaapkamer & Inloopkast (360°)", title: "Inloopkast & Slaapkamer", file: "slaapkamer.jpeg", yaw: 20 }
     ],
     2: [
-      { key: "schuur_exterieur", label: "1. Schuur & Steeg Exterieur (360°)", title: "Achtertuin, Schuur & Steeg", file: "schuur_exterieur.jpeg", yaw: 0 },
+      { key: "schuur_exterieur", label: "1. Schuur & Steeg Exterieur (360°)", title: "Achtertuin, Schuur & Steeg", file: "schuur_exterieur.jpeg", yaw: 5 },
       { key: "schuur_interieur", label: "2. Schuur Interieur & Omkat-werkplaats (360°)", title: "Fietsenschuur & Werkbank", file: "schuur_interieur.jpeg", yaw: 0 }
     ]
   };
@@ -1443,7 +1477,7 @@
     exterieur: 155,
     hal: 155,
     slaapkamer: 155,
-    schuur_exterieur: 155,
+    schuur_exterieur: 180,
     schuur_interieur: 155
   };
 
@@ -1459,6 +1493,86 @@
     });
   }
   preloadSceneAspectRatios();
+
+  /* ======================== 3D MAZE TEXTUREN (MET FALLBACK) ======================== */
+  const TEX_SIZE = 256;
+  const mazeTextures = {
+    gevel: createFallbackGevelCanvas(),
+    schutting: createFallbackSchuttingCanvas(),
+    sky: null // wordt gevuld zodra sky_avond.jpeg laadt
+  };
+
+  function createFallbackGevelCanvas() {
+    const c = document.createElement("canvas");
+    c.width = c.height = TEX_SIZE;
+    const x = c.getContext("2d");
+    x.fillStyle = "#5c332c";
+    x.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
+    x.fillStyle = "#1e293b";
+    x.fillRect(0, 0, TEX_SIZE, 12);
+    x.fillStyle = "#334155";
+    x.fillRect(0, TEX_SIZE - 14, TEX_SIZE, 14);
+    x.fillStyle = "#0f172a";
+    x.fillRect(36, 130, 48, 112);
+    x.fillStyle = "#fbbf24";
+    x.fillRect(128, 134, 90, 74);
+    x.fillRect(142, 34, 60, 68);
+    return c;
+  }
+
+  function createFallbackSchuttingCanvas() {
+    const c = document.createElement("canvas");
+    c.width = c.height = TEX_SIZE;
+    const x = c.getContext("2d");
+    x.fillStyle = "#6b5542";
+    x.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
+    x.fillStyle = "#4b5563";
+    x.fillRect(42, 0, 18, TEX_SIZE);
+    x.fillRect(190, 0, 18, TEX_SIZE);
+    x.fillStyle = "#14532d";
+    x.fillRect(0, 0, TEX_SIZE, 48);
+    return c;
+  }
+
+  function load3DMazeTextures() {
+    const imgGevel = new Image();
+    imgGevel.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = TEX_SIZE;
+      c.getContext("2d").drawImage(imgGevel, 0, 0, TEX_SIZE, TEX_SIZE);
+      mazeTextures.gevel = c;
+    };
+    imgGevel.src = "tex_gevel.jpeg";
+
+    const imgSchutting = new Image();
+    imgSchutting.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = TEX_SIZE;
+      c.getContext("2d").drawImage(imgSchutting, 0, 0, TEX_SIZE, TEX_SIZE);
+      mazeTextures.schutting = c;
+    };
+    imgSchutting.src = "tex_schutting.jpeg";
+
+    const imgSky = new Image();
+    imgSky.onload = () => {
+      // Maak een naadloze 2x gespiegelde strip voor vloeiende 360° rotatie zonder naad
+      const c = document.createElement("canvas");
+      const skyW = 960;
+      const skyH = 270;
+      c.width = skyW * 2;
+      c.height = skyH;
+      const sctx = c.getContext("2d");
+      sctx.drawImage(imgSky, 0, 0, skyW, skyH);
+      sctx.save();
+      sctx.translate(skyW * 2, 0);
+      sctx.scale(-1, 1);
+      sctx.drawImage(imgSky, 0, 0, skyW, skyH);
+      sctx.restore();
+      mazeTextures.sky = c;
+    };
+    imgSky.src = "sky_avond.jpeg";
+  }
+  load3DMazeTextures();
 
   // App state
   let currentUser = null;
@@ -1479,6 +1593,47 @@
   let lastOutcomeModalKey = null;
   let ovtSyncTimeout = null;
   let raceCompletionChecking = false;
+  let mazeSoundEnabled = true;
+  let audioCtx = null;
+
+  // WebAudio portofoon & rijsignalen (subtiel, zonder externe bestanden)
+  function playPoliceTone(type) {
+    if (!mazeSoundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      const beep = (freq, startOffset, dur, vol = 0.06, wave = "sine") => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + startOffset);
+        gain.gain.setValueAtTime(vol, now + startOffset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + dur);
+      };
+
+      if (type === "radio") {
+        beep(1150, 0, 0.07, 0.045, "triangle");
+        beep(1480, 0.08, 0.08, 0.045, "triangle");
+      } else if (type === "correct") {
+        beep(680, 0, 0.09, 0.05, "sine");
+        beep(920, 0.1, 0.14, 0.05, "sine");
+      } else if (type === "wrong") {
+        beep(220, 0, 0.18, 0.07, "sawtooth");
+        beep(165, 0.19, 0.22, 0.07, "sawtooth");
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("btn-maze-sound").onclick = () => {
+    mazeSoundEnabled = !mazeSoundEnabled;
+    document.getElementById("btn-maze-sound").textContent = mazeSoundEnabled ? "🔊 Geluid: AAN" : "🔇 Geluid: UIT";
+  };
 
   // DOM refs
   const screenLogin = document.getElementById("screen-login");
@@ -1544,11 +1699,11 @@
   }
 
   function getRoomDutchLabel(roomKey) {
-    if (roomKey === "exterieur") return "Exterieur (bij de voordeur / voortuin)";
-    if (roomKey === "hal") return "Hal & Ronde Trap";
-    if (roomKey === "slaapkamer") return "Slaapkamer & Inloopkast";
-    if (roomKey === "schuur_exterieur") return "Achtertuin / Schuurdeur (Exterieur)";
-    if (roomKey === "schuur_interieur") return "In de Fietsenschuur / Omkat-werkplaats";
+    if (roomKey === "exterieur") return "Exterieur (voortuin / voordeur — Bosrandweg 14)";
+    if (roomKey === "hal") return "Hal & Ronde Trap (Bosrandweg 14)";
+    if (roomKey === "slaapkamer") return "Slaapkamer & Inloopkast (Bosrandweg 14)";
+    if (roomKey === "schuur_exterieur") return "Achtertuin / Schuurdeur (Beukenhof 28)";
+    if (roomKey === "schuur_interieur") return "In de Fietsenschuur / Omkat-werkplaats (Beukenhof 28)";
     if (roomKey === "gevlucht") return "Vluchtroute buiten (ontsnapt)";
     return "Plaats Delict";
   }
@@ -1557,7 +1712,10 @@
     return Number(currentSession?.casus || 1);
   }
 
-  // Restore sessionStorage login if present
+  function getCurrentCasusDetails() {
+    return CASUS_DETAILS[getCurrentCasusNumber()] || CASUS_DETAILS[1];
+  }
+
   const savedSessionUser = sessionStorage.getItem("casus_user");
   if (savedSessionUser) {
     try {
@@ -1630,7 +1788,6 @@
     screenApp.classList.remove("hidden");
     headerUserPill.textContent = `${currentUser.name} • Klas ${currentUser.klas}`;
     headerUserPill.classList.remove("hidden");
-    btnLogout.classList.add("hidden"); // placeholder reset
     btnLogout.classList.remove("hidden");
 
     document.getElementById("bar-class-title").textContent = `Klas ${currentUser.klas}`;
@@ -1658,7 +1815,6 @@
       const prevRoundId = lastHandledRoundId;
       currentSession = snap.val() || { phase: "waiting", casus: 1 };
 
-      // Zorg dat currentScene altijd bij actieve casus hoort
       const validScenes = (CASUS_SCENES[getCurrentCasusNumber()] || CASUS_SCENES[1]).map(s => s.key);
       if (!validScenes.includes(currentScene)) {
         currentScene = validScenes[0];
@@ -1806,11 +1962,14 @@
     const subtext = document.getElementById("bar-subtext");
     const phase = currentSession?.phase || "waiting";
     const casusNum = getCurrentCasusNumber();
+    const details = getCurrentCasusDetails();
     const isBurglar = currentSession?.burglarId === currentUser.id;
     const timerBox = document.getElementById("race-elapsed-box");
     const tabChallengeBtn = document.getElementById("tab-challenge");
 
-    casusBadge.textContent = casusNum === 2 ? "Casus 2 (Omkat-Schuur)" : "Casus 1 (Hoekwoning)";
+    casusBadge.textContent = casusNum === 2
+      ? `Casus 2 (${details.adres})`
+      : `Casus 1 (${details.adres})`;
     tabChallengeBtn.textContent = casusNum === 2
       ? "3D-Patrouille Doolhof (15 OC-woorden)"
       : "OVT-Oefening (25 zinnen)";
@@ -1822,25 +1981,26 @@
       badge.textContent = "Voorbereiding — Oefenmodus";
       badge.className = "status-badge status-waiting";
       subtext.textContent = casusNum === 2
-        ? "Wacht tot de docent Casus 2 start. Je kunt alvast oefenen in het 3D-doolhof!"
-        : "Wacht tot de docent de inbraakronde start. Je kunt vast oefenen met de 25 OVT-zinnen.";
+        ? `Wacht tot de docent Casus 2 (${details.adres}) start. Je kunt alvast oefenen in het 3D-doolhof!`
+        : `Wacht tot de docent Casus 1 (${details.adres}) start. Je kunt vast oefenen met de 25 OVT-zinnen.`;
       timerBox.classList.add("hidden");
       clearInterval(raceTimerInterval);
       showTab("challenge");
     } else if (phase === "burglary") {
       badge.textContent = isBurglar
         ? (currentSession.burglarEscaped ? "ONTSNAPT — Wachten op politie" : "INBRAAK ACTIEF (Jij bent de inbreker!)")
-        : (casusNum === 2 ? "3D-Patrouille bezig — Rij via OC naar schuur" : "Race bezig — Maak de 25 OVT-zinnen");
+        : (casusNum === 2 ? "3D-Patrouille bezig — Rij via OC naar Beukenhof 28" : "Race bezig — Maak de 25 OVT-zinnen");
       badge.className = "status-badge status-burglary";
       subtext.textContent = isBurglar
-        ? `Doelwit: ${currentSession.targetItem}`
+        ? `Locatie: ${details.adres} • Doelwit: ${currentSession.targetItem}`
         : (casusNum === 2
-          ? "Een medestudent breekt nu in bij de fietsenschuur! Maak 15 goede OC-afslagen om binnen te vallen."
-          : "Een medestudent breekt nu virtueel in! Zodra de laatste student 25/25 haalt, valt het team binnen.");
+          ? `Een medestudent breekt in bij de fietsenschuur (${details.adres})! Maak 15 goede OC-afslagen om binnen te vallen.`
+          : `Een medestudent breekt in (${details.adres})! Zodra de laatste student 25/25 haalt, valt het team binnen.`);
 
       startLiveRaceTimers();
 
       if (isBurglar) {
+        document.getElementById("burglar-address-text").textContent = details.adres;
         document.getElementById("burglar-mission-text").textContent = currentSession.targetItem || "-";
         document.getElementById("burglar-id-card-holder").innerHTML = renderIdCardHtml(
           currentSession.burglarIdentity,
@@ -1855,7 +2015,7 @@
         ? "Plaats Delict — OP HETERDAAD!"
         : "Plaats Delict — Verdachte gevlucht";
       badge.className = "status-badge status-investigation";
-      subtext.textContent = "Onderzoek het Plaats Delict en dien je mutatie met alle Gouden W's in.";
+      subtext.textContent = `Plaats Delict: ${details.adres} — Onderzoek de sporen en dien je mutatie met alle Gouden W's in.`;
       timerBox.classList.add("hidden");
       clearInterval(raceTimerInterval);
 
@@ -1888,6 +2048,7 @@
   function renderInvestigationOutcomeAndRole() {
     const outcome = currentSession?.outcome || "escaped";
     const casusNum = getCurrentCasusNumber();
+    const details = getCurrentCasusDetails();
     const isExBurglar = (currentSession?.burglarId === currentUser?.id);
     const bannerEl = document.getElementById("investigation-outcome-banner");
     const altCard = document.getElementById("ex-burglar-alt-card");
@@ -1902,7 +2063,7 @@
       const roomText = getRoomDutchLabel(currentSession.arrestedInRoom);
       bannerEl.className = "outcome-banner arrested";
       bannerHtml = `
-        <h2 style="color:var(--red); margin:0 0 6px;">🚨 OP HETERDAAD GEARRESTEERD!</h2>
+        <h2 style="color:var(--red); margin:0 0 6px;">🚨 OP HETERDAAD GEARRESTEERD! (${escapeHtml(details.adres)})</h2>
         <p style="margin:0 0 12px;">
           Alle studenten waren klaar in <strong>${durationStr}</strong>, terwijl de verdachte nog aanwezig was in: <strong>${escapeHtml(roomText)}</strong>.
           De verdachte is aangehouden en gefouilleerd. Gebruik onderstaande <strong>ID-gegevens</strong> in je mutatie!
@@ -1915,7 +2076,7 @@
         : durationStr;
       bannerEl.className = "outcome-banner escaped";
       bannerHtml = `
-        <h2 style="color:#b45309; margin:0 0 6px;">🏃 VERDACHTE GEVLUCHT VÓÓR AANKOMST POLITIE</h2>
+        <h2 style="color:#b45309; margin:0 0 6px;">🏃 VERDACHTE GEVLUCHT VÓÓR AANKOMST POLITIE (${escapeHtml(details.adres)})</h2>
         <p style="margin:0;">
           De verdachte heeft het Plaats Delict binnen <strong>${escapeDur}</strong> verlaten en is gevlucht (totale voorbereidingstijd klas: ${durationStr}).
           De identiteit van de verdachte is <strong>onbekend (N.N.)</strong>. Onderzoek alle achtergelaten sporen!
@@ -1932,6 +2093,12 @@
       document.getElementById("outcome-modal").classList.remove("hidden");
     }
 
+    document.getElementById("invest-address-strip").innerHTML = `
+      <span><strong>📍 Adres Plaats Delict:</strong> ${escapeHtml(details.adres)}</span>
+      <span><strong>👤 Melder / Eigenaar:</strong> ${escapeHtml(details.melder)}</span>
+      <span><strong>🏠 Object:</strong> ${escapeHtml(details.locatieType)}</span>
+    `;
+
     if (isExBurglar) {
       altCard.classList.remove("hidden");
       panoCard.classList.add("hidden");
@@ -1940,8 +2107,8 @@
       altCard.classList.add("hidden");
       panoCard.classList.remove("hidden");
       document.getElementById("invest-pano-title").textContent = casusNum === 2
-        ? "360° Plaats Delict — Fietsenschuur & Omkat-werkplaats"
-        : "360° Plaats Delict — Woninginspectie";
+        ? `360° Plaats Delict — Fietsenschuur & Omkat-werkplaats (${details.adres})`
+        : `360° Plaats Delict — Woninginspectie (${details.adres})`;
       document.getElementById("mutation-casus-label").textContent = `Casus ${casusNum}`;
     }
 
@@ -2137,7 +2304,7 @@
         await saveBurglarProgress({
           entry: true,
           entryMethod: selectedTool,
-          stairs: casusNum === 2 // schuur heeft geen trap
+          stairs: casusNum === 2
         }, { burglarRoom: nextInsideScene });
         bamModal.classList.add("hidden");
         showToast(`Entree geforceerd met ${selectedTool}!`);
@@ -2153,7 +2320,7 @@
     const casusNum = getCurrentCasusNumber();
     const prog = getBurglarProgress();
     if (casusNum === 1 && !prog.stairs) {
-      showToast("Loop eerst via de Hal de trap oplopen!");
+      showToast("Loop eerst via de Hal de trap op!");
       return;
     }
     if (casusNum === 2 && !prog.entry) {
@@ -2272,7 +2439,7 @@
               await saveBurglarProgress({ steal: true, foundCode: true });
               bamModal.classList.add("hidden");
               showToast(casusNum === 2
-                ? "Dure e-bike losgemaakt! Vlucht nu snel via de tuinpoort/steeg!"
+                ? "Dure e-bike losgemaakt! Vlucht nu snel via de tuinpoort & steeg!"
                 : "Buit weggenomen! Vlucht nu razendsnel via Exterieur -> bospaadje!");
               switchScene(casusNum === 2 ? "schuur_exterieur" : "exterieur");
             } else {
@@ -2295,7 +2462,6 @@
     const prog = getBurglarProgress();
     const checked = Array.isArray(prog.checkedClosets) ? prog.checkedClosets : [];
 
-    // CASUS 1 INBRAAK-HOTSPOTS
     if (scene === "exterieur") {
       return [
         {
@@ -2388,17 +2554,16 @@
       ];
     }
 
-    // CASUS 2 INBRAAK-HOTSPOTS (FIETSENSCHUUR)
     if (scene === "schuur_exterieur") {
       return [
         {
-          pitch: -4, yaw: 0,
+          pitch: -12, yaw: -13,
           cssClass: "pnlm-hotspot-base burglar-hotspot" + (prog.entry ? " done-hotspot" : ""),
           text: "1. Schuurdeur forceren",
           clickHandlerFunc: () => openEntryLockModal()
         },
         {
-          pitch: -10, yaw: 105,
+          pitch: -14, yaw: 88,
           cssClass: "pnlm-hotspot-base burglar-hotspot" + (currentSession?.burglarEscaped ? " done-hotspot" : ""),
           text: "5. Vluchten via tuinpoort & steeg",
           clickHandlerFunc: async () => {
@@ -2471,7 +2636,7 @@
           { done: prog.halChecked, label: "2. Bekijk de omkat-werkbank in de schuur (Interieur)" },
           { done: prog.foundCode, label: "3. Vind de 4-cijferige code tussen kisten/rekken" },
           { done: prog.steal, label: "4. Kraak fietsslot & steel één dure e-bike" },
-          { done: currentSession?.burglarEscaped, label: "5. Vlucht met de fiets via poort/steeg (Exterieur)" }
+          { done: currentSession?.burglarEscaped, label: "5. Vlucht met de fiets via de steeg (Exterieur)" }
         ]
       : [
           { done: prog.entry, label: "1. Forceer voordeur (Exterieur — pinnen uitlijnen)" },
@@ -2506,11 +2671,20 @@
     const list = [];
 
     if (casusNum === 2) {
+      list.push({
+        id: "c2_handschoen",
+        scene: "schuur_exterieur",
+        pitch: -26, yaw: 68,
+        title: "Werkhandschoen bij de houten schutting (Onderzoekspunt)",
+        img: "c2_spoor_dna_handschoen.jpeg",
+        summary: "Bij de houten schutting tussen de tuinpoort en de steeg ligt een gescheurde zwarte nitril werkhandschoen. Kritische onderzoeksvraag: is deze handschoen te linken aan de inbraak, of kan hij ook van de schuureigenaar zelf (bij het sleutelen/omkatten) of iemand uit de buurt zijn?"
+      });
+
       if (!entryDone) {
         list.push({
           id: "c2_poging",
           scene: "schuur_exterieur",
-          pitch: -4, yaw: 0,
+          pitch: -12, yaw: -13,
           title: "Poging tot braak schuurdeur (Exterieur)",
           img: "c2_spoor_braak.jpeg",
           summary: `Verdachte werd op heterdaad betrapt bij de schuurdeur voordat hij naar binnen kon. Aangetroffen gereedschap: ${entryMethod}.`
@@ -2521,10 +2695,10 @@
       list.push({
         id: "c2_braak",
         scene: "schuur_exterieur",
-        pitch: -4, yaw: 0,
+        pitch: -12, yaw: -13,
         title: "Braakschade houten schuurdeur (Exterieur)",
         img: "c2_spoor_braak.jpeg",
-        summary: `Verse wriksporen en houtsplinters rond het cilinderslot van de schuurdeur, passend bij gebruik van een ${entryMethod}.`
+        summary: `Verse wriksporen en houtsplinters rond de klink en het slot van de houten schuurdeur, passend bij gebruik van een ${entryMethod}.`
       });
 
       list.push({
@@ -2542,7 +2716,7 @@
         pitch: -5, yaw: -110,
         title: "Werkbank: Aanwijzingen van OMKATTEN & heling!",
         img: "c2_spoor_omkatten.jpeg",
-        summary: "Opvallende vondst: in deze schuur staan 7 dure elektrische fietsen, op de werkbank ligt een e-bikeframe met weggeslepen framenummer, slagletters, een slijptol en losse merkstickers. Sterke indicatie voor omkatten en doorverkoop van gestolen fietsen!"
+        summary: "Opvallende vondst: in deze schuur staan opvallend veel dure elektrische fietsen. Op de werkbank ligt een e-bikeframe met weggeslepen framenummer, slagletters, een slijptol en losse merkstickers. Sterke indicatie voor omkatten en doorverkoop van gestolen fietsen!"
       });
 
       list.push({
@@ -2560,25 +2734,16 @@
         list.push({
           id: "c2_vlucht",
           scene: "schuur_exterieur",
-          pitch: -14, yaw: 112,
-          title: "Bandenspoor gestolen e-bike richting steeg",
+          pitch: -16, yaw: 88,
+          title: "Bandenspoor gestolen e-bike in de steeg",
           img: "c2_spoor_vlucht.jpeg",
-          summary: "Vers e-bike bandenspoor in het vochtige zand langs de schutting door de tuinpoort richting de steeg."
-        });
-        list.push({
-          id: "c2_handschoen",
-          scene: "schuur_exterieur",
-          pitch: -20, yaw: 92,
-          title: "Achtergelaten werkhandschoen bij schutting (DNA)",
-          img: "c2_spoor_dna_handschoen.jpeg",
-          summary: "Bij de houten poort/schutting op de vluchtroute ligt een gescheurde zwarte nitril werkhandschoen (geschikt voor DNA-onderzoek)."
+          summary: "Vers e-bike bandenspoor door de tuinpoort richting de smalle klinkersteeg."
         });
       }
 
       return list;
     }
 
-    // CASUS 1 SPOREN
     if (!entryDone) {
       list.push({
         id: "poging_braak_buiten",
@@ -2955,7 +3120,7 @@
     }
   }
 
-  /* ======================== CASUS 2: 3D-VOORRUIT PATROUILLE DOOLHOF ======================== */
+  /* ======================== CASUS 2: TEXTURED 3D-VOORRUIT PATROUILLE DOOLHOF ======================== */
   const DIRS = [
     { dx: 0, dy: -1, angle: -Math.PI / 2 }, // 0: Noord
     { dx: 1, dy: 0,  angle: 0 },            // 1: Oost
@@ -2963,9 +3128,9 @@
     { dx: -1, dy: 0, angle: Math.PI }       // 3: West
   ];
 
-  // Bepaal verbonden speelbare tegels vanuit (12, 18) zodat afgesloten randen nooit bezocht worden
   const REACHABLE_MAZE_TILES = new Set();
-  const VALID_LR_JUNCTIONS = []; // { x, y, dir }
+  const VALID_LR_JUNCTIONS = [];
+  const JUNCTION_SET = new Set();
 
   (function precomputeMazeGraph() {
     const startKey = "12,18";
@@ -2997,7 +3162,6 @@
       }
     }
 
-    // Vind elke staat (x, y, dir) waar ZOWEL Linksaf als Rechtsaf begaanbaar is
     for (const k of REACHABLE_MAZE_TILES) {
       const [x, y] = k.split(",").map(Number);
       for (let dir = 0; dir < 4; dir++) {
@@ -3009,6 +3173,7 @@
         const ry = y + DIRS[rDir].dy;
         if (REACHABLE_MAZE_TILES.has(`${lx},${ly}`) && REACHABLE_MAZE_TILES.has(`${rx},${ry}`)) {
           VALID_LR_JUNCTIONS.push({ x, y, dir });
+          JUNCTION_SET.add(`${x},${y}`);
         }
       }
     }
@@ -3034,13 +3199,11 @@
 
     while (q.length > 0) {
       const cur = q.shift();
-      // Minimaal 2 extra stappen gereden zodat de 3D-rit leuk voelt
       if (cur.steps.length >= 3 && hasLR(cur.x, cur.y, cur.dir)) {
         return cur.steps;
       }
       if (cur.steps.length > 16) continue;
 
-      // Voorkeur: rechtdoor, dan links/rechts (geen directe U-bocht)
       const candidates = [cur.dir, (cur.dir + 3) % 4, (cur.dir + 1) % 4];
       for (const nd of candidates) {
         const nx = wrapX(cur.x + DIRS[nd].dx, cur.y + DIRS[nd].dy);
@@ -3068,7 +3231,6 @@
       return;
     }
 
-    // Kies willekeurig startkruispunt waar Links & Rechts open zijn (bijv. 11,18 Noord)
     const startJunction = VALID_LR_JUNCTIONS.find(j => j.x === 11 && j.y === 18 && j.dir === 0) || VALID_LR_JUNCTIONS[0];
     const dots = new Set();
     for (let r = 0; r < P_ROWS; r++) {
@@ -3110,11 +3272,11 @@
     clearInterval(mazePenaltyTimer);
     document.getElementById("maze-penalty-overlay").classList.add("hidden");
     document.getElementById("maze-arrived-banner").classList.add("hidden");
-    prepareNextMazePrompt();
+    prepareNextMazePrompt(true);
     updateMazeHud();
   }
 
-  function prepareNextMazePrompt() {
+  function prepareNextMazePrompt(silent = false) {
     if (!mazeState || mazeState.arrived) return;
     if (mazeState.wordQueue.length === 0) {
       mazeState.wordQueue = [...PACMAN_VOCABULARY].sort(() => Math.random() - 0.5);
@@ -3135,6 +3297,7 @@
     document.getElementById("lbl-word-left").textContent = mazeState.currentPrompt.leftWord;
     document.getElementById("lbl-word-right").textContent = mazeState.currentPrompt.rightWord;
     setMazeChoiceButtonsDisabled(false);
+    if (!silent) playPoliceTone("radio");
   }
 
   function setMazeChoiceButtonsDisabled(disabled) {
@@ -3171,6 +3334,7 @@
     setMazeChoiceButtonsDisabled(true);
 
     if (isCorrect) {
+      playPoliceTone("correct");
       mazeState.wordQueue.shift();
       mazeState.correctCount++;
       mazeState.score += 100;
@@ -3185,13 +3349,12 @@
       updateMazeHud();
       syncMazeProgressToDb();
     } else {
-      // Foute afslag: 3 seconden tijdstraf, niet meteen hetzelfde woord, maar foutieve woord komt later terug!
+      playPoliceTone("wrong");
       mazeState.mistakes++;
       mazeState.score = Math.max(0, mazeState.score - 25);
       mazeState.penaltyActive = true;
       mazeState.showWrongThiefSprite = true;
 
-      // Zet gemiste woord 2 tot 4 posities later terug in de wachtrij (nooit als directe volgende)
       const missed = mazeState.wordQueue.shift();
       if (missed) {
         const insertIdx = Math.min(mazeState.wordQueue.length, 2 + Math.floor(Math.random() * 3));
@@ -3200,7 +3363,6 @@
 
       updateMazeHud();
 
-      // Draai kort richting de foute straat zodat je de blokkade/dief ziet staan
       const wrongDir = side === "left" ? (mazeState.dir + 3) % 4 : (mazeState.dir + 1) % 4;
       mazeState.camAngle = DIRS[wrongDir].angle;
 
@@ -3242,7 +3404,6 @@
     if (!mazeState) return;
     mazeState.flashTick++;
 
-    // Laat diefjes op de achtergrond over de wijkkaart patrouilleren
     if (mazeState.flashTick % 26 === 0) {
       mazeState.thieves.forEach(t => {
         const opts = [0, 1, 2, 3].filter(d => {
@@ -3266,11 +3427,9 @@
       const ty = targetStep.y + 0.5;
       const targetAngle = DIRS[targetStep.dir].angle;
 
-      // Smooth draaien
       const aDiff = normalizeAngleDiff(targetAngle, mazeState.camAngle);
       mazeState.camAngle += aDiff * 0.28;
 
-      // Smooth vooruit rijden (met tunnel-check)
       let dx = tx - mazeState.camX;
       const dy = ty - mazeState.camY;
       if (Math.abs(dx) > 4) {
@@ -3299,7 +3458,7 @@
           mazeState.driving = false;
           if (mazeState.correctCount >= MAZE_GOAL) {
             mazeState.arrived = true;
-            document.getElementById("oc-word-def").textContent = "Aangekomen bij de fietsenschuur! Wacht op het sein om binnen te vallen.";
+            document.getElementById("oc-word-def").textContent = "Aangekomen bij Beukenhof 28! Wacht op het sein om binnen te vallen.";
             updateMazeHud();
             syncMazeProgressToDb();
           } else {
@@ -3319,106 +3478,243 @@
     if (!cv || !mazeState) return;
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
+    const horizonY = H * 0.50;
 
-    // 1. Nachtelijke lucht & donker asfalt
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, H / 2);
-    skyGrad.addColorStop(0, "#030712");
-    skyGrad.addColorStop(1, "#0f1e3d");
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, W, H / 2);
+    // 1. AVONDLUCHT & WIJK-SKYLINE (sky_avond.jpeg roteert vloeiend met kijkhoek)
+    if (mazeTextures.sky) {
+      const skyC = mazeTextures.sky;
+      const totalSkyW = skyC.width;
+      const normAng = ((mazeState.camAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const offsetX = (normAng / (Math.PI * 2)) * totalSkyW;
+      const viewW = Math.min(totalSkyW * 0.45, skyC.height * (W / horizonY));
 
-    const floorGrad = ctx.createLinearGradient(0, H / 2, 0, H);
-    floorGrad.addColorStop(0, "#0b1120");
-    floorGrad.addColorStop(1, "#1e293b");
-    ctx.fillStyle = floorGrad;
-    ctx.fillRect(0, H / 2, W, H / 2);
-
-    // Subtiele zwaailichtgloed bovenin tijdens rijden
-    if (mazeState.driving) {
-      const bluePulse = Math.floor(mazeState.flashTick / 8) % 2 === 0;
-      ctx.fillStyle = bluePulse ? "rgba(0, 229, 255, 0.08)" : "rgba(255, 23, 68, 0.08)";
-      ctx.fillRect(0, 0, W, H / 2);
+      if (offsetX + viewW <= totalSkyW) {
+        ctx.drawImage(skyC, offsetX, 0, viewW, skyC.height, 0, 0, W, horizonY + 12);
+      } else {
+        const firstPart = totalSkyW - offsetX;
+        const firstScreenW = (firstPart / viewW) * W;
+        ctx.drawImage(skyC, offsetX, 0, firstPart, skyC.height, 0, 0, firstScreenW + 1, horizonY + 12);
+        ctx.drawImage(skyC, 0, 0, viewW - firstPart, skyC.height, firstScreenW, 0, W - firstScreenW, horizonY + 12);
+      }
+    } else {
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, "#050b18");
+      skyGrad.addColorStop(0.75, "#152847");
+      skyGrad.addColorStop(1, "#4c3b4d");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, horizonY + 4);
     }
 
-    // 2. 3D Raycasting op P_TEMPLATE
-    const FOV = Math.PI / 2.6;
-    const numRays = 180;
+    // 2. NAT AVONDASFALT & WEGDEK
+    const floorGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    floorGrad.addColorStop(0, "#0b111e");
+    floorGrad.addColorStop(0.35, "#151f2e");
+    floorGrad.addColorStop(1, "#1e293b");
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
+
+    // Perspectief witte onderbroken middenstreep & stoepbanden langs het wegdek
+    ctx.save();
+    const bobOffset = mazeState.driving ? Math.sin(mazeState.flashTick * 0.45) * 1.5 : 0;
+    const roadCenter = W * 0.5;
+
+    // Stoepranden links & rechts
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(roadCenter - 20, horizonY);
+    ctx.lineTo(W * 0.04, H);
+    ctx.moveTo(roadCenter + 20, horizonY);
+    ctx.lineTo(W * 0.96, H);
+    ctx.stroke();
+
+    // Onderbroken middenstreep in perspectief
+    const phaseShift = ((mazeState.camX + mazeState.camY) % 1);
+    for (let s = 0; s < 6; s++) {
+      const d1 = 0.6 + s * 1.4 - phaseShift * 1.4;
+      const d2 = d1 + 0.65;
+      if (d2 < 0.4 || d1 > 9) continue;
+      const cd1 = Math.max(0.45, d1);
+      const y1 = horizonY + (H * 0.28) / cd1;
+      const y2 = horizonY + (H * 0.28) / Math.max(0.45, d2);
+      const w1 = Math.max(1.5, 5 / cd1);
+      const w2 = Math.max(1.5, 5 / d2);
+      ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0.15, 0.7 - cd1 * 0.06)})`;
+      ctx.beginPath();
+      ctx.moveTo(roadCenter - w2, y2);
+      ctx.lineTo(roadCenter + w2, y2);
+      ctx.lineTo(roadCenter + w1, y1);
+      ctx.lineTo(roadCenter - w1, y1);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Blauwe / rode zwaailicht-reflectie op het natte asfalt tijdens rijden
+    const sirenBlue = Math.floor(mazeState.flashTick / 7) % 2 === 0;
+    if (mazeState.driving || mazeState.penaltyActive) {
+      const sirenColor = mazeState.penaltyActive
+        ? "rgba(255, 23, 68, 0.16)"
+        : (sirenBlue ? "rgba(0, 210, 255, 0.11)" : "rgba(255, 30, 70, 0.09)");
+      const refGrad = ctx.createRadialGradient(W * 0.5, H * 0.85, 10, W * 0.5, H * 0.82, W * 0.48);
+      refGrad.addColorStop(0, sirenColor);
+      refGrad.addColorStop(1, "transparent");
+      ctx.fillStyle = refGrad;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+    }
+
+    // 3. TEXTURED 3D DDA-RAYCASTING (tex_gevel.jpeg & tex_schutting.jpeg)
+    const posX = mazeState.camX;
+    const posY = mazeState.camY;
+    const dirX = Math.cos(mazeState.camAngle);
+    const dirY = Math.sin(mazeState.camAngle);
+    const fovScale = 0.68;
+    const planeX = -dirY * fovScale;
+    const planeY = dirX * fovScale;
+
+    const numRays = 240;
     const stripW = W / numRays;
     const zBuffer = new Array(numRays).fill(999);
 
     for (let i = 0; i < numRays; i++) {
-      const rayAngle = (mazeState.camAngle - FOV / 2) + (i / numRays) * FOV;
-      const cos = Math.cos(rayAngle);
-      const sin = Math.sin(rayAngle);
+      const cameraX = (2 * i) / numRays - 1;
+      const rayDirX = dirX + planeX * cameraX;
+      const rayDirY = dirY + planeY * cameraX;
 
-      let dist = 0.05;
+      let mapX = Math.floor(posX);
+      let mapY = Math.floor(posY);
+
+      const deltaDistX = rayDirX === 0 ? 1e30 : Math.abs(1 / rayDirX);
+      const deltaDistY = rayDirY === 0 ? 1e30 : Math.abs(1 / rayDirY);
+
+      let stepX, sideDistX, stepY, sideDistY;
+      if (rayDirX < 0) {
+        stepX = -1;
+        sideDistX = (posX - mapX) * deltaDistX;
+      } else {
+        stepX = 1;
+        sideDistX = (mapX + 1.0 - posX) * deltaDistX;
+      }
+      if (rayDirY < 0) {
+        stepY = -1;
+        sideDistY = (posY - mapY) * deltaDistY;
+      } else {
+        stepY = 1;
+        sideDistY = (mapY + 1.0 - posY) * deltaDistY;
+      }
+
       let hit = false;
+      let side = 0;
       let hitTile = 1;
-      let hitX = 0, hitY = 0;
+      let steps = 0;
 
-      while (!hit && dist < 18) {
-        dist += 0.04;
-        const rx = mazeState.camX + cos * dist;
-        const ry = mazeState.camY + sin * dist;
-        const mx = Math.floor(rx);
-        const my = Math.floor(ry);
-        if (my < 0 || my >= P_ROWS || mx < 0 || mx >= P_COLS) {
+      while (!hit && steps < 26) {
+        steps++;
+        if (sideDistX < sideDistY) {
+          sideDistX += deltaDistX;
+          mapX += stepX;
+          side = 0;
+        } else {
+          sideDistY += deltaDistY;
+          mapY += stepY;
+          side = 1;
+        }
+
+        const checkX = (mapY === 14) ? ((mapX % P_COLS) + P_COLS) % P_COLS : mapX;
+        if (mapY < 0 || mapY >= P_ROWS || checkX < 0 || checkX >= P_COLS) {
           hit = true;
           hitTile = 1;
           break;
         }
-        const cell = P_TEMPLATE[my][mx];
+        const cell = P_TEMPLATE[mapY][checkX];
         if (cell === 1 || cell === 4) {
           hit = true;
           hitTile = cell;
-          hitX = rx - mx;
-          hitY = ry - my;
         }
       }
 
-      const perpDist = Math.max(0.15, dist * Math.cos(rayAngle - mazeState.camAngle));
-      zBuffer[i] = perpDist;
+      let perpWallDist = side === 0 ? (sideDistX - deltaDistX) : (sideDistY - deltaDistY);
+      perpWallDist = Math.max(0.18, perpWallDist);
+      zBuffer[i] = perpWallDist;
 
-      const wallH = Math.min(H * 1.4, H / perpDist);
-      const top = (H - wallH) / 2;
+      let wallX = side === 0 ? (posY + perpWallDist * rayDirY) : (posX + perpWallDist * rayDirX);
+      wallX -= Math.floor(wallX);
+      if ((side === 0 && rayDirX > 0) || (side === 1 && rayDirY < 0)) {
+        wallX = 1 - wallX;
+      }
 
-      const edgeShade = (hitX < 0.06 || hitX > 0.94 || hitY < 0.06 || hitY > 0.94) ? 1.2 : 0.9;
-      const fog = Math.max(0.15, 1 - perpDist / 14);
+      const sx = i * stripW;
+      const bottomY = horizonY + (H * 0.28) / perpWallDist + bobOffset;
+
+      // Wissel huizen (tex_gevel) en schuttingen (tex_schutting) natuurlijk af door de wijk
+      const wHash = Math.abs(mapX * 37 + mapY * 19) % 7;
+      const isFence = (hitTile !== 4 && wHash < 2); // ~28% schuttingen, ~72% rijtjeshuizen
+      const topScale = isFence ? 0.44 : 0.72;
+      const topY = horizonY - (H * topScale) / perpWallDist + bobOffset;
+      const wallH = Math.max(2, bottomY - topY);
 
       if (hitTile === 4) {
-        ctx.fillStyle = `rgba(249, 115, 22, ${fog})`;
+        // Politie-hekwerk / afzetting in oranje-donker
+        ctx.fillStyle = "#451a03";
+        ctx.fillRect(sx, topY, stripW + 1, wallH);
+        if (Math.floor(wallX * 8) % 2 === 0) {
+          ctx.fillStyle = "#f97316";
+          ctx.fillRect(sx, topY + wallH * 0.25, stripW + 1, wallH * 0.18);
+        }
       } else {
-        const r = Math.round(18 * fog * edgeShade);
-        const g = Math.round(58 * fog * edgeShade);
-        const b = Math.round(145 * fog * edgeShade);
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        const texCanvas = isFence ? mazeTextures.schutting : mazeTextures.gevel;
+        const texX = Math.max(0, Math.min(TEX_SIZE - 1, Math.floor(wallX * TEX_SIZE)));
+        ctx.drawImage(texCanvas, texX, 0, 1, TEX_SIZE, sx, topY, stripW + 1, wallH);
       }
-      ctx.fillRect(i * stripW, top, stripW + 1, wallH);
 
-      // Neon daklijn op muren (Pacman-straat stijl)
-      ctx.fillStyle = hitTile === 4 ? `rgba(251,191,36,${fog})` : `rgba(0, 229, 255, ${0.55 * fog})`;
-      ctx.fillRect(i * stripW, top, stripW + 1, Math.max(2, wallH * 0.035));
-      ctx.fillRect(i * stripW, top + wallH - Math.max(2, wallH * 0.03), stripW + 1, Math.max(2, wallH * 0.03));
+      // Avond-schaduw, zijwanddiepte & mist in de verte
+      let shade = Math.min(0.84, 0.14 + perpWallDist * 0.058 + (side === 1 ? 0.16 : 0));
+      ctx.fillStyle = `rgba(6, 12, 26, ${shade.toFixed(2)})`;
+      ctx.fillRect(sx, topY, stripW + 1, wallH);
+
+      // Zwaailicht-weerspiegeling op nabije gevels tijdens het rijden
+      if (mazeState.driving && perpWallDist < 3.6) {
+        const sAlpha = Math.max(0, (1 - perpWallDist / 3.6) * 0.14);
+        ctx.fillStyle = sirenBlue
+          ? `rgba(0, 229, 255, ${sAlpha.toFixed(2)})`
+          : `rgba(255, 23, 68, ${sAlpha.toFixed(2)})`;
+        ctx.fillRect(sx, topY, stripW + 1, wallH);
+      }
     }
 
-    // 3. 3D Sprites (Pacman dots + eventuele dief bij foute afslag)
+    // 4. 3D SPRITES: LANTAARNPALEN, PACMAN-PUNTEN & BOEVEN
     const sprites = [];
+
+    // Straatverlichting op kruispunten binnen bereik
+    for (const jk of JUNCTION_SET) {
+      const [jx, jy] = jk.split(",").map(Number);
+      const lx = jx + 0.15, ly = jy + 0.15;
+      const d2 = Math.hypot(lx - posX, ly - posY);
+      if (d2 > 0.7 && d2 < 10.5) {
+        sprites.push({ x: lx, y: ly, dist: d2, type: "lamp" });
+      }
+    }
+
     for (const dk of mazeState.dots) {
       const [dx, dy] = dk.split(",").map(Number);
       const sx = dx + 0.5, sy = dy + 0.5;
-      const d2 = Math.hypot(sx - mazeState.camX, sy - mazeState.camY);
-      if (d2 < 8.5) sprites.push({ x: sx, y: sy, dist: d2, type: P_TEMPLATE[dy][dx] === 3 ? "turbo" : "dot" });
+      const d2 = Math.hypot(sx - posX, sy - posY);
+      if (d2 > 0.35 && d2 < 8.5) {
+        sprites.push({ x: sx, y: sy, dist: d2, type: P_TEMPLATE[dy][dx] === 3 ? "turbo" : "dot" });
+      }
     }
+
     mazeState.thieves.forEach(t => {
       const sx = t.x + 0.5, sy = t.y + 0.5;
-      const d2 = Math.hypot(sx - mazeState.camX, sy - mazeState.camY);
-      if (d2 < 10) sprites.push({ x: sx, y: sy, dist: d2, type: "thief", color: t.color });
+      const d2 = Math.hypot(sx - posX, sy - posY);
+      if (d2 > 0.4 && d2 < 11) sprites.push({ x: sx, y: sy, dist: d2, type: "thief", color: t.color });
     });
+
     if (mazeState.showWrongThiefSprite) {
       sprites.push({
-        x: mazeState.camX + Math.cos(mazeState.camAngle) * 1.6,
-        y: mazeState.camY + Math.sin(mazeState.camAngle) * 1.6,
-        dist: 1.6,
+        x: posX + dirX * 1.45,
+        y: posY + dirY * 1.45,
+        dist: 1.45,
         type: "thief",
         color: "#ff1744"
       });
@@ -3426,23 +3722,48 @@
 
     sprites.sort((a, b) => b.dist - a.dist);
     for (const sp of sprites) {
-      const ang = normalizeAngleDiff(Math.atan2(sp.y - mazeState.camY, sp.x - mazeState.camX), mazeState.camAngle);
-      if (Math.abs(ang) > FOV * 0.6) continue;
-      const screenX = (0.5 + ang / FOV) * W;
+      const ang = normalizeAngleDiff(Math.atan2(sp.y - posY, sp.x - posX), mazeState.camAngle);
+      if (Math.abs(ang) > 0.78) continue;
+      const screenX = (0.5 + Math.tan(ang) / (2 * fovScale)) * W;
       const rayIdx = Math.max(0, Math.min(numRays - 1, Math.floor((screenX / W) * numRays)));
       if (sp.dist > zBuffer[rayIdx] + 0.25) continue;
 
-      if (sp.type === "dot" || sp.type === "turbo") {
-        const rad = Math.min(18, (sp.type === "turbo" ? 18 : 8) / sp.dist);
-        const sy = H / 2 + (H * 0.26) / sp.dist;
-        ctx.fillStyle = sp.type === "turbo" ? "#00e5ff" : "#fde68a";
+      if (sp.type === "lamp") {
+        const topLampY = horizonY - (H * 0.55) / sp.dist + bobOffset;
+        const botLampY = horizonY + (H * 0.28) / sp.dist + bobOffset;
+        const poleW = Math.max(1.5, 4.5 / sp.dist);
+
+        // Paal
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(screenX - poleW / 2, topLampY, poleW, botLampY - topLampY);
+
+        // Warme lichtkegel lantaarnpaal
+        const glowR = Math.max(8, 42 / sp.dist);
+        const lGrad = ctx.createRadialGradient(screenX, topLampY, 1, screenX, topLampY, glowR);
+        lGrad.addColorStop(0, "rgba(255, 237, 179, 0.95)");
+        lGrad.addColorStop(0.3, "rgba(251, 191, 36, 0.45)");
+        lGrad.addColorStop(1, "transparent");
+        ctx.fillStyle = lGrad;
+        ctx.beginPath();
+        ctx.arc(screenX, topLampY, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Warm plasje licht op het natte asfalt
+        ctx.fillStyle = `rgba(251, 191, 36, ${Math.max(0.05, 0.22 - sp.dist * 0.018)})`;
+        ctx.beginPath();
+        ctx.ellipse(screenX, botLampY, glowR * 0.85, glowR * 0.22, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sp.type === "dot" || sp.type === "turbo") {
+        const rad = Math.min(16, (sp.type === "turbo" ? 15 : 6.5) / sp.dist);
+        const sy = horizonY + (H * 0.24) / sp.dist + bobOffset;
+        ctx.fillStyle = sp.type === "turbo" ? "#00e5ff" : "#fde047";
         ctx.beginPath();
         ctx.arc(screenX, sy, rad, 0, Math.PI * 2);
         ctx.fill();
       } else if (sp.type === "thief") {
-        const sh = Math.min(H * 0.7, (H * 0.55) / sp.dist);
+        const sh = Math.min(H * 0.65, (H * 0.52) / sp.dist);
         const sw = sh * 0.72;
-        const sy = H / 2 - sh * 0.42;
+        const sy = horizonY - sh * 0.42 + bobOffset;
         ctx.fillStyle = sp.color || "#e53935";
         ctx.beginPath();
         ctx.arc(screenX, sy + sh * 0.35, sw * 0.45, Math.PI, 0, false);
@@ -3450,7 +3771,6 @@
         ctx.lineTo(screenX - sw * 0.45, sy + sh * 0.9);
         ctx.closePath();
         ctx.fill();
-        // Boevenmasker
         ctx.fillStyle = "#090d16";
         ctx.fillRect(screenX - sw * 0.36, sy + sh * 0.25, sw * 0.72, sh * 0.16);
         ctx.fillStyle = "#fff";
@@ -3459,23 +3779,99 @@
       }
     }
 
-    // 4. Motorkap van politieauto onderaan de voorruit
-    ctx.fillStyle = "#0b132b";
+    // 5. 3D-STRAATBORDJES VOOR DE KEUZES (indien aan het wachten op kruispunt)
+    if (!mazeState.driving && !mazeState.penaltyActive && !mazeState.arrived && mazeState.currentPrompt) {
+      const drawRoadSign = (xPos, label, isLeft) => {
+        const sw = 185, sh = 40;
+        const sy = horizonY - 22;
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 37, 68, 0.92)";
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(xPos - sw / 2, sy, sw, sh, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Paaltje onder bord
+        ctx.fillStyle = "#64748b";
+        ctx.fillRect(xPos - 3, sy + sh, 6, 48);
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 11px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(isLeft ? "⬅ LINKSAF" : "RECHTSAF ➡", xPos, sy + 14);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 14px Segoe UI, sans-serif";
+        ctx.fillText(label, xPos, sy + 32);
+        ctx.restore();
+      };
+      drawRoadSign(W * 0.21, mazeState.currentPrompt.leftWord, true);
+      drawRoadSign(W * 0.79, mazeState.currentPrompt.rightWord, false);
+    }
+
+    // 6. NEDERLANDSE POLITIE-MOTORKAP & RUITENWISSERS ONDERAAN DE VOORRUIT
+    ctx.save();
+    // Witte neus/motorkap
+    const hoodGrad = ctx.createLinearGradient(0, H - 56, 0, H);
+    hoodGrad.addColorStop(0, "#e2e8f0");
+    hoodGrad.addColorStop(1, "#94a3b8");
+    ctx.fillStyle = hoodGrad;
     ctx.beginPath();
-    ctx.moveTo(W * 0.15, H);
-    ctx.lineTo(W * 0.25, H - 34);
-    ctx.lineTo(W * 0.75, H - 34);
-    ctx.lineTo(W * 0.85, H);
+    ctx.moveTo(W * 0.14, H);
+    ctx.lineTo(W * 0.27, H - 50 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.73, H - 50 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.86, H);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = "#d4af37";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(W * 0.27, H - 30);
-    ctx.lineTo(W * 0.73, H - 30);
-    ctx.stroke();
 
-    // 5. Mini-map radar (Pacman 25x30)
+    // Blauwe & Oranje-rode Nederlandse politiestriping op motorkap
+    ctx.fillStyle = "#003082";
+    ctx.beginPath();
+    ctx.moveTo(W * 0.19, H);
+    ctx.lineTo(W * 0.29, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.35, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.26, H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(W * 0.81, H);
+    ctx.lineTo(W * 0.71, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.65, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.74, H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#ff4500";
+    ctx.beginPath();
+    ctx.moveTo(W * 0.26, H);
+    ctx.lineTo(W * 0.35, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.38, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.30, H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(W * 0.74, H);
+    ctx.lineTo(W * 0.65, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.62, H - 40 + bobOffset * 0.4);
+    ctx.lineTo(W * 0.70, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ruitenwissers in ruststand langs onderkant ruit
+    ctx.strokeStyle = "#090d16";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.16, H - 10);
+    ctx.lineTo(W * 0.44, H - 24);
+    ctx.moveTo(W * 0.52, H - 10);
+    ctx.lineTo(W * 0.81, H - 24);
+    ctx.stroke();
+    ctx.restore();
+
+    // 7. MINI-MAP RADAR (Pacman 25x30)
     const mCv = document.getElementById("mazeMiniCanvas");
     if (mCv) {
       const mCtx = mCv.getContext("2d");
@@ -3497,7 +3893,6 @@
         mCtx.fillStyle = t.color;
         mCtx.fillRect(t.x * ts + 1, t.y * ts + 1, 3, 3);
       });
-      // Politiewagen stip + kijkrichting
       mCtx.fillStyle = "#00e5ff";
       mCtx.beginPath();
       mCtx.arc(mazeState.camX * ts, mazeState.camY * ts, 3.2, 0, Math.PI * 2);
