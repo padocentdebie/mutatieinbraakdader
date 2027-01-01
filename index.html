@@ -138,7 +138,7 @@
     <div class="badge-shield">POLITIE CASUS</div>
     <div>
       <h1>Woning- &amp; Schuurinbraak Gouden W's &amp; Redenen van Wetenschap</h1>
-      <small>360° Plaats Delict OVT &amp; 3D-Patrouille Race Live Klasmutaties</small>
+      <small>360° Plaats Delict OVT &amp; 3D-Patrouille Race Live KlasPV Bevindingen</small>
     </div>
   </div>
   <div class="header-actions">
@@ -175,7 +175,7 @@
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <div id="race-elapsed-box" class="timer-box hidden">00:00</div>
         <button id="tab-challenge" class="btn-light" type="button">OVT-Oefening (25 zinnen)</button>
-        <button id="tab-crime-scene" class="btn-primary" type="button">360° Plaats Delict &amp; Mutatie</button>
+        <button id="tab-crime-scene" class="btn-primary" type="button">360° Plaats Delict &amp; PV Bevindingen</button>
       </div>
     </div>
 
@@ -320,7 +320,7 @@
           <span><strong>Adres Plaats Delict:</strong> Lindenlaan 18, 6711 MN Ede</span>
           <span><strong>Melder / Benadeelde:</strong> Mevr. K. Hendriks</span>
         </div>
-        <p style="margin-top:0;">Omdat jij in deze ronde zelf de inbreker was, werk jij nu als rechercheur deze <strong>vervangende casus</strong> zelfstandig uit in je mutatie hieronder. Verwerk alle <strong>Gouden W's</strong> en schrijf de <strong>redenen van wetenschap in de OVT</strong>!</p>
+        <p style="margin-top:0;">Omdat jij in deze ronde zelf de inbreker was, werk jij nu als rechercheur deze <strong>vervangende casus</strong> zelfstandig uit in je PV Bevindingen hieronder. Verwerk alle <strong>Gouden W's</strong> en schrijf de <strong>redenen van wetenschap in de OVT</strong>!</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px;">
           <div class="trace-checklist-item"><strong>Melding &amp; Locatie:</strong><br />Op de Lindenlaan 18 in Ede is tussen 14:15 en 15:30 uur ingebroken in een vrijstaande woning. De bewoonster (Mevrouw K. Hendriks) trof bij thuiskomst een ravage aan en belde direct 112.</div>
           <div class="trace-checklist-item"><strong>Aangetroffen sporen (Redenen van Wetenschap):</strong><br />• Achterdeur: ingeslagen keukenruitje en wriksporen (koevoet) bij het raamkozijnslot.<br />• Keukenvloer: bloedspoor op een glasscherf.<br />• Studeerkamer: natte schoenafdrukken richting de openstaande kluis (2 laptops en € 450,- contant geld weggenomen).<br />• Achtertuin: getuige zag een man in zwarte regenjas over de schutting klimmen en wegrennen richting het park.</div>
@@ -331,7 +331,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
           <div>
             <h2 id="invest-pano-title" style="margin-bottom:2px;">360° Plaats Delict Inspectie</h2>
-            <small id="invest-pano-subtitle" style="color:var(--muted);">Verken alle ruimtes in 360°, klik op alle gele sporenmarkers en verwerk je bevindingen in de mutatie hieronder.</small>
+            <small id="invest-pano-subtitle" style="color:var(--muted);">Verken alle ruimtes in 360°, klik op alle gele sporenmarkers en verwerk je bevindingen in de PV Bevindingen hieronder.</small>
           </div>
           <span id="traces-found-counter" class="status-badge status-investigation">0 sporen onderzocht</span>
         </div>
@@ -350,7 +350,7 @@
 
       <div class="workspace-grid">
         <div class="card" id="mutation-form-panel">
-          <h2 style="margin-bottom:4px;">Mutatie opstellen (<span id="mutation-casus-label">Casus 1</span>)</h2>
+          <h2 style="margin-bottom:4px;">PV Bevindingen opstellen (<span id="mutation-casus-label">Casus 1</span>)</h2>
           <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">Verwerk alle <strong>Gouden W's</strong> en beschrijf jouw waarnemingen in de <strong>redenen van wetenschap in de verleden tijd (OVT)</strong>. Je concept wordt lokaal automatisch opgeslagen tijdens het typen.</p>
           <div class="gw-grid">
             <div><label for="gw-wie">Wie</label><input type="text" id="gw-wie" /></div>
@@ -360,9 +360,9 @@
             <div><label for="gw-waarmee">Waarmee</label><input type="text" id="gw-waarmee" /></div>
             <div><label for="gw-hoe">Hoe / Waarom</label><input type="text" id="gw-hoe" /></div>
           </div>
-          <label for="mutatie-tekst">Mutatietekst &amp; Redenen van Wetenschap (OVT)</label>
-          <textarea id="mutatie-tekst" rows="10" placeholder="Gebruik ASTMA&#10;Aanleiding: dag datum tijd was ik, Voorletter. Achternaam, bevoegdheid, hoedanigheid (locatie, uniform, met collega's, te voet, in een herkenbaar dienstvoertuig,..), taak, melding&#10;Situatie: Decors&#10;Toedracht: Waarnemingen in redenen van wetenschap&#10;Maatregelen: ambtshandelingen met dag datum en tijd&#10;Afhandeling: Administratief: waar? Transport: dag datum tijd naar aankomst: dag datum tijd"></textarea>
-          <div class="helper-pills" id="mutatie-helper-pills">
+          <label for="PV Bevindingen-tekst">PV Bevindingentekst &amp; Redenen van Wetenschap (OVT)</label>
+          <textarea id="PV Bevindingen-tekst" rows="10" placeholder="Gebruik ASTMA&#10;Aanleiding: dag datum tijd was ik, Voorletter. Achternaam, bevoegdheid, hoedanigheid (locatie, uniform, met collega's, te voet, in een herkenbaar dienstvoertuig,..), taak, melding&#10;Situatie: Decors&#10;Toedracht: Waarnemingen in redenen van wetenschap&#10;Maatregelen: ambtshandelingen met dag datum en tijd&#10;Afhandeling: Administratief: waar? Transport: dag datum tijd naar aankomst: dag datum tijd"></textarea>
+          <div class="helper-pills" id="PV Bevindingen-helper-pills">
             <span class="helper-pill" data-check="wie">Wie</span>
             <span class="helper-pill" data-check="wat">Wat</span>
             <span class="helper-pill" data-check="waar">Waar</span>
@@ -374,17 +374,17 @@
           </div>
           <div id="ovt-warning-hint" style="font-size:0.82rem; color:#b45309; margin-bottom:10px; min-height:18px;"></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button id="btn-submit-mutation" class="btn-success" type="button" style="flex:1;">Mutatie inleveren in klas-livefeed</button>
+            <button id="btn-submit-mutation" class="btn-success" type="button" style="flex:1;">PV Bevindingen inleveren in klas-livefeed</button>
             <button id="btn-clear-draft" class="btn-light" type="button">Leegmaken</button>
           </div>
         </div>
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h2 style="margin:0;">Livefeed - Klas <span id="livefeed-class-name">-</span></h2>
-            <span id="livefeed-count" class="status-badge status-waiting">0 mutaties</span>
+            <span id="livefeed-count" class="status-badge status-waiting">0 PV Bevindingen</span>
           </div>
-          <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Ingeleverde mutaties verschijnen hier realtime zonder dat jouw eigen invoer wordt onderbroken.</p>
-          <div id="livefeed-list" class="livefeed-scroll"><p style="color:var(--muted);">Nog geen mutaties ingeleverd in deze klas.</p></div>
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Ingeleverde PV Bevindingen verschijnen hier realtime zonder dat jouw eigen invoer wordt onderbroken.</p>
+          <div id="livefeed-list" class="livefeed-scroll"><p style="color:var(--muted);">Nog geen PV Bevindingen ingeleverd in deze klas.</p></div>
         </div>
       </div>
     </div>
@@ -462,7 +462,7 @@
         <button id="btn-reset-class" class="btn-light" type="button">Reset klas</button>
       </div>
       <div class="card" style="background:#f8fafc; margin-bottom:0;">
-        <h3 style="margin-bottom:8px;">Mutaties in gekozen klas</h3>
+        <h3 style="margin-bottom:8px;">PV Bevindingen in gekozen klas</h3>
         <div id="teacher-mutations-list" style="max-height:240px; overflow-y:auto; font-size:0.88rem;"></div>
       </div>
     </div>
@@ -587,14 +587,30 @@ import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebas
 import { getDatabase, ref, set, push, onValue, update, remove, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AlzaSyAHpzoRnkh6OPysUptwoxBDziwqgRUzzOk",
-  authDomain: "sinterklaasavond.firebaseapp.com",
-  databaseURL: "https://sinterklaasavond-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "sinterklaasavond",
-  storageBucket: "sinterklaasavond.firebasestorage.app",
-  messagingSenderId: "154605798802",
-  appId: "1:154605798802:web:a319ebd7e2f70e9587ed4b",
-  measurementId: "G-57K33ZLJB8"
+  apiKey: "AIzaSyB12mTMBnuxdC4W4htyFO_C7Dnh3maVKew",
+  authDomain: "decoroefening.firebaseapp.com",
+  databaseURL: "https://decoroefening-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "decoroefening",
+  storageBucket: "decoroefening.firebasestorage.app",
+  messagingSenderId: "945998495824",
+  appId: "1:945998495824:web:a76dc7519b3b262a021155"
+};
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyB12mTMBnuxdC4W4htyFO_C7Dnh3maVKew",
+  authDomain: "decoroefening.firebaseapp.com",
+  databaseURL: "https://decoroefening-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "decoroefening",
+  storageBucket: "decoroefening.firebasestorage.app",
+  messagingSenderId: "945998495824",
+  appId: "1:945998495824:web:a76dc7519b3b262a021155"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
 };
 
 const app = initializeApp(firebaseConfig);
@@ -636,7 +652,7 @@ const OVT_EXERCISES = [
   { vtt:"17. Ik heb verse krassen rond het slot waargenomen.", answers:["ik nam verse krassen rond het slot waar","nam ik verse krassen rond het slot waar"], hint:"waarnemen -> nam waar" },
   { vtt:"18. Hoe laat heeft de melder de inbraak ontdekt?", answers:["hoe laat ontdekte de melder de inbraak"], hint:"ontdekken -> ontdekte" },
   { vtt:"19. De politiehond heeft het vluchtspoor gevolgd.", answers:["de politiehond volgde het vluchtspoor","volgde de politiehond het vluchtspoor"], hint:"volgen -> volgde" },
-  { vtt:"20. Wij hebben alle gouden W's in de mutatie verwerkt.", answers:["wij verwerkten alle gouden w's in de mutatie","we verwerkten alle gouden w's in de mutatie","in de mutatie verwerkten wij alle gouden w's","in de mutatie verwerkten we alle gouden w's","verwerkten wij alle gouden w's in de mutatie","verwerkten we alle gouden w's in de mutatie"], hint:"verwerken -> verwerkten (let op W's!)" },
+  { vtt:"20. Wij hebben alle gouden W's in de PV Bevindingen verwerkt.", answers:["wij verwerkten alle gouden w's in de PV Bevindingen","we verwerkten alle gouden w's in de PV Bevindingen","in de PV Bevindingen verwerkten wij alle gouden w's","in de PV Bevindingen verwerkten we alle gouden w's","verwerkten wij alle gouden w's in de PV Bevindingen","verwerkten we alle gouden w's in de PV Bevindingen"], hint:"verwerken -> verwerkten (let op W's!)" },
   { vtt:"21. Heeft u verdachte personen in de straat gezien?", answers:["zag u verdachte personen in de straat","zag u in de straat verdachte personen","u zag verdachte personen in de straat","u zag in de straat verdachte personen"], hint:"zien -> zag" },
   { vtt:"22. De inbreker heeft een flesje water op de grond gezet.", answers:["de inbreker zette een flesje water op de grond","de inbreker zette op de grond een flesje water","op de grond zette de inbreker een flesje water","zette de inbreker een flesje water op de grond","zette de inbreker op de grond een flesje water"], hint:"zetten -> zette" },
   { vtt:"23. De agenten hebben de buurvrouw als getuige verhoord.", answers:["de agenten verhoorden de buurvrouw als getuige","als getuige verhoorden de agenten de buurvrouw","verhoorden de agenten de buurvrouw als getuige"], hint:"verhoren -> verhoorden" },
@@ -1072,7 +1088,7 @@ function updatePhaseUI() {
   } else if (phase === "investigation") {
     badge.textContent = currentSession.outcome === "arrested" ? "Plaats Delict - OP HETERDAAD!" : "Plaats Delict - Verdachte gevlucht";
     badge.className = "status-badge status-investigation";
-    subtext.textContent = `Plaats Delict: ${details.adres} · Onderzoek de sporen en dien je mutatie met alle Gouden W's in.`;
+    subtext.textContent = `Plaats Delict: ${details.adres} · Onderzoek de sporen en dien je PV Bevindingen met alle Gouden W's in.`;
     timerBox.classList.add("hidden"); clearInterval(raceTimerInterval);
     renderInvestigationOutcomeAndRole(); showTab("investigation");
   }
@@ -1113,7 +1129,7 @@ function renderInvestigationOutcomeAndRole() {
   if (outcome === "arrested") {
     bannerEl.className = "outcome-banner arrested";
     bannerHtml = `<h2 style="color:var(--red); margin:0 0 6px;">OP HETERDAAD GEARRESTEERD! (${escapeHtml(details.adres)})</h2>
-      <p style="margin:0 0 12px;">Alle studenten waren klaar in <strong>${durationStr}</strong>, terwijl de verdachte nog aanwezig was in: <strong>${escapeHtml(getRoomDutchLabel(currentSession.arrestedInRoom))}</strong>. Gebruik onderstaande <strong>ID-gegevens</strong> in je mutatie!</p>
+      <p style="margin:0 0 12px;">Alle studenten waren klaar in <strong>${durationStr}</strong>, terwijl de verdachte nog aanwezig was in: <strong>${escapeHtml(getRoomDutchLabel(currentSession.arrestedInRoom))}</strong>. Gebruik onderstaande <strong>ID-gegevens</strong> in je PV Bevindingen!</p>
       ${renderIdCardHtml(currentSession.burglarIdentity, "ID-KAART AANGEHOUDEN VERDACHTE")}`;
   } else {
     const escapeDur = (currentSession?.startedAt && currentSession?.burglarEscapedAt)
@@ -2065,14 +2081,14 @@ function stopMazeLoop() {
   clearInterval(mazePenaltyTimer);
 }
 
-/* ======================== GEÏSOLEERDE MUTATIE-INVOER & LIVEFEED ======================== */
+/* ======================== GEÏSOLEERDE PV Bevindingen-INVOER & LIVEFEED ======================== */
 let mutationInitialized = false;
 function getActiveMutationLabel() {
   return currentSession?.burglarId === currentUser?.id ? "Vervangende Casus" : `Casus ${getCurrentCasusNumber()}`;
 }
 function loadMutationDraftForActiveCasus() {
   if (!currentUser) return;
-  const fields = ["gw-wie","gw-wat","gw-waar","gw-wanneer","gw-waarmee","gw-hoe","mutatie-tekst"];
+  const fields = ["gw-wie","gw-wat","gw-waar","gw-wanneer","gw-waarmee","gw-hoe","PV Bevindingen-tekst"];
   const tag = currentSession?.burglarId === currentUser?.id ? "alt" : `c${getCurrentCasusNumber()}`;
   try {
     const saved = JSON.parse(localStorage.getItem(`draft_${tag}_${currentUser.klas}_${currentUser.id}`) || "{}");
@@ -2081,7 +2097,7 @@ function loadMutationDraftForActiveCasus() {
   updateMutationHelper();
 }
 function initMutationFormIsolation() {
-  const fields = ["gw-wie","gw-wat","gw-waar","gw-wanneer","gw-waarmee","gw-hoe","mutatie-tekst"];
+  const fields = ["gw-wie","gw-wat","gw-waar","gw-wanneer","gw-waarmee","gw-hoe","PV Bevindingen-tekst"];
   loadMutationDraftForActiveCasus();
   if (mutationInitialized) return;
   mutationInitialized = true;
@@ -2108,20 +2124,20 @@ function initMutationFormIsolation() {
       waarmee: document.getElementById("gw-waarmee").value.trim(),
       hoe: document.getElementById("gw-hoe").value.trim()
     };
-    const mutatieTekst = document.getElementById("mutatie-tekst").value.trim();
-    if (!mutatieTekst || mutatieTekst.length < 25) { showToast("Schrijf eerst een volledige mutatie met redenen van wetenschap."); return; }
+    const PV BevindingenTekst = document.getElementById("PV Bevindingen-tekst").value.trim();
+    if (!PV BevindingenTekst || PV BevindingenTekst.length < 25) { showToast("Schrijf eerst een volledige PV Bevindingen met redenen van wetenschap."); return; }
     const btn = document.getElementById("btn-submit-mutation"); btn.disabled = true;
     try {
       await push(ref(db, `${ROOT_PATH}/classes/${currentUser.klas}/mutations`), {
         studentId: currentUser.id, studentName: currentUser.name, klas: currentUser.klas,
-        casusLabel: getActiveMutationLabel(), goudenWs, mutatieTekst, createdAt: Date.now()
+        casusLabel: getActiveMutationLabel(), goudenWs, PV BevindingenTekst, createdAt: Date.now()
       });
-      showToast("Mutatie succesvol ingeleverd in de klas-livefeed!");
+      showToast("PV Bevindingen succesvol ingeleverd in de klas-livefeed!");
     } catch (e) { showToast("Fout bij verzenden: " + e.message); } finally { btn.disabled = false; }
   };
 }
 function updateMutationHelper() {
-  const t = document.getElementById("mutatie-tekst").value.toLowerCase();
+  const t = document.getElementById("PV Bevindingen-tekst").value.toLowerCase();
   const checks = {
     wie: document.getElementById("gw-wie").value.trim().length > 1,
     wat: document.getElementById("gw-wat").value.trim().length > 1,
@@ -2133,7 +2149,7 @@ function updateMutationHelper() {
     rw: /(zag|zagen|nam waar|namen waar|trof aan|troffen aan|hoorde|rook|voelde|betrad|constateerde|vond|vonden)/.test(t)
   };
   Object.entries(checks).forEach(([k, ok]) => {
-    const p = document.querySelector(`#mutatie-helper-pills [data-check="${k}"]`);
+    const p = document.querySelector(`#PV Bevindingen-helper-pills [data-check="${k}"]`);
     if (p) p.classList.toggle("ok", ok);
   });
   const m = t.match(/\b(ik zie|wij zien|ik heb gezien|ik tref aan|ik ruik|ik hoor|ik betreed)\b/);
@@ -2142,9 +2158,9 @@ function updateMutationHelper() {
 function renderLivefeed(mutationsObj) {
   const listEl = document.getElementById("livefeed-list"), countEl = document.getElementById("livefeed-count");
   const items = Object.entries(mutationsObj).map(([id, m]) => ({ id, ...m })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  countEl.textContent = `${items.length} ${items.length === 1 ? "mutatie" : "mutaties"}`;
+  countEl.textContent = `${items.length} ${items.length === 1 ? "PV Bevindingen" : "PV Bevindingen"}`;
   if (items.length === 0) {
-    listEl.innerHTML = `<p style="color:var(--muted);">Nog geen mutaties ingeleverd in klas ${escapeHtml(currentUser?.klas || "")}.</p>`;
+    listEl.innerHTML = `<p style="color:var(--muted);">Nog geen PV Bevindingen ingeleverd in klas ${escapeHtml(currentUser?.klas || "")}.</p>`;
     return;
   }
   listEl.innerHTML = items.map(m => {
@@ -2161,7 +2177,7 @@ function renderLivefeed(mutationsObj) {
         ${gw.waarmee ? `<span class="gw-tag"><strong>Waarmee:</strong> ${escapeHtml(gw.waarmee)}</span>` : ""}
         ${gw.hoe ? `<span class="gw-tag"><strong>Hoe:</strong> ${escapeHtml(gw.hoe)}</span>` : ""}
       </div>
-      <div style="white-space:pre-wrap; font-size:0.92rem;">${escapeHtml(m.mutatieTekst)}</div>
+      <div style="white-space:pre-wrap; font-size:0.92rem;">${escapeHtml(m.PV BevindingenTekst)}</div>
     </div>`;
   }).join("");
 }
@@ -2198,8 +2214,8 @@ function subscribeTeacherClass() {
     const muts = Object.values(s.val() || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     const box = document.getElementById("teacher-mutations-list");
     box.innerHTML = muts.length === 0
-      ? `<span style="color:var(--muted);">Nog geen mutaties in klas ${escapeHtml(cls)}.</span>`
-      : muts.map(m => `<div style="padding:8px; border-bottom:1px solid #cbd5e1;"><strong>${escapeHtml(m.studentName)}</strong> (${escapeHtml(m.casusLabel || "Casus 1")}): ${escapeHtml(m.mutatieTekst)}</div>`).join("");
+      ? `<span style="color:var(--muted);">Nog geen PV Bevindingen in klas ${escapeHtml(cls)}.</span>`
+      : muts.map(m => `<div style="padding:8px; border-bottom:1px solid #cbd5e1;"><strong>${escapeHtml(m.studentName)}</strong> (${escapeHtml(m.casusLabel || "Casus 1")}): ${escapeHtml(m.PV BevindingenTekst)}</div>`).join("");
   }));
 }
 
@@ -2283,7 +2299,7 @@ document.getElementById("btn-force-raid").onclick = async () => {
 
 document.getElementById("btn-reset-class").onclick = async () => {
   const cls = teacherClassSelect.value;
-  if (!confirm(`Wil je de sessie, sporen, mutaties en voortgang van klas ${cls} resetten?`)) return;
+  if (!confirm(`Wil je de sessie, sporen, PV Bevindingen en voortgang van klas ${cls} resetten?`)) return;
   const sSnap = await get(ref(db, `${ROOT_PATH}/classes/${cls}/students`)), sMap = sSnap.val() || {}, resets = {};
   Object.keys(sMap).forEach(sid => { resets[`${sid}/ovtScore`] = 0; resets[`${sid}/ovtCompleted`] = false; });
   if (Object.keys(resets).length > 0) await update(ref(db, `${ROOT_PATH}/classes/${cls}/students`), resets);
