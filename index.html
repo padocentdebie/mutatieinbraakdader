@@ -471,6 +471,72 @@
 
 <div id="toast"></div>
 
+<script>
+(() => {
+  const NATO = ["Alpha","Bravo","Charlie","Delta","Echo","Foxtrot","Golf","Hotel","Juliett","Kilo","Lima","Mike"];
+  window.selectedLoginClass = window.selectedLoginClass || "Alpha";
+
+  const grid = document.getElementById("nato-grid");
+  if (grid && grid.children.length === 0) {
+    NATO.forEach(cls => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nato-btn" + (cls === window.selectedLoginClass ? " selected" : "");
+      b.textContent = cls;
+      b.addEventListener("click", () => {
+        window.selectedLoginClass = cls;
+        grid.querySelectorAll(".nato-btn").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+        document.dispatchEvent(new CustomEvent("nato:select", { detail: cls }));
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  const clsSelect = document.getElementById("teacher-class-select");
+  if (clsSelect && clsSelect.options.length === 0) {
+    NATO.forEach(cls => {
+      const o = document.createElement("option");
+      o.value = cls; o.textContent = cls;
+      clsSelect.appendChild(o);
+    });
+  }
+
+  const teacherModal = document.getElementById("teacher-modal");
+  const openBtn = document.getElementById("btn-open-teacher");
+  const closeBtn = document.getElementById("btn-close-teacher");
+  if (openBtn && teacherModal) {
+    openBtn.addEventListener("click", () => {
+      teacherModal.classList.remove("hidden");
+      document.dispatchEvent(new CustomEvent("teacher:open"));
+    });
+  }
+  if (closeBtn && teacherModal) {
+    closeBtn.addEventListener("click", () => teacherModal.classList.add("hidden"));
+  }
+
+  const unlockBtn = document.getElementById("btn-unlock-teacher");
+  const pinInput = document.getElementById("teacher-pin");
+  if (unlockBtn && pinInput && !window.__firebaseTeacherHandled) {
+    unlockBtn.addEventListener("click", () => {
+      if (pinInput.value === "112") {
+        window.__teacherUnlockedFallback = true;
+        document.getElementById("teacher-auth-box")?.classList.add("hidden");
+        document.getElementById("teacher-controls")?.classList.remove("hidden");
+        document.dispatchEvent(new CustomEvent("teacher:unlocked"));
+      } else {
+        const t = document.getElementById("toast");
+        if (t) { t.textContent = "Onjuiste docentcode."; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 3000); }
+      }
+    });
+  }
+
+  document.getElementById("outcome-modal-close")?.addEventListener("click", () => document.getElementById("outcome-modal")?.classList.add("hidden"));
+  document.getElementById("bam-close")?.addEventListener("click", () => document.getElementById("burglar-action-modal")?.classList.add("hidden"));
+  document.getElementById("image-zoom-close")?.addEventListener("click", () => document.getElementById("image-zoom-modal")?.classList.add("hidden"));
+})();
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
@@ -694,7 +760,7 @@ function createFallbackTex(bg, acc) {
   k.src = "sky_avond.jpeg";
 })();
 
-let currentUser = null, selectedLoginClass = "Alpha", currentSession = null, currentTraces = null;
+let currentUser = null, selectedLoginClass = window.selectedLoginClass || "Alpha", currentSession = null, currentTraces = null;
 let classStudents = {}, activeTab = "challenge", panoViewer = null, currentScene = "exterieur";
 let currentPanoMode = null, foundTraceIds = new Set(), raceTimerInterval = null, unsubscribers = [];
 let teacherUnlocked = false, teacherUnsubscribers = [], lastHandledRoundId = null, lastHandledCasus = null;
@@ -728,27 +794,9 @@ document.getElementById("btn-maze-sound").onclick = () => {
 const screenLogin = document.getElementById("screen-login"), screenApp = document.getElementById("screen-app");
 const headerUserPill = document.getElementById("header-user-pill"), btnLogout = document.getElementById("btn-logout");
 
-const natoGrid = document.getElementById("nato-grid");
-NATO_CLASSES.forEach(cls => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "nato-btn" + (cls === selectedLoginClass ? " selected" : "");
-  b.textContent = cls;
-  b.onclick = () => {
-    selectedLoginClass = cls;
-    document.querySelectorAll(".nato-btn").forEach(x => x.classList.remove("selected"));
-    b.classList.add("selected");
-  };
-  natoGrid.appendChild(b);
-});
+document.addEventListener("nato:select", e => { selectedLoginClass = e.detail; });
 
 const teacherClassSelect = document.getElementById("teacher-class-select");
-NATO_CLASSES.forEach(cls => {
-  const o = document.createElement("option");
-  o.value = cls; o.textContent = cls;
-  teacherClassSelect.appendChild(o);
-});
-
 function updateTeacherMissionOptions() {
   const cNum = Number(document.getElementById("teacher-casus-select").value) || 1;
   document.getElementById("teacher-mission-select").innerHTML =
@@ -1062,7 +1110,6 @@ function renderInvestigationOutcomeAndRole() {
   loadMutationDraftForActiveCasus();
 }
 
-document.getElementById("outcome-modal-close").onclick = () => document.getElementById("outcome-modal").classList.add("hidden");
 document.getElementById("tab-challenge").onclick = () => showTab("challenge");
 document.getElementById("tab-crime-scene").onclick = () => {
   if (currentSession?.phase === "burglary" && currentSession?.burglarId === currentUser.id) showView("burglar");
@@ -1142,7 +1189,6 @@ function getBurglarProgress() {
 }
 
 const bamModal = document.getElementById("burglar-action-modal");
-document.getElementById("bam-close").onclick = () => bamModal.classList.add("hidden");
 
 function openEntryLockModal() {
   const casusNum = getCurrentCasusNumber(), prog = getBurglarProgress(), nextScene = casusNum === 2 ? "schuur_interieur" : "hal";
@@ -1397,7 +1443,6 @@ function inspectTrace(trace) {
   loadPanorama("investigation", currentScene);
 }
 
-document.getElementById("image-zoom-close").onclick = () => document.getElementById("image-zoom-modal").classList.add("hidden");
 document.getElementById("image-zoom-modal").onclick = e => { if (e.target.id === "image-zoom-modal") e.target.classList.add("hidden"); };
 
 function renderInvestigationTraceChecklist() {
@@ -2085,24 +2130,29 @@ function renderLivefeed(mutationsObj) {
 }
 
 /* ======================== DOCENTPANEEL ======================== */
+window.__firebaseTeacherHandled = true;
 const teacherModal = document.getElementById("teacher-modal");
-document.getElementById("btn-open-teacher").onclick = () => {
-  teacherModal.classList.remove("hidden");
+let selectedBurglarId = null, teacherClassStudents = {}, teacherClassSession = null;
+
+function unlockTeacherPanel() {
+  teacherUnlocked = true;
+  document.getElementById("teacher-auth-box").classList.add("hidden");
+  document.getElementById("teacher-controls").classList.remove("hidden");
+  subscribeTeacherClass();
+}
+
+document.addEventListener("teacher:open", () => {
   if (currentUser) teacherClassSelect.value = currentUser.klas;
-  if (teacherUnlocked) subscribeTeacherClass();
-};
-document.getElementById("btn-close-teacher").onclick = () => teacherModal.classList.add("hidden");
+  if (teacherUnlocked || window.__teacherUnlockedFallback) unlockTeacherPanel();
+});
+document.addEventListener("teacher:unlocked", unlockTeacherPanel);
+
 document.getElementById("btn-unlock-teacher").onclick = () => {
-  if (document.getElementById("teacher-pin").value === TEACHER_PIN) {
-    teacherUnlocked = true;
-    document.getElementById("teacher-auth-box").classList.add("hidden");
-    document.getElementById("teacher-controls").classList.remove("hidden");
-    subscribeTeacherClass();
-  } else showToast("Onjuiste docentcode.");
+  if (document.getElementById("teacher-pin").value === TEACHER_PIN) unlockTeacherPanel();
+  else showToast("Onjuiste docentcode.");
 };
 teacherClassSelect.onchange = () => { if (teacherUnlocked) subscribeTeacherClass(); };
 
-let selectedBurglarId = null, teacherClassStudents = {}, teacherClassSession = null;
 function subscribeTeacherClass() {
   teacherUnsubscribers.forEach(u => u()); teacherUnsubscribers = [];
   const cls = teacherClassSelect.value;
