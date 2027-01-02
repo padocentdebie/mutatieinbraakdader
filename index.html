@@ -599,10 +599,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 try { getAnalytics(app); } catch (e) {}
 const db = getDatabase(app);
-
+};
 const ROOT_PATH = "woninginbraak_casus";
 const TEACHER_PIN = "112";
-
+};
 const CASUS_DETAILS = {
   1: { title:"Casus 1 - Hoekwoning bij bospaadje", adres:"Bosrandweg 14, 3831 KP Leusden", melder:"Fam. De Groot (bewoners)", locatieType:"Hoekwoning grenzend aan bospaadje" },
   2: { title:"Casus 2 - Fietsenschuur & Omkat-werkplaats", adres:"Beukenhof 28, 7322 HV Apeldoorn", melder:"Dhr. R. Koster (eigenaar schuur)", locatieType:"Schuur in achtertuin aan achterom-steeg" }
