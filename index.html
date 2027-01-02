@@ -596,10 +596,6 @@ const firebaseConfig = {
   appId: "1:945998495824:web:a76dc7519b3b262a021155"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-};
-
 const app = initializeApp(firebaseConfig);
 try { getAnalytics(app); } catch (e) {}
 const db = getDatabase(app);
